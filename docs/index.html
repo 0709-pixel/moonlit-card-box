@@ -2,8 +2,18 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>月光牌匣 · 高定暗夜鎏金交互体验版 (含牌背定制/联名广告位)</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>月光牌匣 · Moonlit Card Box — 今日感情灵感签</title>
+<meta name="description" content="在月光牌匣翻开一张感情灵感签，读一段温柔提醒。22 张大阿卡纳、44 组正逆位牌意与 30 天本地手账，支持离线使用。" />
+<meta property="og:title" content="月光牌匣 · Moonlit Card Box — 今日感情灵感签" />
+<meta property="og:description" content="从一段元气启程语开始，翻开鎏金玫瑰牌阵，读懂自己的感受，收藏今日灵感海报。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://0709-pixel.github.io/moonlit-card-box/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="月光牌匣 · Moonlit Card Box — 今日感情灵感签" />
+<meta name="twitter:description" content="翻开今日一签，读一段温柔的关系指引。支持离线使用，近 30 天手账仅保存在本机。" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23100d1c'/%3E%3Cpath fill='%23e8c580' d='M37 9A23 23 0 1 0 55 41A21 21 0 0 1 37 9Z'/%3E%3Cpath fill='%23fff0c6' d='M44 13L47 22L56 25L47 28L44 37L41 28L32 25L41 22Z'/%3E%3C/svg%3E" />
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -25,7 +35,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 14px 12px 30px;
+    padding: 14px 12px 18px;
     gap: 12px;
   }
 
@@ -33,7 +43,7 @@
   .preview-toolbar {
     width: 100%;
     max-width: 420px;
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: 8px;
     padding: 10px 12px;
@@ -44,6 +54,7 @@
     font-size: 12px;
     color: #B2ABC0;
   }
+  body.debug .preview-toolbar { display: flex; }
   .toolbar-row {
     display: flex;
     align-items: center;
@@ -79,7 +90,9 @@
   .app-shell {
     width: 100%;
     max-width: 420px;
-    min-height: 810px;
+    height: min(850px, calc(100vh - 32px));
+    height: min(850px, calc(100dvh - 32px));
+    min-height: 480px;
     background:
       radial-gradient(circle at 50% 0%, rgba(226, 196, 141, 0.14) 0%, transparent 38%),
       radial-gradient(circle at 50% 100%, rgba(199, 138, 150, 0.1) 0%, transparent 40%),
@@ -189,7 +202,9 @@
     position: relative;
     z-index: 5;
     flex: 1;
-    padding: 12px 20px 88px;
+    padding: 12px 20px 24px;
+    margin-bottom: 66px;
+    overflow-x: hidden;
     overflow-y: auto;
   }
   .screen { display: none; animation: fadeIn 0.32s ease; }
@@ -206,7 +221,7 @@
     color: #E2C48D;
     text-transform: uppercase;
   }
-  .muted { color: #8E88A0; }
+  .muted { color: #B2ABC0; }
   .starlight { color: #B8B0C8; }
 
   /* Ornate Divider */
@@ -325,7 +340,7 @@
     margin: 12px 0 0;
   }
 
-  /* P1 7-Card Ornate Fan + Customizable Card-Back Slot */
+  /* P1 22-Card Ornate Fan + Customizable Card-Back Slot */
   .replay-pill {
     display: inline-flex;
     align-items: center;
@@ -428,6 +443,7 @@
     object-fit: cover;
     border-radius: 50%;
   }
+  .crest-icon { font-size: 11px; line-height: 1; margin-bottom: 1px; }
   .custom-crest-title {
     font-family: "Noto Serif SC", Georgia, serif;
     font-size: 9px;
@@ -437,6 +453,7 @@
     color: #F4DFAF;
   }
   .custom-crest-title.zh-grid {
+    white-space: pre;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -479,6 +496,10 @@
     padding: 12px;
   }
   .customizer-header {
+    width: 100%;
+    background: none;
+    padding: 0;
+    border: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -495,6 +516,7 @@
   }
   .custom-input {
     width: 100%;
+    min-width: 0;
     padding: 7px 10px;
     border-radius: 10px;
     border: 1px solid rgba(226, 196, 141, 0.28);
@@ -612,6 +634,7 @@
     cursor: pointer;
     transition: all 0.2s;
   }
+  .state-btn .muted { font-size: 11px; margin-top: 2px; }
   .state-btn.active {
     border-color: #E8CFA0;
     background: linear-gradient(145deg, rgba(226, 196, 141, 0.2), rgba(226, 196, 141, 0.06));
@@ -693,7 +716,7 @@
   /* P4 Calendar & Journal */
   .cal-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 6px;
     margin: 10px 0 4px;
   }
@@ -707,7 +730,7 @@
     align-items: center;
     justify-content: center;
     font-size: 12px;
-    color: #8E88A0;
+    color: #ACA6BE;
   }
   .cal-cell.lit {
     border-color: rgba(226, 196, 141, 0.65);
@@ -740,7 +763,7 @@
   .tab-btn {
     border: none;
     background: transparent;
-    color: #8E88A0;
+    color: #ACA6BE;
     font-size: 12px;
     display: flex;
     flex-direction: column;
@@ -767,6 +790,8 @@
   .modal-card {
     width: 100%;
     max-width: 348px;
+    max-height: 100%;
+    overflow: auto;
     background: linear-gradient(160deg, #1B172C, #0D0B17);
     border: 1.5px solid rgba(226, 196, 141, 0.48);
     border-radius: 22px;
@@ -789,10 +814,71 @@
     pointer-events: none;
     transition: all 0.25s;
     z-index: 90;
-    white-space: nowrap;
+    width: max-content;
+    max-width: 90%;
+    text-align: center;
     box-shadow: 0 6px 20px rgba(0,0,0,0.5);
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  :focus-visible { outline: 2px solid #F0D9AC; outline-offset: 3px; }
+  #scr-p0.active { min-height: 100%; display: grid; align-items: center; }
+  .p0-headline { text-wrap: balance; }
+  .fan-stage:focus-visible { outline-offset: -2px; border-radius: 16px; }
+  .fan-stage:focus-visible .fan-card.active .back { outline: 2px solid #F0D9AC; }
+  .fan-actions { display: grid; grid-template-columns: 1fr 1.9fr; gap: 8px; margin-top: 12px; }
+  .fan-actions button, .result-actions button, .privacy-actions button {
+    padding-inline: 6px;
+    white-space: nowrap;
+    letter-spacing: 0.4px;
+  }
+  .result-actions, .privacy-actions, .dialog-actions { display: flex; gap: 8px; }
+  .result-actions { margin-bottom: 10px; }
+  .result-actions .ghost-btn { flex: 1; }
+  .result-actions .gold-btn { flex: 1.35; }
+  .result-mode { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 2px 0 12px; }
+  .result-mode .kw-tag { letter-spacing: 2px; }
+  .result-mode.trial .kw-tag { color: #F2D8DF; border-color: #C78A96; background: #C78A961C; }
+  .customizer-panel .toolbar-pills button { flex: 1; padding-inline: 5px; }
+  .customizer-panel .pill-btn { text-align: center; }
+  .cal-cell.today { box-shadow: inset 0 0 0 1px #E7B8C2; color: #F2D8DF; }
+  .cal-cell.lit::after { content: "✦"; font-size: 8px; line-height: 1; }
+  .journal-item { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+  .journal-item img { width: 38px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid #E2C48D80; }
+  .journal-item .journal-copy { flex: 1; }
+  .journal-item header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3px; color: #E8CFA0; }
+  .journal-item time, .journal-item .starlight { font-size: 12px; }
+  .journal-item .starlight { margin-top: 5px; }
+  .do-box div, .dont-box div { margin-top: 4px; }
+  #drMirror { white-space: pre-line; }
+  .modal-card button { padding-inline: 8px; }
+  .modal-card canvas { max-width: 100%; }
+  #confirmDialog { width: min(338px, 90vw); color: #E8CFA0; }
+  #confirmDialog::backdrop { background: rgba(5, 4, 10, 0.82); backdrop-filter: blur(5px); }
+  #confirmDialog h2 { font-size: 18px; margin: 4px 0 8px; }
+  #confirmDialog p { font-size: 13px; line-height: 1.7; margin: 0 0 18px; }
+  @media (max-width: 420px) {
+    .page-wrap { padding: 6px; }
+    .app-shell { height: calc(100vh - 12px); height: calc(100dvh - 12px); }
+    .fan-actions .gold-btn, .result-actions .gold-btn { font-size: 13px; }
+  }
+  @media (max-width: 355px) {
+    .viewport { padding-inline: 15px; }
+    .velvet-card { padding-inline: 13px; }
+    .fan-actions button, .privacy-actions button, .result-actions button { font-size: 12px; letter-spacing: 0; }
+    .cal-grid { gap: 4px; }
+    .brand-title { letter-spacing: 1px; }
+    .top-actions { gap: 4px; }
+    .p0-arch { padding-inline: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .tarot-face-frame, .foil-shimmer { transform: none !important; }
+    #stardustBg { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -801,10 +887,10 @@
     <div class="toolbar-row">
       <span style="color:#E8CFA0;font-weight:600;">✦ 牌背可定制样式（含联名广告位）</span>
       <div class="toolbar-pills">
-        <button id="bkDefault" class="pill-btn active" onclick="setBackTheme('default')">玫瑰鎏金</button>
-        <button id="bkSponsor" class="pill-btn" onclick="setBackTheme('sponsor_perfume')">香氛联名赞助</button>
-        <button id="bkQixi" class="pill-btn" onclick="setBackTheme('theme_qixi')">纯金星盘皮肤</button>
-        <button id="bkCustom" class="pill-btn" onclick="setBackTheme('custom_lab')">自由定制</button>
+        <button id="bkDefault" class="pill-btn active" data-theme="default" onclick="setBackTheme('default', { user: true })">玫瑰鎏金</button>
+        <button id="bkSponsor" class="pill-btn" data-theme="sponsor_perfume" onclick="setBackTheme('sponsor_perfume', { user: true })">香氛联名赞助</button>
+        <button id="bkQixi" class="pill-btn" data-theme="theme_qixi" onclick="setBackTheme('theme_qixi', { user: true })">纯金星盘皮肤</button>
+        <button id="bkCustom" class="pill-btn" data-theme="custom_lab" onclick="setBackTheme('custom_lab', { user: true })">自由定制</button>
       </div>
     </div>
     <div class="toolbar-row">
@@ -854,7 +940,7 @@
       </div>
       <div class="top-actions">
         <span id="dateLabel" style="font-size:11px;letter-spacing:1px;"></span>
-        <button id="soundBtn" class="icon-btn" title="音效开关（默认静音）" onclick="toggleSound()">🔇</button>
+        <button id="soundBtn" class="icon-btn" aria-label="轻音" aria-pressed="false" title="音效开关（默认静音）" onclick="toggleSound()">🔇</button>
         <button class="icon-btn" title="12356 情感关怀热线" onclick="openModal('hotlineModal')">♡</button>
       </div>
     </div>
@@ -888,29 +974,43 @@
           <div style="margin-top:22px;">
             <button class="gold-btn" onclick="goTab('p1')">带着元气去翻今日牌匣</button>
           </div>
-          <div class="muted" style="font-size:12px;margin-top:12px;">0 开屏广告 · 0 强制倒计时 · 当日复访自动跳过</div>
+          <div class="muted" style="font-size:12px;margin-top:12px;">今日抽牌后，再次打开可直接查看主签</div>
         </div>
       </section>
 
       <!-- P1: Ultra-Ornate 22-Card Major Arcana Fan + Customizable Card-Back Ad Slot -->
       <section id="scr-p1" class="screen">
         <div style="text-align:center;">
-          <button class="replay-pill" onclick="showScreen('p0')">✨ 回看今日元气启程语</button>
+          <button class="replay-pill" onclick="goTab('p0')">✨ 回看今日元气启程语</button>
           <div class="serif" style="font-size:19px;color:#F7F1E4;letter-spacing:1px;">指尖轻滑，停在最有感应的那张</div>
-          <div class="muted" style="font-size:12px;margin-top:4px;">22 张大阿卡纳完整扇阵（44 组正逆位）· 滑动突出 · 轻点 3D 翻牌</div>
+          <div class="muted" style="font-size:12px;margin-top:4px;"><span id="fanHint">22 张大阿卡纳 · 左右滑动选牌，轻点翻开</span></div>
         </div>
 
-        <div class="fan-stage" id="fanStage"></div>
+        <template id="fanCard">
+          <div class="fan-card" role="option" aria-selected="false">
+            <div class="card-side back">
+              <img class="card-bg-img back-img" alt="" draggable="false" />
+              <div class="card-gold-sheen"></div>
+              <div class="custom-crest-slot"></div>
+              <div class="sponsor-ribbon" style="display:none;"></div>
+            </div>
+            <div class="card-side front">
+              <img class="card-bg-img" alt="" draggable="false" />
+              <div class="card-gold-sheen"></div>
+            </div>
+          </div>
+        </template>
+        <div class="fan-stage" id="fanStage" role="listbox" tabindex="0" aria-label="鎏金牌阵，左右方向键选牌，回车或空格翻牌" aria-orientation="horizontal"></div>
 
         <div class="fan-controls">
-          <button class="pill-btn" onclick="nudgeFan(-1)">◀</button>
-          <input id="fanSlider" class="fan-slider" type="range" min="0" max="21" step="1" value="10" oninput="selectFan(Number(this.value))" />
-          <button class="pill-btn" onclick="nudgeFan(1)">▶</button>
+          <button class="pill-btn" aria-label="上一张牌" onclick="nudgeFan(-1)">◀</button>
+          <input id="fanSlider" aria-label="选择牌的位置" class="fan-slider" type="range" min="0" max="21" step="1" value="10" oninput="selectFan(Number(this.value))" />
+          <button class="pill-btn" aria-label="下一张牌" onclick="nudgeFan(1)">▶</button>
         </div>
 
-        <div style="display:flex;gap:10px;margin-top:12px;">
-          <button class="ghost-btn" style="flex:1;" onclick="shuffleFan()">洗牌重排</button>
-          <button class="gold-btn" style="flex:1.6;" onclick="flipActiveCard()">翻开第 <span id="activeIdxLabel">11</span> / 22 张鎏金牌</button>
+        <div class="fan-actions">
+          <button class="ghost-btn" onclick="shuffleFan()">洗牌重排</button>
+          <button class="gold-btn" id="flipButton" onclick="flipActiveCard()">翻开第 <span id="activeIdxLabel">11</span> / 22 张鎏金牌</button>
         </div>
 
         <!-- Sponsor / Brand Action Pill when sponsored back active -->
@@ -921,24 +1021,25 @@
 
         <!-- Live Customizable Card-Back Studio -->
         <div class="customizer-panel">
-          <div class="customizer-header" onclick="toggleCustomizer()">
-            <span>❖ 牌背可定制区域 · 品牌联名 / 广告位实时预览</span>
-            <span id="custArrow">▾</span>
-          </div>
+          <button id="customizerToggle" class="customizer-header" aria-expanded="false" aria-controls="customizerBody" onclick="toggleCustomizer()">
+            <span>❖ 牌背样式与自定义圆徽</span>
+            <span id="custArrow" aria-hidden="true">▾</span>
+          </button>
           <div id="customizerBody" class="customizer-body" style="display:none;">
-            <div class="muted" style="font-size:12px;line-height:1.5;">
-              牌背正中央镀金圆框 + 底部丝带为独立可插拔定制区（v1.0.0 公测默认关闭广告，v1.1+ 可接入高奢香氛/美妆联名牌背或主题皮肤）。
+            <div class="toolbar-pills">
+              <button class="pill-btn" data-theme="default" onclick="setBackTheme('default', { user: true })">玫瑰鎏金</button>
+              <button class="pill-btn" data-theme="theme_qixi" onclick="setBackTheme('theme_qixi', { user: true })">纯金星盘</button>
+              <button class="pill-btn" data-theme="custom_lab" onclick="setBackTheme('custom_lab', { user: true })">自由定制</button>
             </div>
+            <div class="muted" style="font-size:12px;line-height:1.5;">输入文字或上传图片即可定制圆徽。图片仅保存在本机，清除后恢复文字圆徽。</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <input id="inpBrandTitle" class="custom-input" maxlength="10" placeholder="中心主字（如 LA NUIT）" value="LA NUIT" oninput="applyCustomBack()" />
-              <input id="inpBrandSub" class="custom-input" maxlength="12" placeholder="副标（如 暗夜玫瑰）" value="暗夜玫瑰" oninput="applyCustomBack()" />
+              <input id="inpBrandTitle" aria-label="中心主字" class="custom-input" maxlength="10" placeholder="中心主字（如 月光）" value="" oninput="applyCustomBack()" />
+              <input id="inpBrandSub" aria-label="圆徽副标" class="custom-input" maxlength="12" placeholder="副标（如 暗夜玫瑰）" value="暗夜玫瑰" oninput="applyCustomBack()" />
             </div>
-            <input id="inpRibbon" class="custom-input" maxlength="18" placeholder="底部铭文 / 广告标（留空隐藏）" value="品牌联名赞助 · 点击了解" oninput="applyCustomBack()" />
+            <input id="inpRibbon" aria-label="底部铭文" class="custom-input" maxlength="18" placeholder="底部铭文（留空隐藏）" value="" oninput="applyCustomBack()" />
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <label class="pill-btn" style="cursor:pointer;">
-                上传自定义 Logo 图
-                <input type="file" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)" />
-              </label>
+              <button class="pill-btn" onclick="document.getElementById('logoFile').click()">上传自定义 Logo 图</button>
+              <input id="logoFile" type="file" accept="image/*" hidden onchange="handleLogoUpload(event)" />
               <button class="pill-btn" onclick="clearCustomLogo()">清除 Logo</button>
             </div>
           </div>
@@ -955,6 +1056,10 @@
         </div>
 
         <div id="p2Content" style="display:none;">
+          <div class="result-mode" id="resultMode">
+            <span class="kw-tag" id="resultBadge" role="status">今日主签</span>
+            <button class="pill-btn" id="backToDaily" hidden onclick="goTab('p2')">查看今日主签</button>
+          </div>
           <div class="p2-card-stage">
             <div class="tarot-face-frame" id="p2CardFace">
               <img id="p2ArtImg" class="tarot-face-art" alt="牌面插画" />
@@ -971,16 +1076,16 @@
           <div class="kw-row" id="p2Keywords"></div>
 
           <div class="velvet-card" style="margin-bottom:12px;">
-            <div class="stage-title">❖ 今日感情气象</div>
+            <div class="stage-title" id="climateTitle">❖ 今日感情气象</div>
             <div id="p2Climate" style="font-size:13.5px;line-height:1.75;color:#EDE6D8;"></div>
             <div class="ornate-divider">✦</div>
-            <div class="stage-title">❖ 今日温柔提醒</div>
+            <div class="stage-title" id="tipTitle">❖ 今日温柔提醒</div>
             <div id="p2Tip" style="font-size:13px;line-height:1.75;color:#C2B9D2;"></div>
           </div>
 
-          <div style="display:flex;gap:10px;margin-bottom:10px;">
-            <button class="ghost-btn" style="flex:1;" onclick="openPosterModal()">保存鎏金海报</button>
-            <button class="gold-btn" style="flex:1.4;" onclick="goTab('p3')">针对困惑深度解牌 →</button>
+          <div class="result-actions">
+            <button class="ghost-btn" onclick="openPosterModal()">保存鎏金海报</button>
+            <button class="gold-btn" id="readDaily" onclick="goTab('p3')">针对困惑深度解牌 →</button>
           </div>
           <div class="muted" style="text-align:center;font-size:12px;">AI 辅助创作 · 仅供娱乐与情绪陪伴参考</div>
         </div>
@@ -1056,9 +1161,9 @@
         <div class="velvet-card" style="margin-top:12px;">
           <div class="stage-title">❖ 隐私与数据掌控</div>
           <div class="muted" style="font-size:12px;line-height:1.6;margin-bottom:10px;">
-            手账仅保留近 30 天，支持一键清空历史或彻底注销本地体验数据（物理删除）。
+            手账仅保留含今天在内的近 30 天记录。重置体验还会清除本机保存的牌背设置和 Logo。
           </div>
-          <div style="display:flex;gap:10px;">
+          <div class="privacy-actions">
             <button class="ghost-btn" onclick="clearJournal()">一键清空手账</button>
             <button class="ghost-btn" style="border-color:rgba(201,130,130,0.45);color:#F0C8C8;" onclick="resetAllAccount()">注销重置体验</button>
           </div>
@@ -1073,21 +1178,32 @@
       <button class="tab-btn" id="tab-p4" onclick="goTab('p4')"><span>◈</span><span>手账</span></button>
     </nav>
 
+    <dialog id="confirmDialog" class="modal-card" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+      <form method="dialog">
+        <h2 class="serif" id="confirmTitle"></h2>
+        <p class="starlight" id="confirmText"></p>
+        <div class="dialog-actions">
+          <button class="ghost-btn" value="cancel" autofocus>取消</button>
+          <button class="gold-btn" id="confirmAction" value="confirm"></button>
+        </div>
+      </form>
+    </dialog>
+
     <!-- M1: Full-Art Poster Modal -->
-    <div id="posterModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('posterModal')">
+    <div id="posterModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="posterHeading" onclick="if(event.target===this)closeModal('posterModal')">
       <div class="modal-card">
-        <div class="serif" style="font-size:16px;color:#E8CFA0;margin-bottom:10px;">750×1334 暗夜鎏金海报（实图 JPEG）</div>
+        <div class="serif" style="font-size:16px;color:#E8CFA0;margin-bottom:10px;" id="posterHeading">暗夜鎏金海报</div>
         <canvas id="posterCanvas" width="750" height="1334" style="width:196px;height:348px;border-radius:12px;border:1px solid rgba(226,196,141,0.45);"></canvas>
-        <div class="muted" style="font-size:12px;margin:8px 0 12px;">已嵌入显式「AI 辅助创作」标识 · 单图 JPEG q=0.90</div>
+        <div class="muted" style="font-size:12px;margin:8px 0 12px;">750 × 1334 · JPEG · AI 辅助创作</div>
         <div style="display:flex;gap:8px;">
           <button class="ghost-btn" onclick="closeModal('posterModal')">关闭</button>
-          <button class="gold-btn" onclick="downloadPoster()">下载海报 JPG</button>
+          <button class="gold-btn" id="posterSave" onclick="downloadPoster()">保存或分享</button>
         </div>
       </div>
     </div>
 
     <!-- Sponsor Brand Co-Branding Modal (Future Ad Slot Demo) -->
-    <div id="sponsorModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('sponsorModal')">
+    <div id="sponsorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="spModalTitle" onclick="if(event.target===this)closeModal('sponsorModal')">
       <div class="modal-card">
         <div class="eyebrow" style="margin-bottom:6px;">品牌联名牌背 · 原生广告位演示</div>
         <div class="serif" id="spModalTitle" style="font-size:20px;color:#F7F1E4;margin:6px 0;">LA NUIT · 暗夜玫瑰</div>
@@ -1103,7 +1219,7 @@
     </div>
 
     <!-- M2: 12356 Hotline Modal -->
-    <div id="hotlineModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('hotlineModal')">
+    <div id="hotlineModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="温暖陪伴" onclick="if(event.target===this)closeModal('hotlineModal')">
       <div class="modal-card">
         <div class="eyebrow" style="margin-bottom:6px;">温暖陪伴 · 零广告常驻</div>
         <div class="serif" style="font-size:18px;color:#F7F1E4;margin-bottom:10px;">全国统一心理援助热线</div>
@@ -1119,7 +1235,7 @@
     </div>
 
     <!-- Simulated Ad Modal for v1.0.1 -->
-    <div id="adModal" class="modal-backdrop">
+    <div id="adModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="激励视频演示">
       <div class="modal-card">
         <div class="eyebrow">v1.0.1 激励视频演示</div>
         <div class="serif" style="font-size:17px;color:#F7F1E4;margin:10px 0;">正在播放激励视频以解锁四段式深解</div>
@@ -1129,7 +1245,7 @@
       </div>
     </div>
 
-    <div class="toast" id="toast"></div>
+    <div class="toast" id="toast" role="status"></div>
   </div>
 </div>
 
@@ -1175,38 +1291,38 @@ const GREETINGS = [
   },
   {
     "eyebrow": "笃定从容 · 闪闪发光",
-    "headline": "元气满格上线，把犹豫甩在身后",
-    "body": "好磁场从来不是委屈求全换来的，而是你把日子过得精致开心时自然散发的光。去抽一张今日灵感吧。"
+    "headline": "把今天过成喜欢的样子",
+    "body": "在满满的日程里，为自己空出一格。去看看街角新开的花，或给喜欢的书多留一页，快乐也值得认真安排。"
   },
   {
-    "eyebrow": "破晓微光 · 满格出发",
+    "eyebrow": "心有花开 · 自在微笑",
     "headline": "你松弛微笑的样子，本来就很有魅力",
     "body": "今天试着把目光多停留在自己身上十分钟，吃顿合胃口的早餐，听首轻快的歌，你开心比什么都重要。"
   },
   {
-    "eyebrow": "今日份好心情已送达",
+    "eyebrow": "晨露晶莹 · 徐徐升温",
     "headline": "别小看今天的自己，状态正在悄悄升温",
     "body": "不必急着向任何人证明什么，你本就有独自灿烂的能力。稳稳地站在这里，美好会循着你的节奏靠近。"
   },
   {
-    "eyebrow": "清醒热烈 · 自带光芒",
+    "eyebrow": "云开见日 · 满怀期待",
     "headline": "把期待留给美好，把清醒留给自己",
     "body": "窗外天色渐亮，心里的雾也会慢慢散开。给自己一个大大的肯定，带着笃定和好奇去翻开今日牌匣。"
   },
   {
-    "eyebrow": "晨风拂面 · 轻装上阵",
+    "eyebrow": "天光正好 · 轻快向前",
     "headline": "抬头看天光正好，今天只管往前走",
-    "body": "今天允许自己轻松一点，把复杂的猜测先放进抽屉。专注眼前的风、光和热爱，能量马上就会满回来。"
+    "body": "今天允许自己轻松一点，把复杂的猜测先放进抽屉。出门时抬头看看云，听一听脚步声，走出自己喜欢的节奏。"
   },
   {
-    "eyebrow": "星辉落肩 · 步履生风",
-    "headline": "好心情是最稳的磁场，今天稳稳在线",
-    "body": "喝一杯温热的水，把昨晚没想通的小事轻轻放下。今天的你清醒又鲜活，去翻开属于此刻的那束微光吧。"
+    "eyebrow": "日光入怀 · 收藏欢喜",
+    "headline": "把平凡的欢喜装进口袋",
+    "body": "给今天留一个小小的收藏任务吧。记下一缕落在手背上的光、一句听了会笑的话，等到夜里再慢慢回味。"
   },
   {
-    "eyebrow": "笃定从容 · 闪闪发光",
+    "eyebrow": "清晨序曲 · 舒展身心",
     "headline": "舒展双肩深呼吸，这一天属于耀眼的你",
-    "body": "别把清晨的电量交给还没发生的担忧，先穿一件喜欢的衣服，昂起头把今天过得热气腾腾、舒展漂亮。"
+    "body": "推开窗，让清晨的空气轻轻拂过脸颊。挑一件一直想做的小事，从最容易的一步开始，走多远都值得为自己喝彩。"
   }
 ];
 
@@ -1221,12 +1337,13 @@ const CARDS = [
     "keywords": [
       "轻装出发",
       "自然松弛",
-      "新鲜微光"
+      "保持好奇"
     ],
-    "climate": "山谷初升的轻风拂过衣角，行囊轻盈没有多余负重。今天的感情空气像刚推开窗的晨风，轻盈通透，适合抛掉沉重包袱，用最本真的笑声拉近彼此距离。像刚踏出旅途的探索者，比起反复推演终局，此刻更看重轻松自然的当下互动。",
-    "tip": "聊天保持轻松跳跃，分享一件路上的可爱小事就足够点亮气氛。",
-    "quote": "轻装上阵的人，自带让风偏爱的温柔磁场",
-    "hook": "若心里正攒着一句试探，看看微风会把回应吹向哪边。"
+    "climate": "山谷初醒，风把一粒草籽送到鞋边。今天可以带着一点好奇出门，把对话当作一段散步。走到哪里、能不能并肩，都留给沿途的感受慢慢回答。",
+    "tip": "留意路上一件让你发笑的小事。若想分享，说说它有趣在哪里，就让话题自然停在这里。",
+    "quote": "轻装出发，才听得见风里的笑声",
+    "hook": "如果暂时不问结果，你最想分享什么？",
+    "pace": "step"
   },
   {
     "slot": 1,
@@ -1240,10 +1357,11 @@ const CARDS = [
       "看清路况",
       "稳步观察"
     ],
-    "climate": "悬崖边的脚印忽然放慢，风声提醒先系紧鞋带再落脚。今日风向略显飘忽，与其盲目加速奔跑，不如停半拍系紧鞋带，辨明对方究竟是真心同行还是随口路过。脚步走得太急容易踩空，逆位风声在帮你按住一时上头的决定，先看清脚下。",
-    "tip": "凡是让人心跳发慌的冲动决定，都先搁置两小时再重新审视。",
-    "quote": "停半拍看清路况，比仓促奔跑更有底气",
-    "hook": "拿不准该不该迈出这一步？翻开深度视角替你把关。"
+    "climate": "山口起了风，脚边的小石子滚向坡下。心动时，很容易把一句随口的提议听成约定。给自己系紧鞋带的工夫，看看前面的路是否合脚，也看看同行的脚步。",
+    "tip": "把冲动的决定搁置两小时，再问自己能否接受几种不同的回应。拿不准时，可以改天再答。",
+    "quote": "慢半拍，也能看清脚下的花",
+    "hook": "眼前这一步，有哪些细节还需要确认？",
+    "pace": "space"
   },
   {
     "slot": 2,
@@ -1254,13 +1372,14 @@ const CARDS = [
     "artKey": "SUN",
     "keywords": [
       "巧思表达",
-      "主动控场",
+      "真诚主动",
       "微光成焰"
     ],
-    "climate": "铜灯下细心打磨的星火逐渐聚拢，手心握着清晰工具。星火在掌心稳稳跃动，今天你非常适合把脑海里的好点子落成行动，清晰温和的表达会迅速赢得好感。你此刻拥有很强的表达掌控力，精准而温暖的一句开场比长篇大论更能敲中对。",
-    "tip": "选一个你们都聊过的小兴趣当切口，真诚发出低压力信号。",
-    "quote": "把心意打磨得清澈漂亮，回应自会奔赴而来",
-    "hook": "想把这份主动拿捏得恰到好处？来看看专属落点。"
+    "climate": "铜灯下，一点星火照亮了摊开的纸笔。心里有许多话时，挑一句最想说的就好。一段共同的记忆、一个具体的邀请，都能让那份藏了很久的心意有个落脚处。",
+    "tip": "从彼此聊过的小兴趣说起，给出一个方便拒绝的提议。把选择留给对方，自己的安排也照常继续。",
+    "quote": "把心意说清楚，就点亮了一盏灯",
+    "hook": "哪一句简单的话，最接近你的本意？",
+    "pace": "step"
   },
   {
     "slot": 3,
@@ -1272,12 +1391,13 @@ const CARDS = [
     "keywords": [
       "卸下刻意",
       "收拢专注",
-      "识破空话"
+      "留意行动"
     ],
-    "climate": "工作台工具散乱未归位，火星闪烁却暂缺聚焦方向。工具摆得太满反而容易分心，今天在感情里最忌过度操盘，收起繁复话术，真假诚意会自己浮出水面。用力过猛的技巧反而让人疲惫，逆位匠人提醒你卸下刻意讨好的滤镜，看清彼此。",
-    "tip": "少花精力设计完美回复，把这份巧思用来照顾好自己的正事。别替对方找借口，行动落空本身就是明。",
-    "quote": "真正契合的关系，从来不需要你费力表演",
-    "hook": "觉得这段互动有点耗神？来看看卡点究竟藏在哪里。"
+    "climate": "工作台上摆满了工具，灯芯却被压在图纸底下。再精巧的措辞也代替不了实际行动。若一场对话总要反复排练，或许可以先放下技巧，看看自己为何如此费力。",
+    "tip": "少改一遍草稿，给手头的正事留点时间。若约定几次落空，把经过如实记下，不必替对方补上理由。",
+    "quote": "真诚也可以朴素得毫无技巧",
+    "hook": "拿掉精心设计的开场，你还想说什么？",
+    "pace": "space"
   },
   {
     "slot": 4,
@@ -1291,10 +1411,11 @@ const CARDS = [
       "清澈直觉",
       "优雅留白"
     ],
-    "climate": "银湖倒映着半轮清月，水面平静得能听见细微涟漪。银白月光铺满静湖，今天的你自带沉着优雅的气场，越是不急不躁地留白，越能看清关系水面下的真流向。你的直觉此刻格外敏锐清亮，安静留白比急于表态更有分量，让对方主动走。",
-    "tip": "回应简短柔和即可，把更多空间留给对方用行动补全答案。相信第一瞬间的体感，不必强行说服自己。",
-    "quote": "湖面越是沉静，越能映出最真实的心意",
-    "hook": "直觉在悄悄提醒什么？点开深度视角听清细微回响。"
+    "climate": "半轮清月落进银湖，细细的涟漪从岸边散开。一场交谈结束后，心底是松快还是微微发紧，值得听一听。感受能提醒你在意什么，至于对方的心意，可以留待求证。",
+    "tip": "给自己一小段安静的空白。写下相处中最自在的片刻，也记下那句让你迟疑的话。",
+    "quote": "湖面静下来，心事便有了倒影",
+    "hook": "安静片刻，你听见了怎样的需要？",
+    "pace": "space"
   },
   {
     "slot": 5,
@@ -1308,10 +1429,11 @@ const CARDS = [
       "拨云见月",
       "直视感受"
     ],
-    "climate": "湖面雾气遮住倒影，反复低头窥探反而搅浑清波。过度向内揣摩容易让思绪打结，今天适合把压在心底的闷气透出来，别让模糊猜测偷走一整天的好心情。你把太多精力耗在脑补未说出口的潜台词里，逆位湖面提醒把猜测换成简单坦荡。",
-    "tip": "停止侦探式翻查动态，把真实感受坦然摆在自己面前。把“他是不是”替换成“我此刻舒不舒服”。",
-    "quote": "拨开自我消耗的薄雾，清朗答案就在眼前",
-    "hook": "脑内小剧场停不下来？让深度解牌帮你理清头绪。"
+    "climate": "湖面起雾，越俯身追寻倒影，水纹越乱。一个停顿可能有许多缘由，反复揣摩很容易把担心当成事实。先从雾里退一步，给尚未说出口的部分留一处空白。",
+    "tip": "把纸分成两栏，左边写亲眼看见的事，右边写自己的猜想。只挑一个真正影响你的疑问去确认。",
+    "quote": "雾里看不清的地方，可以留白",
+    "hook": "哪一笔是事实，哪一笔是想象？",
+    "pace": "step"
   },
   {
     "slot": 6,
@@ -1323,12 +1445,13 @@ const CARDS = [
     "keywords": [
       "丰盈滋养",
       "自然盛放",
-      "温暖磁场"
+      "悦己日常"
     ],
-    "climate": "暮春庭院繁花缀满藤架，果实温润散发草木清甜。花园繁花正茂，今天是极具魅力与松弛感的一天，越是尽情享受美食、衣裙与阳光，感情磁场越是顺滑明亮。你的生命力与松弛美感正处于丰盈期，用心取悦自己时散发出的暖意，正是。",
-    "tip": "先把自己哄开心，顺手递出去的那份温柔才最动人。你是盛开的花园本身，无需追着蝴蝶奔跑。",
-    "quote": "先把自己的花园养到繁茂，清风自会携香而来",
-    "hook": "想把这份丰盈磁场延续到眼前困惑？开启专属解析。"
+    "climate": "暮春的花园里，藤架上开满了浅色的花，长椅还留着日光的温度。享受一顿合口的饭、一次自在的闲谈，都在滋养你的日常。心有余裕时，善意也更容易自然流露。",
+    "tip": "替自己挑一件今天就能享受的小事，郑重地为它留出时间。开心的时刻，独自珍藏也很好。",
+    "quote": "先让自己的花园开花",
+    "hook": "今天，你想把哪一种温柔留给自己？",
+    "pace": "space"
   },
   {
     "slot": 7,
@@ -1342,10 +1465,11 @@ const CARDS = [
       "自我浇灌",
       "守住底线"
     ],
-    "climate": "藤蔓过度向外攀爬，主根水分被分流得略显干渴。单向输出太久难免心累，今天最需要做的不是继续加码付出，而是把流散在外的精力稳稳收回来滋养自己。你近来把太多关怀与耐心倾倒在对方身上，逆位提醒先关掉单向灌溉阀门，把。",
-    "tip": "少操心对方有没有吃饭开心，先问问自己今天累不累。讨好换不来偏爱，势均力敌的滋养才长久。",
-    "quote": "把偏爱先倒回自己杯中，爱才不会干涸",
-    "hook": "感觉越付出越委屈？看看这张逆位牌给出的破局点。"
+    "climate": "藤蔓一路攀向墙外，根旁的泥土却有些干。总在惦记别人冷暖时，自己的疲倦容易被忽略。把水壶移回脚边，给自己的生活也留一份耐心和照料。",
+    "tip": "答应下一件请求前，先看看自己的时间和精力。忙不过来时，坦然说一句今天不方便。",
+    "quote": "把偏爱也倒进自己的杯中",
+    "hook": "哪一份额外的照顾，今天可以先放下？",
+    "pace": "space"
   },
   {
     "slot": 8,
@@ -1359,10 +1483,11 @@ const CARDS = [
       "清晰标准",
       "稳如磐石"
     ],
-    "climate": "青灰石阶规整稳固，城堡檐角在暮色里勾勒清晰轮廓。石座象征踏实与可控感，今天的你头脑格外清亮，适合给飘忽的互动立下舒服的框架，筛出真正稳重的人。温和而明确的底线最能筛出认真的人，今天适合用清晰笃定的态度表达你。",
-    "tip": "想要什么就坦荡说出来，清晰的边界会带来意想不到的尊重。有原则的温柔比无条件退让更受尊重。",
-    "quote": "清晰的底线，是对彼此最体面的温柔守护",
-    "hook": "想优雅立住边界又不显得强硬？点开深度指引参考。"
+    "climate": "暮色勾出石阶的轮廓，每一步都有稳稳的落点。关系里的边界也可以这样清楚。什么时候方便联系，哪些玩笑听着不舒服，都值得用平常的语气说给彼此听。",
+    "tip": "挑一条常被忽略的需要，说明自己能接受的范围，也给对方表达不同意见的空间。",
+    "quote": "边界清晰，温柔也有了依托",
+    "hook": "你希望彼此共同守住哪一条约定？",
+    "pace": "step"
   },
   {
     "slot": 9,
@@ -1376,10 +1501,11 @@ const CARDS = [
       "告别较劲",
       "柔和弹性"
     ],
-    "climate": "紧绷的铁闸生出细锈，过度防御反而隔绝了柔和微风。攥得太紧的手心反而接不住礼物，今天试着把紧绷的防备松开一格，柔和沟通比硬碰硬更有效力。你害怕失控于是用冷硬态度武装自己，逆位石座提醒在安全范围内允许一点柔软与。",
-    "tip": "遇到小摩擦先深呼吸三秒，别让倔强替你说了伤人的反话。放松控制不是放弃底线，而是不再和自己。",
-    "quote": "允许自己有一点柔软，同样是强大的底气",
-    "hook": "总在硬撑与委屈之间摇摆？看看逆位石座怎么拆解。"
+    "climate": "石墙挡住了夜雨，也隔住了清晨的花香。有时越怕被误解，说出口的话越像一道铁闸。守住在意的原则之余，试着给表达方式留一点转弯的余地。",
+    "tip": "若想说反话，先停一停。把那句带刺的试探换成一个具体请求，仍然可以保留拒绝的权利。",
+    "quote": "柔软的语气，也能守住坚定的心",
+    "hook": "哪一处可以商量，哪一处需要坚持？",
+    "pace": "step"
   },
   {
     "slot": 10,
@@ -1393,10 +1519,11 @@ const CARDS = [
       "坦诚约定",
       "稳重信赖"
     ],
-    "climate": "古铜灯盏并排点亮，诚挚约定在暖光里透出安稳份量。微光聚于诚信之所，今天特别适合跳出肤浅寒暄，通过走心交流确认你们对生活与感情的步调是否合拍。这段关系正在检验深层三观与契合度，坦诚聊聊彼此看重的生活观念，会比。",
-    "tip": "留意对方对待承诺的态度，比动听情话更能说明长久分量。只和尊重你核心价值的人建立长久羁绊。",
-    "quote": "势均力敌的真诚，胜过千百句飘忽甜言",
-    "hook": "想知道你们的频率到底合不合拍？解锁深度映射。"
+    "climate": "两盏铜灯并排亮起，灯芯各有长短。谈起未来之前，可以先听听彼此怎样看待寻常的一天。如何分配时间、怎样面对失约，这些小事里藏着各自珍视的东西。",
+    "tip": "聊聊一件具体的小约定，看看双方是否都愿意兑现。若安排有变，也可以提前商量如何调整。",
+    "quote": "信赖，在一件件小事里生根",
+    "hook": "哪一种日常，让你觉得值得信赖？",
+    "pace": "step"
   },
   {
     "slot": 11,
@@ -1410,10 +1537,11 @@ const CARDS = [
       "忠于本心",
       "自在定义"
     ],
-    "climate": "陈旧模板的木框出现裂纹，新枝正从框外自由探出。今天适合给头脑松绑，跳出“别人家怎么谈恋爱”的刻板比较，用更自由轻盈的眼光重新审视眼前这份联结。旁人的恋爱剧本未必适合你，逆位提醒撕掉“应该怎样”的陈旧标签，按。",
-    "tip": "合不合适只有你的心最清楚，别把评判权交给围观者。别人的评价只是噪音，你的真实体验才是唯一。",
-    "quote": "撕掉千篇一律的剧本，你的感受就是标准",
-    "hook": "卡在“应该”与“想要”的夹缝里？看看破框建议。"
+    "climate": "旧木框边探出一枝新绿，叶子朝着有光的方向舒展。别人的相处方式再动人，也未必合你的心意。把旁人的时间表收起来，听听自己此刻真正向往的生活。",
+    "tip": "写下一个常让你紧张的“应该”，试着把它改成“我愿意”。若读起来仍然勉强，就先保留选择。",
+    "quote": "你的日子，可以有自己的章法",
+    "hook": "换掉旁人的剧本，你愿意怎样安排这一页？",
+    "pace": "space"
   },
   {
     "slot": 12,
@@ -1427,10 +1555,11 @@ const CARDS = [
       "坦然选择",
       "同频升温"
     ],
-    "climate": "暮蓝天幕双星遥相辉映，光束交汇却仍各自保有轨道。双星彼此映照，今天的情感温度柔软上扬，主动递出的一句真诚认可，很可能换来意料之外的欣喜回响。清晰的双向吸引力正在显现，真诚回应加上不卑不亢的姿态，会让好感顺理。",
-    "tip": "喜欢就自然流露三分暖意，大大方方的态度最让人心动。最好的靠近是各自完整又彼此照亮。",
-    "quote": "彼此照亮又各自独立，是心动最美的模样",
-    "hook": "想看清这段心动如何稳步升温？点开专属解读。"
+    "climate": "暮蓝天幕上，双星各有轨道，也分享同一片光。喜欢可以从一次坦荡的回应开始。你愿意走近一步，也能留意对方是否同样愿意，彼此的选择都值得珍惜。",
+    "tip": "说出一件具体欣赏的小事，说完就听听对方的感受。若彼此都想继续，再一起商量下一步。",
+    "quote": "各自明亮，也能彼此照见",
+    "hook": "最近哪一次靠近，得到了双向的回应？",
+    "pace": "step"
   },
   {
     "slot": 13,
@@ -1444,10 +1573,11 @@ const CARDS = [
       "告别摇摆",
       "清醒取舍"
     ],
-    "climate": "两道轨道短暂错峰交错，星光提醒先校准自我重心。星轨短暂错拍时，越追越容易拧巴。今天把重心撤回自己脚下，不纠缠不内耗，反而能把局面看得透亮。犹豫拉扯正在消耗你的精力，逆位双星提醒停止左右摇摆，先站稳自己的轨道。",
-    "tip": "停止单方面迁就对方的忽冷忽热，先照顾好自己的情绪秩序。如果对方一直含糊其辞，你的清醒退出。",
-    "quote": "当轨道不再同频，先回到自己的中心发光",
-    "hook": "在进退两难里反复拉扯？看看如何优雅站稳重心。"
+    "climate": "两道星轨暂时错开，追着光点跑久了，也会忘记自己原来的方向。若每一次靠近都需要你放弃原有安排，可以先停下来看一看，这份迁就是否出于自愿。",
+    "tip": "保留今天原本的计划。面对含糊的邀约，等时间地点确定后，再决定自己是否参加。",
+    "quote": "星轨错开时，先站稳自己的位置",
+    "hook": "哪一次让步，已经超出你的意愿？",
+    "pace": "space"
   },
   {
     "slot": 14,
@@ -1458,13 +1588,14 @@ const CARDS = [
     "artKey": "SUN",
     "keywords": [
       "破晓推进",
-      "果决直球",
+      "坦率行动",
       "掌舵节奏"
     ],
-    "climate": "朝霞破开云层，银轮沿清晰大道稳健提速前行。朝霞照亮前路，今天行动力满格，适合打破拖沓停滞的氛围，用一次利落大方的直球打开全新局面。拖延已久的僵局迎来破冰窗口，干脆利落的直球行动比原地观望更能带来清爽痛快的结。",
-    "tip": "选定一个清晰小目标果断执行，痛快出击胜过百般纠结。",
-    "quote": "把方向盘握在自己手里，每一步都自带晨光",
-    "hook": "准备打出一记漂亮直球？来看看最佳切入姿势。"
+    "climate": "晨光穿过云层，前方的岔路渐渐显出轮廓。与其同时赶往好几个方向，可以挑一件由自己作主的小事。清楚表达意愿，也尊重彼此随时停下来的自由。",
+    "tip": "为今天选一个可以完成的小目标。把“得到满意答复”换成“清楚说出一次想法”，做到就歇一歇。",
+    "quote": "握稳自己的方向，走好眼前一步",
+    "hook": "有什么事，不必等待别人点头就能开始？",
+    "pace": "step"
   },
   {
     "slot": 15,
@@ -1478,10 +1609,11 @@ const CARDS = [
       "稳住方向",
       "戒急戒躁"
     ],
-    "climate": "车轮驶入石子路，急踩油门反而容易偏离原定方向。急于求成容易让彼此都感到压迫，今天给关系挂上慢挡，退后半步喘口气，原本紧绷的结反而会悄悄松开。太想立刻拿到确定结果会让你失去从容，逆位战车提醒先松开油门，慢下来。",
-    "tip": "把催促的话咽回去，给彼此留出消化与呼吸的缓冲空间。稳住节奏不失控，才是真正的局面掌控者。",
-    "quote": "稳住节奏不慌乱，比盲目加速更接近抵达",
-    "hook": "越急着推进反而越卡顿？看看减速后的转机在哪。"
+    "climate": "车轮驶上碎石路，越急着加速，颠簸越明显。很想马上得到答复时，先听听这份着急从哪里来。给彼此一点消化的时间，也给等候画一条合适的线。",
+    "tip": "把准备追问的消息暂存草稿，约好自己下一次查看的时间。到时仍无回应，就先安排自己的事。",
+    "quote": "慢下来，也是在照顾方向",
+    "hook": "此刻想加快脚步，是出于喜欢还是不安？",
+    "pace": "space"
   },
   {
     "slot": 16,
@@ -1495,10 +1627,11 @@ const CARDS = [
       "温润定力",
       "从容破冰"
     ],
-    "climate": "暖金绸带轻挽微风，温柔微笑里藏着不被摇动的定力。柔韧之心自带安抚气场，今天的你越是温声细语、不疾不徐，越能轻松融化误会，让对方卸下心防靠近你。你身上有种令人安心的温和力量，不必提高音量，平稳舒缓的表达就能轻。",
-    "tip": "遇到别扭气氛时，递一句轻巧温和的台阶往往立刻见效。柔韧是懂得安抚情绪，却绝不弄丢自身原则。",
-    "quote": "真正的定力，是把温柔留给爱，把坚定留给自己",
-    "hook": "想用四两拨千斤的方式化解卡点？点开深度指引。"
+    "climate": "暖金绸带在风里轻轻弯曲，结扣依然牢靠。面对不同意见，你可以认真听完，也可以稳稳说出自己的立场。温和与坚定放在一起，给一场难谈的对话留出余地。",
+    "tip": "试着先复述你听懂的部分，再说出自己在意的地方。若谈话里出现贬低或冒犯，你可以结束交谈。",
+    "quote": "温声说话，也有坚定的分量",
+    "hook": "哪一句真心话，值得你平静地说完？",
+    "pace": "step"
   },
   {
     "slot": 17,
@@ -1512,10 +1645,11 @@ const CARDS = [
       "接纳疲惫",
       "温柔充电"
     ],
-    "climate": "绷紧的琴弦发出轻颤，连续体谅让心底悄悄积了疲惫。再柔韧的弦也需要松一松，今天不必强装潇洒大度，坦然照顾好低电量的小情绪，休息好了气场立刻回归。你一直扮演懂事体贴的那一方，逆位提醒不必时刻保持完美大度，先安放。",
-    "tip": "电量不足时就果断下线充电，不勉强回消息也没关系。承认“我现在有点累”比勉强微笑更保护自己。",
-    "quote": "允许自己偶尔卸下懂事，心才能真正松弛下来",
-    "hook": "觉得一直在懂事硬撑？来听听牌面给你的暖心支招。"
+    "climate": "绷了很久的琴弦，轻轻一碰就会颤动。总在体谅别人的人，也有想被接住的时刻。若今天实在没有余力，可以暂时卸下照顾气氛的责任，给疲倦一个安放之处。",
+    "tip": "为自己留出半小时，关掉不紧急的提醒。需要晚些回复时，简单说明现在想休息就好。",
+    "quote": "偶尔卸下懂事，听听自己的心",
+    "hook": "你上一次坦然说累，是什么时候？",
+    "pace": "space"
   },
   {
     "slot": 18,
@@ -1529,10 +1663,11 @@ const CARDS = [
       "澄明独处",
       "向内生光"
     ],
-    "climate": "深蓝山径一盏暖黄手灯亮起，独处片刻反而万籁澄明。一盏暖灯足以照亮脚下三尺，今天最适合暂时从社交拉扯中退一步，在安静独处里迅速找回清澈底气。喧嚣之外的短暂抽离极其宝贵，今天不必急着从对方嘴里找答案，安静独处就。",
-    "tip": "把手机放远一小时，你会惊讶地发现焦虑瞬间轻了一大半。",
-    "quote": "先点亮自己手里的灯，夜色就再也困不住你",
-    "hook": "想借这盏明灯照清眼前迷雾？翻开深度解读看看。"
+    "climate": "夜色铺满山径，手灯只照亮脚边几步。独处也有这样温柔的尺度，不必一次想透整段关系。让外面的声音安静片刻，先辨认自己想走的下一小段路。",
+    "tip": "把手机放远一会儿，散步时只带一个问题。回来后记下自己的想法，暂时不用征求旁人的意见。",
+    "quote": "一盏小灯，足够照亮下一步",
+    "hook": "没有旁人的意见时，你会怎样选择？",
+    "pace": "space"
   },
   {
     "slot": 19,
@@ -1546,10 +1681,11 @@ const CARDS = [
       "走出孤岛",
       "重拾烟火"
     ],
-    "climate": "久闭的木窗轻轻推开一条缝，外界清风与人声温柔涌入。独处太久容易钻牛角尖，今天适合推开窗门见见太阳与朋友，流动起来的人间烟火会立刻冲散沉闷感。一个人把心事捂得太久容易越想越窄，逆位提灯在鼓励你推窗透气，去真实。",
-    "tip": "出门走走换个场景，别一个人闷头在屏幕前越想越难过。敞开心扉不是盲目交付，而是拒绝困在旧情。",
-    "quote": "推开窗让阳光照进来，心事就没那么沉重了",
-    "hook": "感觉自己困在情绪小房间里？来看看破局透气指南。"
+    "climate": "久闭的木窗推开一条缝，巷口传来熟悉的笑声。独自想了很久仍在原地打转时，可以换个有烟火气的地方坐坐。你可以享受陪伴，也有权把心事留在自己这里。",
+    "tip": "去熟悉的小店吃顿饭，或约信任的朋友走一段路。若只想有人陪，提前说清今天不需要建议。",
+    "quote": "窗外的烟火，也能陪你坐一会儿",
+    "hook": "此刻，你更想被倾听还是被陪伴？",
+    "pace": "step"
   },
   {
     "slot": 20,
@@ -1559,14 +1695,15 @@ const CARDS = [
     "reversed": false,
     "artKey": "WHEEL",
     "keywords": [
-      "顺风转机",
+      "随风而行",
       "灵动破局",
-      "轻巧接招"
+      "从容应变"
     ],
-    "climate": "鎏金星环顺势轻转，停滞的风帆忽然迎来一阵清亮顺风。星轮悄然转动，今天的感情气流充满灵动变数，可能一句无心插柳的问候就能让僵局瞬间柳暗花明。原本僵持的小气候正在悄然松动，不必强行拉扯，顺着自然出现的契机轻巧接。",
-    "tip": "保持轻松敏锐，顺着今天冒出来的小巧合自然接话吧。保持开放与灵活，顺风来时大方微笑接住。",
-    "quote": "不必对抗季节流转，顺风起时微笑张帆就好",
-    "hook": "想知道这阵顺风会带来怎样的转折？点开深度视角。"
+    "climate": "鎏金星轮轻转，停泊的帆船迎来一阵风。计划里的空档、偶然听见的话题，都可以成为新的起点。遇到感兴趣的变化，不妨先试一小步，之后仍能调整方向。",
+    "tip": "留一点未排满的时间给偶然的兴致。顺着一个聊得来的话题多问一句，若兴致不同也可以自然收尾。",
+    "quote": "风来的时候，不妨轻轻张帆",
+    "hook": "今天有什么意外的小变化，值得一试？",
+    "pace": "step"
   },
   {
     "slot": 21,
@@ -1580,10 +1717,11 @@ const CARDS = [
       "换道破局",
       "拒绝重演"
     ],
-    "climate": "旧齿轮在同一刻度反复打滑，提醒该换一条新轨道行驶。同一套应对方式很难换来不同结局，今天察觉到熟悉拉扯感时，只要勇敢改写你的第一句回应，局面立刻不同。你们似乎又踩进了熟悉的拉扯剧本，逆位星轮提醒这次换一种完全。",
-    "tip": "打破惯性不需要大动干戈，换个更轻松的反应就够了。不重复旧回应，旧剧情就没法再消耗你。",
-    "quote": "只要你不再配合旧剧本，新故事立刻就开始",
-    "hook": "总觉得在同一个坑里打转？来看看怎么优雅跳出循环。"
+    "climate": "旧齿轮在同一格打滑，就像一段熟悉的对话又绕回开头。若每次沉默都由你匆忙填满，试着留意最先让你着急的那一刻。那里也许正是换个做法的起点。",
+    "tip": "记下最近两次相似的经过，圈出一个能由你改变的动作。下一次只改这一处，看看自己是否更自在。",
+    "quote": "熟悉的路口，也可以转个弯",
+    "hook": "哪一个习惯性的反应，最让你疲惫？",
+    "pace": "step"
   },
   {
     "slot": 22,
@@ -1597,10 +1735,11 @@ const CARDS = [
       "对等尊重",
       "坦荡沟通"
     ],
-    "climate": "琥珀秤盘在晨光里稳稳持平，轻重诚意一览无余。天平两端清澈明朗，今天非常利于理性沟通与对齐预期，不美化也不贬低，你会做出让自己最安心的判断。感情最舒服的姿态是互有回响，今天适合摘掉滤镜，客观看待双方的投入比例。",
-    "tip": "公平对待对方，更要公平对待一直很认真的你自己。清醒不是冷酷，而是保护彼此都能坦荡相处。",
-    "quote": "势均力敌的尊重，比委曲求全的陪伴更长久",
-    "hook": "想衡量眼前这份互动到底值不值得继续？开启解析。"
+    "climate": "晨光落在琥珀秤盘上，两端的分量渐渐清楚。相处中的公平很难用消息条数衡量，倒可以看看彼此的时间有没有被珍惜，意见不同时，双方是否都有说话的机会。",
+    "tip": "回想最近一次共同决定，分别写下两个人为此做过的调整。若觉得吃力，挑一处商量新的分工。",
+    "quote": "彼此的时间，都值得被珍惜",
+    "hook": "这一次，你的需要也被放上天平了吗？",
+    "pace": "step"
   },
   {
     "slot": 23,
@@ -1611,13 +1750,14 @@ const CARDS = [
     "artKey": "WHEEL",
     "keywords": [
       "停止自责",
-      "撤掉偏颇",
+      "体谅自己",
       "找回公允"
     ],
-    "climate": "秤盘一侧堆满自我苛责的砝码，指针悄悄偏向委屈那端。天平倾斜往往始于过度的自我怀疑，今天把挑剔自己的放大镜收起来，你会发现自己其实已经做得够体面。你太习惯把关系里的小卡顿全算在自己头上，逆位天平提醒立刻撤掉过。",
-    "tip": "先站在自己这边撑一次腰，别急着反思是不是自己太敏感。别替对方的不成熟买单，你的好意值得被。",
-    "quote": "别把别人的迟疑，算成你不够好的证据",
-    "hook": "心里憋着一股委屈却说不清？看看如何扶正天平。"
+    "climate": "秤盘一侧压满了自责，另一侧还空着。相处中的遗憾往往有许多来由，别急着全揽到自己身上。承认自己的疏忽，也把别人的选择放回原处。",
+    "tip": "把事情经过写给想象中的好友看。用你安慰好友时的语气读一遍，只为确实属于自己的部分负责。",
+    "quote": "别把别人的迟疑，算成自己的过错",
+    "hook": "如果这是朋友的经历，你会怎样看待？",
+    "pace": "space"
   },
   {
     "slot": 24,
@@ -1627,14 +1767,15 @@ const CARDS = [
     "reversed": false,
     "artKey": "MOON",
     "keywords": [
-      "战略暂停",
-      "换位俯瞰",
+      "适时停步",
+      "换位思考",
       "跳出盲区"
     ],
-    "climate": "银枝轻悬于静谧暮空，换个倒影角度竟看见别样星空。时光放慢一拍反而映出全景，今天与其在原地着急打转，不如潇洒后退一步换个视角，答案会变得格外清晰。此刻强推不如策略性暂停，试着跳出第一人称视角旁观全局，你会瞬间。",
-    "tip": "今天宜观察不宜强推，按兵不动反而最占心态优势。主动留白不是被动等待，而是高段位的从容观察。",
-    "quote": "跳出当局者的焦灼，风一吹就看清了全局",
-    "hook": "换个视角会看到什么隐藏真相？解锁深度映照。"
+    "climate": "银枝垂到水面，倒影里竟藏着岸上看不见的星空。一件事若来回想都只有一种解释，可以暂且放下结论。换个位置看，也许能发现被忽略的需要和选择。",
+    "tip": "为眼前的事写下两种可能的解释，标出各自缺少的依据。给自己约个回头再看的时间。",
+    "quote": "换个角度，水里也有一片星空",
+    "hook": "把目光移远一点，你还看见什么可能？",
+    "pace": "space"
   },
   {
     "slot": 25,
@@ -1648,10 +1789,11 @@ const CARDS = [
       "沙漏重启",
       "重掌时光"
     ],
-    "climate": "久悬的沙漏终于翻正，停滞的细沙重新轻快流淌起来。沙漏已经重新流动，今天是告别原地耗损的好日子，把目光从等待框移回丰富现实，你的精气神瞬间回满。无意义的观望已经足够久了，逆位沙漏提醒别再把宝贵青春押在漫长等待。",
-    "tip": "别再把日程围着某个人转，你的时间值得更热烈的安排。把等待的时间收回自己手里，生活马上重新。",
-    "quote": "停止干等的那一刻，你的好状态就全面回归了",
-    "hook": "不想再被动等待下去了？来看看立刻破局的行动步。"
+    "climate": "沙漏翻转，细沙重新流过狭窄的瓶颈。为一份迟迟未定的答复空出太多日子，难免觉得疲惫。你可以保留期待，同时把一直搁置的计划放回日程。",
+    "tip": "给等候定个合适的期限。过了约定时间仍没消息，就按自己的节奏去赴另一场约会，哪怕只是和一本书。",
+    "quote": "时间回到掌心，日子便有了去处",
+    "hook": "哪一件喜欢的事，已经为等待让路太久？",
+    "pace": "step"
   },
   {
     "slot": 26,
@@ -1662,13 +1804,14 @@ const CARDS = [
     "artKey": "EMPRESS",
     "keywords": [
       "温柔翻篇",
-      "旧壳脱落",
+      "辞别旧习",
       "清朗焕新"
     ],
-    "climate": "晚霞褪去旧色，暗蓝天际边正透出一线清澈新光。暮色交接总伴随清透晚风，今天非常适合给心里的陈旧杂物做次断舍离，放下沉重执念后整个人都会轻盈发亮。某些已经不再滋养你的旧执念正自然脱落，不必恋恋不舍，腾出干净空间。",
-    "tip": "大方告别消耗你的旧习惯，新气象已经在门外轻叩。",
-    "quote": "旧页合上的声音很轻，却替你腾出了满室新光",
-    "hook": "想知道翻篇之后该如何稳步焕新？点开专属指南。"
+    "climate": "晚霞收起最后一缕橘红，天边慢慢透出深蓝。结束一种习惯，心里难免空出一小块地方。允许自己怀念它曾带来的温暖，也给眼前的生活添一点新颜色。",
+    "tip": "挑一个已经不合时宜的小习惯，今晚用一件喜欢的新事替代它。先试一天，看看感受如何。",
+    "quote": "合上旧页，也为新光留一扇窗",
+    "hook": "哪些东西值得珍藏，哪些可以留在昨天？",
+    "pace": "step"
   },
   {
     "slot": 27,
@@ -1680,12 +1823,13 @@ const CARDS = [
     "keywords": [
       "温柔松手",
       "减少滞留",
-      "循序止损"
+      "循序向前"
     ],
-    "climate": "将落未落的枯叶还挂在枝头，攥得太紧反误了新芽冒头。舍不得是人之常情，今天不用逼自己立刻潇洒如风，只要比昨天少回头看一眼，新芽就多了一寸生长空间。你心里其实早有隐约答案，只是舍不得投入过的情绪沉没成本，逆位提。",
-    "tip": "放过过去也放过自己，每天一点点把注意力搬回当下生活。不需要一夜彻底放下，今天比昨天少消耗。",
-    "quote": "不必一夜彻底释怀，松开一点点就已经赢了",
-    "hook": "明明知道该放手却还是舍不得？看看温和脱困法。"
+    "climate": "枝头有一片迟迟未落的叶子，风吹过时仍在轻轻摇晃。认真投入过的感情，很难按日历告别。你可以带着一点不舍向前走，无需催自己在今夜彻底释怀。",
+    "tip": "把容易勾起回忆的物件暂时收进抽屉。等心里更从容些，再决定怎样安放这些纪念。",
+    "quote": "松开一点点，也算向前走",
+    "hook": "今天，怎样的告别才不让你为难？",
+    "pace": "space"
   },
   {
     "slot": 28,
@@ -1699,10 +1843,11 @@ const CARDS = [
       "细水长流",
       "舒缓默契"
     ],
-    "climate": "两泓清泉沿玉杯缓缓冲融，冷热交替间化作温润甘冽。星泉流淌不疾不徐，今天非常适合修补小误会或培养细水长流的舒适感，柔和耐心的语气就是最好的黏合剂。关系里的节奏差异完全可以温柔调匀，不急不躁、有来有往的耐心对话。",
-    "tip": "多一分倾听少一分急躁，温润的互动最能沉淀踏实好感。",
-    "quote": "最好的默契，是把冷暖调成彼此都舒服的温度",
-    "hook": "想把眼前的节奏调得更合拍舒服？看看深度建议。"
+    "climate": "两泓水从不同的山坡流来，在石潭里慢慢交汇。有人习惯边想边说，有人需要安静片刻才说得清。给不同的节奏都留个位置，默契才有机会一点点生长。",
+    "tip": "聊到分歧时，轮流把各自的想法讲完。选一个双方都能试行的小调整，过几天再交换感受。",
+    "quote": "默契，藏在彼此愿意调整的细节里",
+    "hook": "哪一种节奏，能让两个人都舒展些？",
+    "pace": "step"
   },
   {
     "slot": 29,
@@ -1716,10 +1861,11 @@ const CARDS = [
       "重塑平衡",
       "稳住水温"
     ],
-    "climate": "急水倒入浅杯溅起水花，节奏失衡让心绪泛起小焦躁。情绪水温起伏时最容易说错话，今天先别急着处理复杂分歧，把自己安顿舒服，很多小疙瘩自然会变小。冷热失衡或作息错位让你有点心里没底，逆位星泉提醒先把自己内部的水温。",
-    "tip": "觉察到心里发急就立刻按下暂停键，稳下来再回应。自己内心稳住了，外界的波动才带不偏你。",
-    "quote": "先把自己的心跳调回平稳，关系才能慢慢对齐",
-    "hook": "感觉冷热落差让人很不安？看看怎么稳住情绪天平。"
+    "climate": "急水倒进浅杯，水花溅湿了桌面。心绪忽冷忽热时，连一句寻常的话都容易听出别的意味。放慢倒水的速度，把疲倦、委屈和眼前要处理的事分开看看。",
+    "tip": "先照顾好吃饭和休息，再读一遍让你介意的话。若仍然难受，选一个彼此有空的时刻只谈这一件事。",
+    "quote": "杯中有余地，水面才容易平静",
+    "hook": "现在最需要安顿的，是哪一种感受？",
+    "pace": "space"
   },
   {
     "slot": 30,
@@ -1733,10 +1879,11 @@ const CARDS = [
       "清醒自持",
       "守住底色"
     ],
-    "climate": "暗夜丝绒间一缕绯红丝线灼灼发亮，吸引力浓烈却需清醒掌灯。绯红光晕让人心跳加快，今天极具浪漫张力，但也最考验清醒定力——享受悸动的同时，双脚要稳稳踩在地上。强烈的荷尔蒙或情绪牵引正把你牢牢拉住，享受心动之余别。",
-    "tip": "越是让你上头的人，越要放慢速度看清行动里的诚意。",
-    "quote": "心动可以炽热，但脚步始终要留给清醒的自己",
-    "hook": "觉得既上头又有点不安？点开深度视角清醒拆解。"
+    "climate": "绯红丝线掠过暗色丝绒，指尖也沾上一点热意。强烈的吸引让人想靠近，却很难单凭心跳判断彼此是否合适。尽兴感受这份悸动，也听听心底那声细小的迟疑。",
+    "tip": "在做亲密的决定前，问问自己是否真的愿意。即使先前答应过，感到不舒服时也可以随时停下。",
+    "quote": "心动可以炽热，选择始终在你手中",
+    "hook": "在这份吸引里，你能自在地说不吗？",
+    "pace": "space"
   },
   {
     "slot": 31,
@@ -1750,10 +1897,11 @@ const CARDS = [
       "重获自在",
       "清醒松绑"
     ],
-    "climate": "绕在手腕的红绳轻轻滑落，呼吸瞬间变得舒展而自由。缠绕心头的细线正在松开，今天是你找回主体感与轻松呼吸的绝佳节点，断掉内耗钩子后整个人神清气爽。你已经开始看穿那些反复消耗你的情绪钩子，逆位羁绊是极佳的松绑信号。",
-    "tip": "关掉那个总让你心跳一紧的提示音，感受彻底自在的一天。当你不再害怕失去，你就彻底拥有了自由。",
-    "quote": "松开消耗你的执念，你本就自由且闪闪发光",
-    "hook": "准备好彻底甩掉拉扯感？看看接下来的稳心步法。"
+    "climate": "绕在手腕的红绳松开一圈，指尖终于能自在活动。若一声提示音总能把你从喜欢的事里拽走，不妨试着拿回一点主动。你可以在意一个人，也可以决定何时回应。",
+    "tip": "暂时关闭一项不必要的提醒，完整做完一件自己的事，再由你决定要不要打开对话框。",
+    "quote": "留一点自由给自己的双手",
+    "hook": "你最想从哪一种牵扯里抽回身来？",
+    "pace": "step"
   },
   {
     "slot": 32,
@@ -1763,14 +1911,15 @@ const CARDS = [
     "reversed": false,
     "artKey": "STAR",
     "keywords": [
-      "真相显形",
-      "痛快祛魅",
+      "照见细节",
+      "重新审视",
       "破旧立实"
     ],
-    "climate": "一道清亮闪电照彻夜空，原本虚浮的雾墙瞬间显露真实轮廓。闪电虽然突然，却把一直看不清的角落照得雪亮。今天无论遇见坦白还是醒悟，都是把你推向更踏实境地的礼物。某个意料之外的小细节可能瞬间击碎滤镜，别慌张，早点看。",
-    "tip": "真相露面时先稳住呼吸，看清了就是赚到了清醒。打破脆弱幻想后，你才能在坚实地面上重新盖楼。",
-    "quote": "滤镜碎掉的那一瞬，真正属于你的清醒才刚刚开始",
-    "hook": "突然被一个细节戳醒不知怎么接招？点开深度拆解。"
+    "climate": "一道闪电照亮高塔，也照见墙面与想象中不同的纹路。发现新的细节，心里一时摇晃很自然。给自己一点站稳的时间，分清已经确认的事实和仍需了解的部分。",
+    "tip": "把听到的原话记下来，重要的部分尽量核实。若当下难以平静，先离开争论，稍后再作决定。",
+    "quote": "光照见裂缝，也照见脚下的地面",
+    "hook": "新发现的细节，改变了你原来的哪一个判断？",
+    "pace": "space"
   },
   {
     "slot": 33,
@@ -1780,14 +1929,15 @@ const CARDS = [
     "reversed": true,
     "artKey": "STAR",
     "keywords": [
-      "提前排雷",
+      "及时觉察",
       "温和摊开",
       "防微杜渐"
     ],
-    "climate": "远天闷雷缓缓散去，提前修补屋檐挡住了一场不必要的风雨。远处的乌云其实可以温和化解，今天适合趁气氛还平稳时把隐形小疙瘩轻轻说开，省得以后演变成大冷战。你已经察觉到隐患却还在犹豫要不要戳破，逆位提醒趁裂痕还小用。",
-    "tip": "趁情绪还没满溢，用最平静的声音说出你的真实介意。把小问题温柔摊开，远比忍到彻底寒心更省力。",
-    "quote": "把小疙瘩趁早轻轻解开，路才能走得安稳长远",
-    "hook": "想把隐忧优雅说出口又不伤和气？参考专属稳心句。"
+    "climate": "屋檐下偶尔滴下一颗水珠，抬头才看见瓦片间细小的空隙。有些介意虽小，累积久了也会让人想躲开。趁还能平静交谈，把其中一件轻轻摊开。",
+    "tip": "挑一个不赶时间的片刻，说清哪件事让你不舒服，以及下次希望怎样处理。给对方留出回应的时间。",
+    "quote": "小小的介意，也值得被认真听见",
+    "hook": "哪件看似微小的事，已经让你几次皱眉？",
+    "pace": "step"
   },
   {
     "slot": 34,
@@ -1798,13 +1948,14 @@ const CARDS = [
     "artKey": "STAR",
     "keywords": [
       "星河微光",
-      "温柔自愈",
+      "珍藏善意",
       "清澈希望"
     ],
-    "climate": "墨蓝天鹅绒缀满清朗星河，微光温柔却足够指引长夜。静夜星辰自带抚慰力量，今天心境格外澄明柔和，之前的小疲惫会悄悄消融，你正以最温柔漂亮的姿态发光。情绪的潮水正在温和退去，一颗清澈明亮的星正在心里亮起，保持真诚。",
-    "tip": "相信温柔真诚自有回音，今晚早些安睡把星光攒进梦里。",
-    "quote": "哪怕夜色还长，你心里的星光早已足够明亮",
-    "hook": "想看看这束星光具体照亮你哪段困惑？解锁深度解读。"
+    "climate": "墨蓝夜幕上散落着几颗星，光很轻，恰好够看清窗边的花。对未来还没有把握时，也可以珍惜已经收到的善意。哪怕只是一句耐心的问候，都值得在心里留一小会儿。",
+    "tip": "睡前记下一次让你感到被尊重的互动，写清打动你的细节。把它当成日后识别好意的参照。",
+    "quote": "微小的善意，也有自己的光",
+    "hook": "最近哪一份善意，让你愿意再多一点期待？",
+    "pace": "space"
   },
   {
     "slot": 35,
@@ -1816,12 +1967,13 @@ const CARDS = [
     "keywords": [
       "云后有星",
       "重拾底气",
-      "告别气馁"
+      "接纳失落"
     ],
-    "climate": "薄云短暂遮住星光，其实星河一直在云层上方静静闪烁。偶尔对感情感到疲倦太正常了，今天不必勉强打鸡血，允许自己躲在云后小憩片刻，自信很快就会自己亮回来。接连的小失望让你有点提不起劲，逆位星辰轻声告诉你不是你不值。",
-    "tip": "今天只做能让你立刻开心的小事，把自信一格一格充回来。一段不顺畅的互动，定义不了你整个人生。",
-    "quote": "云层只是路过，你原本就闪耀在属于自己的星河",
-    "hook": "心里有点灰扑扑提不起劲？让深度解析给你暖心托底。"
+    "climate": "薄云暂时遮住星光，夜空显得比往常寂静。接连遇到失望，难免会怀疑自己的吸引力。一段互动的冷暖只说明这一次相处的感受，无法替你衡量自身的价值。",
+    "tip": "翻看一张自己喜欢的生活照，记起那天让你开心的原因。挑一件可以重温的小事，慢慢去做。",
+    "quote": "云有聚散，你的光仍在",
+    "hook": "除了被喜欢，你还欣赏自己哪一点？",
+    "pace": "space"
   },
   {
     "slot": 36,
@@ -1835,10 +1987,11 @@ const CARDS = [
       "暂缓定论",
       "安稳过夜"
     ],
-    "climate": "银灰雾霭笼罩圆月，岸边倒影拉长却藏着细腻潜流。满月隔雾自带朦胧美，却也让夜晚思绪格外敏感。今天别在情绪迷雾里做决定，好好睡一觉，明早一切自会清朗。眼下信息确实还不完整，模糊不安感容易放大情绪，今天最聪明的做。",
-    "tip": "晚上十点后不发情绪消息、不做重大决定，就是最佳护身符。",
-    "quote": "迷雾里不必急着奔跑，安稳等到天亮就是答案",
-    "hook": "被忽明忽暗的气氛绕晕了？点开深度视角拨开薄雾。"
+    "climate": "满月隔着薄雾，岸边树影被夜色拉长。消息不完整时，担心很容易替空白写下结局。今晚可以承认自己还看不清，暂时把重要的判断留给光线更好的时候。",
+    "tip": "把想在深夜发出的长消息写进备忘录。明天再读一遍，看看哪些是事实，哪些是希望被理解的心情。",
+    "quote": "夜雾未散，答案可以再等等",
+    "hook": "哪一个结论，还缺少足够的依据？",
+    "pace": "space"
   },
   {
     "slot": 37,
@@ -1849,13 +2002,14 @@ const CARDS = [
     "artKey": "MOON",
     "keywords": [
       "雾散见明",
-      "误会冰释",
+      "澄清误会",
       "心绪落定"
     ],
-    "climate": "晨风吹散江面宿雾，藏在阴影里的岸线终于完整显现。宿雾正在肉眼可见地退场，今天非常容易迎来“原来如此”的豁然开朗时刻，心头大石落地后整个人格外爽利。困扰你多日的模糊疑团正在松动消散，逆位满月带来豁然开朗的通透。",
-    "tip": "顺手解开那个悬而未决的小疑问，你会立刻收获踏实轻松。看清真相后心里就踏实了，按清爽事实轻。",
-    "quote": "薄雾散尽之后，留在眼前的都是清澈踏实的风景",
-    "hook": "想知道雾散之后该如何顺势走稳？翻开专属解析。"
+    "climate": "晨风吹开水面的雾，远处的岸线一点点显出来。当新的信息与原先的猜想不同，允许自己修正看法。误会澄清之后，曾经受过的委屈也仍然值得好好照顾。",
+    "tip": "用自己的话复述一遍刚确认的内容，问问有没有理解偏差。若还有疑问，留待下一次慢慢说清。",
+    "quote": "雾散一寸，就看清一寸岸线",
+    "hook": "知道这些以后，你想怎样更新自己的判断？",
+    "pace": "step"
   },
   {
     "slot": 38,
@@ -1869,10 +2023,11 @@ const CARDS = [
       "坦率明朗",
       "欢喜高光"
     ],
-    "climate": "琥珀暖阳洒满庭院，明朗笑声与坦率善意毫无遮掩。晴日当空万里无云，今天你的感染力与好人缘全线拉满，坦率热情的姿态就是最迷人的开场，大胆去收获快乐吧。今天是明朗坦荡的高光能量，无需弯弯绕绕，大方真诚的笑容与直接。",
-    "tip": "今天适合把开心和欣赏直接说出来，真诚就是最强必杀技。",
-    "quote": "你大大方方绽放笑容的样子，就是最好的晴天",
-    "hook": "趁着这波满格晴日能量，看看如何把困惑彻底照亮。"
+    "climate": "午后的阳光越过院墙，照亮桌上一盘切开的橙子。快乐有时很具体，是一件聊得投缘的小事，或是被认真听完的笑话。喜欢这样的时刻，不妨大方说出来。",
+    "tip": "把一句笼统的赞美换成一个真实细节。说说哪一刻让你觉得开心，别给这份欣赏附加回报的条件。",
+    "quote": "坦荡地说出欢喜，像推开一扇晴窗",
+    "hook": "哪一刻的笑意，你想让对方知道？",
+    "pace": "step"
   },
   {
     "slot": 39,
@@ -1886,10 +2041,11 @@ const CARDS = [
       "柔和余温",
       "卸下完美"
     ],
-    "climate": "午后云朵短暂遮阳，光线略微柔和却依然保有温热余温。太阳躲进云后半小时并不代表冬天来了，今天允许关系和自己都处于舒缓平淡档，安稳平静同样很珍贵。高光热络之后难免有短暂平淡期，逆位晴日提醒不必焦虑热度下降，也无。",
-    "tip": "不强求每场对话都满分高光，松弛平淡反而更显长久。真正舒服的关系经得起平淡日子的安静陪伴。",
-    "quote": "经得起平淡午后的温热，比短暂烟火更让人安心",
-    "hook": "担心热度变淡心里有点发慌？看看暖心稳态解读。"
+    "climate": "一朵云移过庭院，地上的光斑淡了些，石凳仍有余温。热闹过后的一点安静，未必意味着疏远。除了聊天时的热度，也留意平淡日子里关心是否依然具体。",
+    "tip": "今天不必为了填满沉默刻意找话题。安静做一件喜欢的事，晚些时候再看看自己想不想聊天。",
+    "quote": "平淡的午后，也有阳光的余温",
+    "hook": "少了热闹，什么细节仍让你感觉踏实？",
+    "pace": "space"
   },
   {
     "slot": 40,
@@ -1903,10 +2059,11 @@ const CARDS = [
       "诚实决断",
       "清越回响"
     ],
-    "climate": "清越铜钟在破晓轻鸣，一声回响唤醒心底尘封的清晰决定。清亮钟声敲散混沌，今天极具觉醒与焕新力量，无论是重启真诚沟通还是利落告别旧章，都会让你倍感痛快。内心深处一直回荡的声音此刻格外清楚，今天适合诚实面对自己的。",
-    "tip": "心底最先冒出来的那个清晰念头，往往就是最诚实的指引。",
-    "quote": "听清心底那声清越回响，所有犹豫都会烟消云散",
-    "hook": "这声晨钟正在提醒你什么重要选择？点开深度解析。"
+    "climate": "破晓时分，钟声在屋顶之间回荡。有个念头也许已经几次叩响心门，值得你停下来听完。把愿望和现实放在一起看看，再决定哪一步是自己愿意承担的选择。",
+    "tip": "写下一个反复出现的愿望，再列出实现它需要的条件。选一件力所能及的小事，作为今天的开始。",
+    "quote": "听清自己的声音，再回应世界",
+    "hook": "哪一个愿望，已经在心里回响很久？",
+    "pace": "step"
   },
   {
     "slot": 41,
@@ -1916,14 +2073,15 @@ const CARDS = [
     "reversed": true,
     "artKey": "LANTERN",
     "keywords": [
-      "停止自疑",
+      "减少自疑",
       "和解过往",
       "轻快迈步"
     ],
-    "climate": "钟摆在原地轻晃，过于在意回音反而迟迟不敢敲出第一声。回头看太久容易绊倒脚下，今天把“早知道”从词典里删掉，接纳不完美的过往，才能轻装迎接此刻的好事。你因为太害怕做错决定而反复回看过去，逆位晨钟提醒放下对完美。",
-    "tip": "别再反复回放尴尬细节了，其实根本没人像你这样苛责自己。过去的自己已经尽力，不必拿今天的清。",
-    "quote": "和曾经认真的自己温柔和解，步伐才会重新轻盈",
-    "hook": "总在懊悔和犹豫里来回踱步？看看如何轻快破冰。"
+    "climate": "钟声已经远去，窗边还留着细细的余响。回望旧事时，今天的你知道得更多，难免会想当初还能怎样做。也请记得，那时的你只能凭当时拥有的线索作选择。",
+    "tip": "把一句“早知道”改写成“下一次我愿意试试”。若确有需要弥补的地方，想一个尊重彼此边界的办法。",
+    "quote": "把经验带走，把苛责留在昨天",
+    "hook": "从这段经历里，你想带走哪一点提醒？",
+    "pace": "space"
   },
   {
     "slot": 42,
@@ -1937,10 +2095,11 @@ const CARDS = [
       "阶段丰收",
       "从容圆融"
     ],
-    "climate": "璀璨星环合拢成完整圆弧，丰盈自洽的暖意从中心自然荡开。星环合圆自有光辉，今天你整体能量稳健舒展，内心充盈踏实，无论是甜蜜推进还是独自璀璨都格外顺手。一个重要阶段正走向漂亮收官，你自身已足够丰盈完整，不再需要。",
-    "tip": "大大方方欣赏如今越来越稳的自己，你的好状态就是最好磁铁。",
-    "quote": "当你本身就是完整星环，相遇便成了锦上添花",
-    "hook": "站在圆融高点回望眼前小困惑，看看更广阔的视角。"
+    "climate": "星环在夜空中合拢，一路走过的光点都有了位置。回望这一段日子，也许你比从前更懂得表达喜欢，更敢于拒绝勉强。无论身边是否有人同行，这些成长都属于你。",
+    "tip": "记下一件过去很难、如今能坦然做到的事。用一顿喜欢的晚餐，庆祝这份只有你最清楚的进步。",
+    "quote": "你自有完整的光，相遇是锦上添花",
+    "hook": "走到今天，你最想感谢自己哪一次选择？",
+    "pace": "space"
   },
   {
     "slot": 43,
@@ -1954,68 +2113,79 @@ const CARDS = [
       "补齐细节",
       "体面句号"
     ],
-    "climate": "圆环尚差最后一段轻巧勾勒，收尾之前别急着草草合卷。距离真正踏实只差最后一点细心打磨，今天适合耐心补齐遗漏的小沟通或小告别，收好这一章再轻快开新局。这件事离真正尘埃落定只差最后一步诚实收尾，逆位星环提醒别半途。",
-    "tip": "给悬着的小事画一个体面清爽的句号，心里立刻就轻快了。好好收尾是对自己最体面的交代，不留烂。",
-    "quote": "把这一章体面稳妥地收尾，下一程才会毫无挂碍",
-    "hook": "离彻底踏实还差哪最后一块拼图？点开深度解读。"
+    "climate": "星环还留着一道小小的缺口，像信纸上迟迟没有落下的最后一笔。收尾未必需要等到两个人都满意。有些话可以说清，有些答案也可以由你决定不再追问。",
+    "tip": "列出还悬着的小事，选一件能独立完成的收好。若彼此约定不再联系，就把告别写给自己。",
+    "quote": "最后一笔，也可以写给自己",
+    "hook": "哪一件未完的小事，可以由你亲手收尾？",
+    "pace": "step"
   }
 ];
 
 const STATES = [
   { key: "ambiguous", label: "暧昧拉扯", desc: "忽冷忽热 / 试探推进", dilemmas: [
     { code: "AMB_01", label: "消息忽冷忽热，今天该主动吗？", high: false },
-    { code: "AMB_02", label: "他对我究竟是真心还是礼貌？", high: false },
+    { code: "AMB_02", label: "对方对我究竟是真心还是礼貌？", high: false },
     { code: "AMB_03", label: "进度停滞了，该怎么自然推进？", high: false },
-    { code: "AMB_04", label: "总在猜他心思，如何稳住自己？", high: true }
+    { code: "AMB_04", label: "总在猜对方的心思，如何稳住自己？", high: true }
   ]},
   { key: "dating", label: "恋爱磨合", desc: "冷战破冰 / 安全感沟通", dilemmas: [
     { code: "DAT_01", label: "刚吵完架/冷战，今天怎么破冰？", high: true },
-    { code: "DAT_02", label: "感觉他变淡了，是我想太多吗？", high: true },
+    { code: "DAT_02", label: "感觉对方变淡了，是我想太多吗？", high: true },
     { code: "DAT_03", label: "异地/忙碌没安全感，怎么沟通？", high: false },
     { code: "DAT_04", label: "这件事该摊开说还是先冷处理？", high: false }
   ]},
   { key: "ex_missing", label: "思念前任", desc: "克制稳心 / 温柔翻篇", dilemmas: [
-    { code: "EX_01", label: "还是忍不住想他，该发消息吗？", high: true },
-    { code: "EX_02", label: "他现在还会想起我吗？", high: true },
+    { code: "EX_01", label: "还是忍不住想起对方，该发消息吗？", high: true },
+    { code: "EX_02", label: "对方现在还会想起我吗？", high: true },
     { code: "EX_03", label: "总想看对方动态，怎么停下来？", high: true },
     { code: "EX_04", label: "这段关系真的该彻底翻篇了吗？", high: true }
   ]},
   { key: "single", label: "单身期待", desc: "自在发光 / 新缘分节奏", dilemmas: [
-    { code: "SGL_01", label: "近期感情磁场如何，会有新缘分吗？", high: false },
+    { code: "SGL_01", label: "期待新缘分，怎样为相遇留点空间？", high: false },
     { code: "SGL_02", label: "怕受伤不敢开始，怎么调整心态？", high: false },
     { code: "SGL_03", label: "现在适合主动认识新的人吗？", high: false },
     { code: "SGL_04", label: "空窗期有点孤单，今天怎么爱自己？", high: true }
   ]}
 ];
 
+const DEBUG = new URLSearchParams(location.search).get("debug") === "1";
+document.body.classList.toggle("debug", DEBUG);
 const STORE_KEY = "mcb_luxury_preview_v2";
-const todayStr = (() => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-})();
-
-let state = loadState();
 const FAN_COUNT = 22;
+const DAYS_KEPT = 30;
+const THEMES = ["default", "theme_qixi", "custom_lab", "sponsor_perfume"];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function localDate(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+
+// 按本地日历回推，跨月或夏令时切换也保留今天及之前的 29 天。
+function journalDays() {
+  const now = new Date();
+  return Array.from({ length: DAYS_KEPT }, (_, i) =>
+    localDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() - DAYS_KEPT + i + 1)));
+}
+
+let todayStr = localDate();
 let activeFanIdx = 10;
 let deckSpread = [];
-let currentPreviewCard = null;
+let trialCard = null;
+let flipTimer = null;
 let soundOn = false;
+let audioContext;
 let lastShuffleAt = 0;
 let adTimer = null;
-let customLogoDataUrl = "";
-let customizerOpen = false;
+let logoRequest = 0;
 
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORE_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {}
+function freshState() {
   return {
     channel: "beta_v100",
     backTheme: "default",
-    customBrandTitle: "LA NUIT",
+    customBrandTitle: DEBUG ? "LA NUIT" : "MOON",
     customBrandSub: "暗夜玫瑰",
-    customRibbon: "品牌联名赞助 · 点击了解",
+    customRibbon: DEBUG ? "品牌联名赞助 · 点击了解" : "",
+    customLogoDataUrl: "",
     selectedState: "ambiguous",
     selectedDilemma: "AMB_01",
     dailyByDate: {},
@@ -2023,8 +2193,121 @@ function loadState() {
     lastDeep: null
   };
 }
-function saveState() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+
+function isObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function validLogo(url) {
+  if (typeof url !== "string" || url.length > 400000) return false;
+  const match = /^data:image\/(webp|png);base64,([A-Za-z0-9+/]+={0,2})$/.exec(url);
+  if (!match || match[2].length < 40 || match[2].length % 4 !== 0) return false;
+  return match[2].startsWith(match[1] === "webp" ? "UklGR" : "iVBORw0KGgo");
+}
+
+function storedCard(slot) {
+  return Number.isInteger(slot) && slot >= 0 && slot < CARDS.length ? CARDS[slot] : null;
+}
+
+// 旧版仅保留困惑标题。按原牌号和问题恢复内容，绝不把缓存中的牌面、文案或 HTML 当作模板。
+function restoreReading(r, index) {
+  const group = STATES.find(s => s.key === r.stateKey || s.label === r.stateLabel);
+  if (!group) return null;
+  let label = typeof r.dilemmaLabel === "string" ? r.dilemmaLabel.slice(0, 80) : "";
+  label = label.replace("他", "对方").replace("猜对方心思", "猜对方的心思")
+    .replace("忍不住想对方", "忍不住想起对方");
+  const choice = group.dilemmas.find(d => d.code === r.dilemmaCode || d.label === label ||
+    (d.code === "SGL_01" && label === "近期感情磁场如何，会有新缘分吗？"));
+  const card = r.slot === undefined
+    ? CARDS.find(c => c.name === r.cardName && c.orient === r.orient)
+    : storedCard(r.slot);
+  if (!choice || !card) return null;
+  const id = typeof r.id === "string" && /^dr_\d{1,16}$/.test(r.id) ? r.id : "dr_" + index;
+  return makeReading(group, choice, card, r.bizDate, r.source === "承接今日一签", id);
+}
+
+function pruneJournal(data) {
+  const days = new Set(journalDays());
+  for (const key of Object.keys(data.dailyByDate)) {
+    if (!days.has(key)) delete data.dailyByDate[key];
+  }
+  data.deepList = data.deepList.filter(r => days.has(r.bizDate));
+  data.lastDeep = data.deepList[0] || null;
+}
+
+function loadState() {
+  const data = freshState();
+  let original, raw;
+  try {
+    original = localStorage.getItem(STORE_KEY);
+    raw = JSON.parse(original);
+  } catch {
+    return data;
+  }
+  if (!isObject(raw)) return data;
+
+  if (DEBUG && raw.channel === "ad_v101") data.channel = raw.channel;
+  if (THEMES.includes(raw.backTheme) && (DEBUG || raw.backTheme !== "sponsor_perfume")) data.backTheme = raw.backTheme;
+  for (const [key, max] of [["customBrandTitle", 10], ["customBrandSub", 12], ["customRibbon", 18]]) {
+    if (typeof raw[key] === "string") data[key] = raw[key].slice(0, max);
+  }
+  if (!DEBUG && data.customRibbon === "品牌联名赞助 · 点击了解") data.customRibbon = "";
+  if (validLogo(raw.customLogoDataUrl)) data.customLogoDataUrl = raw.customLogoDataUrl;
+
+  const group = STATES.find(s => s.key === raw.selectedState) || STATES[0];
+  data.selectedState = group.key;
+  data.selectedDilemma = (group.dilemmas.find(d => d.code === raw.selectedDilemma) || group.dilemmas[0]).code;
+
+  // 白名单同时排除未来、越界、非法日期以及非日期属性。
+  const days = new Set(journalDays());
+  if (isObject(raw.dailyByDate)) {
+    for (const bizDate of days) {
+      const rec = raw.dailyByDate[bizDate];
+      if (!isObject(rec) || rec.bizDate !== bizDate || !isObject(rec.card)) continue;
+      const card = storedCard(rec.card.slot);
+      if (!card) continue;
+      const drawnAt = typeof rec.drawnAt === "string" && rec.drawnAt.length <= 32 && Number.isFinite(Date.parse(rec.drawnAt))
+        ? rec.drawnAt : null;
+      data.dailyByDate[bizDate] = { bizDate, card, drawnAt };
+    }
+  }
+  if (Array.isArray(raw.deepList)) {
+    const counts = new Map();
+    for (const [i, item] of raw.deepList.entries()) {
+      if (!isObject(item) || !days.has(item.bizDate)) continue;
+      const count = counts.get(item.bizDate) || 0;
+      if (count >= 3) continue;
+      const rec = restoreReading(item, i);
+      if (!rec) continue;
+      counts.set(item.bizDate, count + 1);
+      data.deepList.push(rec);
+    }
+    data.deepList.sort((a,b) => b.bizDate.localeCompare(a.bizDate));
+  }
+  pruneJournal(data);
+  // 落盘清理，避免只在界面上隐藏过期记录。
+  if (JSON.stringify(data) !== original) saveState(data);
+  return data;
+}
+
+function saveState(data = state) {
+  pruneJournal(data);
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    return true;
+  } catch (err) {
+    showToast(err.name === "QuotaExceededError"
+      ? "本机空间不足，本次更改仅在当前页面有效。可清除 Logo 后重试。"
+      : "本机存储不可用，本次更改仅在当前页面有效。");
+    return false;
+  }
+}
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
 }
 
 function showToast(msg) {
@@ -2040,6 +2323,7 @@ function showToast(msg) {
   const cv = document.getElementById("stardustBg");
   const ctx = cv.getContext("2d");
   let pts = [];
+  let frame = null;
   function resize() {
     cv.width = cv.offsetWidth || 420;
     cv.height = cv.offsetHeight || 810;
@@ -2066,15 +2350,24 @@ function showToast(msg) {
       ctx.fillStyle = `rgba(232, 207, 160, ${alpha.toFixed(2)})`;
       ctx.fill();
     }
-    requestAnimationFrame(tick);
+    frame = requestAnimationFrame(tick);
   }
-  tick();
+  function syncParticles() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = document.hidden || reducedMotion.matches ? null : requestAnimationFrame(tick);
+  }
+  document.addEventListener("visibilitychange", syncParticles);
+  reducedMotion.addEventListener("change", syncParticles);
+  syncParticles();
 })();
 
-function playChime() {
+async function playChime() {
   if (!soundOn) return;
   try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    audioContext ??= new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = audioContext;
+    if (ctx.state === "suspended" || ctx.state === "interrupted") await ctx.resume();
+    if (!soundOn) return;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = "sine";
@@ -2083,6 +2376,7 @@ function playChime() {
     gain.gain.setValueAtTime(0.06, ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.34);
     osc.connect(gain); gain.connect(ctx.destination);
+    osc.onended = () => { osc.disconnect(); gain.disconnect(); };
     osc.start(); osc.stop(ctx.currentTime + 0.36);
   } catch {}
 }
@@ -2090,95 +2384,113 @@ function playChime() {
 function toggleSound() {
   soundOn = !soundOn;
   const btn = document.getElementById("soundBtn");
+  btn.setAttribute("aria-pressed", String(soundOn));
   btn.textContent = soundOn ? "🔔" : "🔇";
   btn.classList.toggle("active", soundOn);
   showToast(soundOn ? "轻音已开启（点击翻牌触发）" : "已切换为静音模式");
   if (soundOn) playChime();
 }
 
-function setChannel(ch) {
-  state.channel = ch;
-  saveState();
-  document.getElementById("chBeta").classList.toggle("active", ch === "beta_v100");
-  document.getElementById("chAd").classList.toggle("active", ch === "ad_v101");
+function setChannel(ch, { silent = false } = {}) {
+  state.channel = DEBUG && ch === "ad_v101" ? ch : "beta_v100";
+  if (!silent) saveState();
+  document.getElementById("chBeta").classList.toggle("active", state.channel === "beta_v100");
+  document.getElementById("chAd").classList.toggle("active", state.channel === "ad_v101");
   renderP3();
 }
 
-/* Card-Back Customization Modes (Default / Sponsor Ad / Theme Skin / Custom Lab) */
-function setBackTheme(theme) {
+function setBackTheme(theme, { user = false } = {}) {
+  if (!THEMES.includes(theme) || (!DEBUG && theme === "sponsor_perfume")) return;
+  if (user && theme !== "custom_lab") ++logoRequest;
   state.backTheme = theme;
-  saveState();
-  ["default", "sponsor_perfume", "theme_qixi", "custom_lab"].forEach(k => {
-    const id = k === "default" ? "bkDefault" : k === "sponsor_perfume" ? "bkSponsor" : k === "theme_qixi" ? "bkQixi" : "bkCustom";
-    document.getElementById(id).classList.toggle("active", k === theme);
+  document.querySelectorAll("[data-theme]").forEach(button => {
+    const selected = button.dataset.theme === theme;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
   });
-  if (theme === "custom_lab") {
-    customizerOpen = true;
-    document.getElementById("customizerBody").style.display = "flex";
-    document.getElementById("custArrow").textContent = "▴";
-  }
+  if (theme === "custom_lab") toggleCustomizer(true);
   updateAllCardBacks();
+  if (!user) return;
   const names = {
-    default: "玫瑰鎏金（默认 0 广告）",
+    default: "玫瑰鎏金",
     sponsor_perfume: "LA NUIT 香氛联名赞助牌背",
-    theme_qixi: "七夕 · 鎏金双星限定皮肤",
-    custom_lab: "自由定制实验室（可改字/传 Logo）"
+    theme_qixi: "七夕 · 鎏金双星",
+    custom_lab: "自由定制"
   };
-  showToast("牌背已切换：" + names[theme]);
-  if (!document.getElementById("scr-p1").classList.contains("active")) {
-    goTab("p1");
-  }
+  if (saveState()) showToast("已切换至「" + names[theme] + "」");
+  if (!document.getElementById("scr-p1").classList.contains("active")) goTab("p1");
 }
 
-function toggleCustomizer() {
-  customizerOpen = !customizerOpen;
-  document.getElementById("customizerBody").style.display = customizerOpen ? "flex" : "none";
-  document.getElementById("custArrow").textContent = customizerOpen ? "▴" : "▾";
+function toggleCustomizer(open) {
+  const body = document.getElementById("customizerBody");
+  const expanded = open ?? (body.style.display === "none");
+  body.style.display = expanded ? "flex" : "none";
+  document.getElementById("customizerToggle").setAttribute("aria-expanded", String(expanded));
+  document.getElementById("custArrow").textContent = expanded ? "▴" : "▾";
 }
 
 function applyCustomBack() {
-  state.backTheme = "custom_lab";
-  state.customBrandTitle = document.getElementById("inpBrandTitle").value.trim() || "BRAND";
+  state.customBrandTitle = document.getElementById("inpBrandTitle").value.trim();
   state.customBrandSub = document.getElementById("inpBrandSub").value.trim();
   state.customRibbon = document.getElementById("inpRibbon").value.trim();
-  saveState();
-  ["bkDefault","bkSponsor","bkQixi"].forEach(id => document.getElementById(id).classList.remove("active"));
-  document.getElementById("bkCustom").classList.add("active");
-  updateAllCardBacks();
+  setBackTheme("custom_lab");
+  return saveState();
 }
 
-function handleLogoUpload(e) {
-  const file = e.target.files && e.target.files[0];
+async function handleLogoUpload(e) {
+  const file = e.target.files[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    customLogoDataUrl = String(reader.result || "");
-    state.backTheme = "custom_lab";
-    applyCustomBack();
-    showToast("自定义 Logo 已镶嵌至全部 22 张牌背中央镀金框");
-  };
-  reader.readAsDataURL(file);
-}
-function clearCustomLogo() {
-  customLogoDataUrl = "";
-  updateAllCardBacks();
-  showToast("已清除自定义 Logo");
+  e.target.value = "";
+  if (!file.type.startsWith("image/")) return showToast("请选择有效的图片文件");
+  const request = ++logoRequest;
+  const src = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    if (request !== logoRequest) return;
+    const ratio = Math.min(1, 256 / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * ratio));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * ratio));
+    const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    let url = canvas.toDataURL("image/webp", 0.88);
+    if (!validLogo(url)) url = canvas.toDataURL("image/png");
+    if (!validLogo(url)) throw new Error("Logo format");
+    state.customLogoDataUrl = url;
+    if (applyCustomBack()) showToast("自定义圆徽已保存到本机");
+  } catch {
+    if (request === logoRequest) showToast("无法读取图片，请尝试 JPG、PNG 或 WebP 图片。");
+  } finally {
+    URL.revokeObjectURL(src);
+  }
 }
 
-function formatCrestTitle(rawTitle) {
-  const esc = s => String(s || "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
-  const clean = String(rawTitle || "").trim();
-  const hasZh = /[\u4e00-\u9fff]/.test(clean);
-  if (!hasZh) {
-    return { html: esc(clean), isZhGrid: false };
+function clearCustomLogo() {
+  ++logoRequest;
+  state.customLogoDataUrl = "";
+  updateAllCardBacks();
+  if (saveState()) showToast("已清除自定义 Logo");
+}
+
+function renderCrest(slot, cfg) {
+  slot.replaceChildren();
+  slot.classList.toggle("styled", cfg.showCrest);
+  if (!cfg.showCrest) return;
+  if (cfg.logo) {
+    const logo = element("img", "custom-crest-logo");
+    logo.alt = "自定义圆徽";
+    logo.src = cfg.logo;
+    slot.append(logo);
+    return;
   }
-  const chars = Array.from(clean.replace(/\s+/g, ""));
-  if (chars.length <= 2) {
-    return { html: esc(chars.join("")), isZhGrid: true };
-  }
-  const line1 = chars.slice(0, 2).join("");
-  const line2 = chars.slice(2, 4).join("");
-  return { html: `${esc(line1)}<br/>${esc(line2)}`, isZhGrid: true };
+  const grid = /[\u4e00-\u9fff]/.test(cfg.title);
+  if (cfg.icon) slot.append(element("div", "crest-icon", cfg.icon));
+  const title = grid ? Array.from(cfg.title.replace(/\s+/g, "")).slice(0, 4).join("").replace(/^(.{2})(.+)$/u, "$1\n$2") : cfg.title;
+  slot.append(element("div", grid ? "custom-crest-title zh-grid" : "custom-crest-title", title));
+  if (!grid && cfg.sub) slot.append(element("div", "custom-crest-sub", cfg.sub));
 }
 
 function getBackSlotConfig() {
@@ -2223,13 +2535,13 @@ function getBackSlotConfig() {
   return {
     img: ART.BACK_ROSE,
     showCrest: true,
-    logo: customLogoDataUrl,
+    logo: state.customLogoDataUrl,
     title: state.customBrandTitle || "月光牌匣",
     sub: state.customBrandSub || "",
     icon: /[\u4e00-\u9fff]/.test(state.customBrandTitle || "月光牌匣") ? "" : "❖",
     showRibbon: Boolean(state.customRibbon),
     ribbon: state.customRibbon || "",
-    barText: state.customRibbon ? `自定义联名位预览：${state.customBrandTitle}` : ""
+    barText: DEBUG && state.customRibbon ? `自定义联名位预览：${state.customBrandTitle}` : ""
   };
 }
 
@@ -2237,12 +2549,21 @@ function showScreen(id) {
   document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
   document.getElementById("scr-" + id).classList.add("active");
 }
-function goTab(id) {
+function goTab(id, { trial = null } = {}) {
+  clearTimeout(flipTimer);
+  flipTimer = null;
+  trialCard = id === "p2" && state.dailyByDate[todayStr] ? trial : null;
   showScreen(id);
+  document.querySelector(".viewport").scrollTop = 0;
   document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
   const tab = document.getElementById("tab-" + id);
   if (tab) tab.classList.add("active");
-  if (id === "p1") renderFan();
+  if (id === "p1") {
+    document.getElementById("fanHint").textContent = state.dailyByDate[todayStr]
+      ? "已收下今日主签 · 再次翻牌仅供试抽赏析"
+      : "22 张大阿卡纳 · 左右滑动选牌，轻点翻开";
+    renderFan();
+  }
   if (id === "p2") renderP2();
   if (id === "p3") renderP3();
   if (id === "p4") renderP4();
@@ -2282,66 +2603,61 @@ function syncSpreadFronts() {
 }
 
 function buildFanDom() {
-  if (deckSpread.length !== FAN_COUNT) buildShuffledSpread();
+  buildShuffledSpread();
   const stage = document.getElementById("fanStage");
-  stage.innerHTML = "";
+  const template = document.getElementById("fanCard");
   for (let i = 0; i < FAN_COUNT; i++) {
-    const previewCard = deckSpread[i] || CARDS[i % CARDS.length];
-    const card = document.createElement("div");
-    card.className = "fan-card";
+    const card = template.content.firstElementChild.cloneNode(true);
+    card.id = "fanOption" + i;
     card.dataset.idx = String(i);
-    card.innerHTML = `
-      <div class="card-side back">
-        <img class="card-bg-img back-img" alt="牌背" />
-        <div class="card-gold-sheen"></div>
-        <div class="custom-crest-slot"></div>
-        <div class="sponsor-ribbon" style="display:none;"></div>
-      </div>
-      <div class="card-side front">
-        <img class="card-bg-img" src="${ART[previewCard.artKey]}" style="${previewCard.reversed ? 'transform:rotate(180deg);' : ''}" alt="牌面" />
-        <div class="card-gold-sheen"></div>
-      </div>`;
-    card.addEventListener("click", () => {
-      if (activeFanIdx !== i) selectFan(i);
-      else flipActiveCard();
-    });
+    card.setAttribute("aria-label", `第 ${i+1} 张，共 ${FAN_COUNT} 张`);
     stage.appendChild(card);
   }
+  stage.addEventListener("keydown", e => {
+    if (!["ArrowLeft", "ArrowRight", "Enter", " "].includes(e.key)) return;
+    e.preventDefault();
+    if (e.key === "ArrowLeft") nudgeFan(-1);
+    else if (e.key === "ArrowRight") nudgeFan(1);
+    else if (!e.repeat) flipActiveCard();
+  });
 
-  let dragging = false;
-  stage.addEventListener("pointerdown", (e) => { dragging = true; updateFromPointer(e.clientX); });
-  window.addEventListener("pointermove", (e) => { if (dragging) updateFromPointer(e.clientX); });
-  window.addEventListener("pointerup", () => { dragging = false; });
-  function updateFromPointer(clientX) {
+  let startX = null;
+  let dragged = false;
+  stage.addEventListener("pointerdown", e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    startX = e.clientX;
+    dragged = false;
+  });
+  window.addEventListener("pointermove", e => {
+    if (startX === null || !e.isPrimary) return;
+    if (!dragged && Math.abs(e.clientX - startX) < 5) return;
+    dragged = true;
     const rect = stage.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(0.999, (clientX - rect.left) / rect.width));
-    const idx = Math.floor(ratio * FAN_COUNT);
+    const ratio = (e.clientX - rect.left) / rect.width;
+    selectFan(Math.floor(ratio * FAN_COUNT));
+  });
+  function endDrag() { startX = null; }
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+  stage.addEventListener("click", e => {
+    const card = e.target.closest(".fan-card");
+    if (!card || dragged) return;
+    const idx = Number(card.dataset.idx);
     if (idx !== activeFanIdx) selectFan(idx);
-  }
-  updateAllCardBacks();
+    else flipActiveCard();
+  });
+  syncSpreadFronts();
 }
 
 function updateAllCardBacks() {
   const cfg = getBackSlotConfig();
-  const formatted = formatCrestTitle(cfg.title);
+  if (!validLogo(cfg.logo)) cfg.logo = "";
   document.querySelectorAll(".fan-card").forEach(card => {
     const img = card.querySelector(".back-img");
     const slot = card.querySelector(".custom-crest-slot");
     const rib = card.querySelector(".sponsor-ribbon");
     if (img) img.src = cfg.img;
-    if (slot) {
-      if (cfg.showCrest) {
-        slot.classList.add("styled");
-        const iconHtml = cfg.icon ? `<div style="font-size:11px;line-height:1;margin-bottom:1px;">${cfg.icon}</div>` : "";
-        const subHtml = (!formatted.isZhGrid && cfg.sub) ? `<div class="custom-crest-sub">${cfg.sub}</div>` : "";
-        slot.innerHTML = cfg.logo
-          ? `<img class="custom-crest-logo" src="${cfg.logo}" alt="Logo" />`
-          : `${iconHtml}<div class="custom-crest-title${formatted.isZhGrid ? ' zh-grid' : ''}">${formatted.html}</div>${subHtml}`;
-      } else {
-        slot.classList.remove("styled");
-        slot.innerHTML = "";
-      }
-    }
+    if (slot) renderCrest(slot, cfg);
     if (rib) {
       rib.style.display = cfg.showRibbon ? "block" : "none";
       rib.textContent = cfg.ribbon || "";
@@ -2376,19 +2692,29 @@ function renderFan() {
     } else if (dist === 3) {
       x += Math.sign(diff) * 6;
     }
+    el.setAttribute("aria-selected", String(diff === 0));
     el.classList.toggle("active", diff === 0);
     el.classList.remove("flipping");
     el.style.zIndex = String(z);
     el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${scale})`;
   });
+  document.getElementById("fanStage").setAttribute("aria-activedescendant", "fanOption" + activeFanIdx);
+  document.getElementById("fanSlider").setAttribute("aria-valuetext", `第 ${activeFanIdx + 1} 张`);
   document.getElementById("fanSlider").value = String(activeFanIdx);
   document.getElementById("activeIdxLabel").textContent = String(activeFanIdx + 1);
 }
 
-function selectFan(idx) { activeFanIdx = Math.max(0, Math.min(FAN_COUNT - 1, idx)); renderFan(); }
+function selectFan(idx) {
+  if (flipTimer !== null) return;
+  const next = Math.max(0, Math.min(FAN_COUNT - 1, idx));
+  if (next === activeFanIdx) return;
+  activeFanIdx = next;
+  renderFan();
+}
 function nudgeFan(delta) { selectFan(activeFanIdx + delta); }
 
 function shuffleFan() {
+  if (flipTimer !== null) return;
   const now = Date.now();
   if (now - lastShuffleAt < 950) { showToast("轻洗牌面中，请稍候..."); return; }
   lastShuffleAt = now;
@@ -2401,50 +2727,55 @@ function shuffleFan() {
 }
 
 function flipActiveCard() {
+  if (flipTimer !== null) return;
   playChime();
-  const picked = deckSpread[activeFanIdx] || CARDS[activeFanIdx % CARDS.length];
-  currentPreviewCard = picked;
-  const el = document.querySelector(`.fan-card[data-idx="${activeFanIdx}"]`);
-  if (el) {
-    const frontImg = el.querySelector(".card-side.front img");
-    if (frontImg) {
-      frontImg.src = ART[picked.artKey];
-      frontImg.style.transform = picked.reversed ? "rotate(180deg)" : "";
+  const picked = deckSpread[activeFanIdx];
+  const el = document.getElementById("fanOption" + activeFanIdx);
+  el.classList.add("flipping");
+  flipTimer = setTimeout(() => {
+    flipTimer = null;
+    if (refreshDay()) return;
+    if (state.dailyByDate[todayStr]) {
+      goTab("p2", { trial: picked });
+      showToast("试抽赏析 · 今日主签保持不变");
+      return;
     }
-    el.classList.add("flipping");
-  }
-  setTimeout(() => {
-    if (!state.dailyByDate[todayStr]) {
-      state.dailyByDate[todayStr] = { bizDate: todayStr, card: picked, drawnAt: new Date().toISOString() };
-      saveState();
-      showToast(`已收入今日一签：${picked.name}（${picked.orient}）`);
-    } else {
-      showToast(`赏析试抽：${picked.name}（${picked.orient}）· 今日主签已锁存`);
-    }
+    state.dailyByDate[todayStr] = { bizDate: todayStr, card: picked, drawnAt: new Date().toISOString() };
+    if (saveState()) showToast(`已收入今日一签 · ${picked.name}（${picked.orient}）`);
     goTab("p2");
-  }, 640);
+  }, reducedMotion.matches ? 0 : 640);
 }
 
-/* P2 Full-Art Card + 3D Foil Shimmer */
+// 试抽只在本次翻牌进入的结果页有效。常规导航、手账、深解都以主签为准。
+function resultCard() {
+  return trialCard ?? state.dailyByDate[todayStr]?.card;
+}
+
 function renderP2() {
-  const rec = state.dailyByDate[todayStr];
-  const c = currentPreviewCard || (rec && rec.card);
+  const c = resultCard();
   document.getElementById("p2Empty").style.display = c ? "none" : "block";
   document.getElementById("p2Content").style.display = c ? "block" : "none";
   if (!c) return;
+  document.getElementById("resultMode").classList.toggle("trial", !!trialCard);
+  document.getElementById("resultBadge").textContent = trialCard ? "试抽赏析" : "今日主签";
+  document.getElementById("backToDaily").hidden = !trialCard;
+  document.getElementById("climateTitle").textContent = trialCard ? "❖ 牌面气象" : "❖ 今日感情气象";
+  document.getElementById("tipTitle").textContent = trialCard ? "❖ 温柔提醒" : "❖ 今日温柔提醒";
+  document.getElementById("readDaily").textContent = trialCard ? "前往今日深解 →" : "针对困惑深度解牌 →";
   const img = document.getElementById("p2ArtImg");
   img.src = ART[c.artKey];
-  img.classList.toggle("reversed", Boolean(c.reversed));
+  img.classList.toggle("reversed", c.reversed);
   document.getElementById("p2Roman").textContent = c.roman;
   document.getElementById("p2Name").textContent = c.name;
   document.getElementById("p2Orient").textContent = `· ${c.orient} ·`;
-  document.getElementById("p2Keywords").innerHTML = c.keywords.map(k => `<span class="kw-tag">${k}</span>`).join("");
+  document.getElementById("p2Keywords").replaceChildren(...c.keywords.map(k => element("span", "kw-tag", k)));
   document.getElementById("p2Climate").textContent = c.climate;
   document.getElementById("p2Tip").textContent = c.tip;
 }
 
 const p2Face = document.getElementById("p2CardFace");
 p2Face.addEventListener("pointermove", (e) => {
+  if (reducedMotion.matches) return;
   const r = p2Face.getBoundingClientRect();
   const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
   const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
@@ -2463,16 +2794,24 @@ function renderP3() {
   const used = getTodayDeepUsed();
   const limit = getQuotaLimit();
   document.getElementById("quotaBadge").textContent = `今日剩余 ${Math.max(0, limit - used)}/${limit} 次`;
-  document.getElementById("stateGrid").innerHTML = STATES.map(s => `
-    <button class="state-btn ${state.selectedState === s.key ? 'active' : ''}" onclick="pickState('${s.key}')">
-      <div style="font-weight:600;">${s.label}</div>
-      <div class="muted" style="font-size:11px;margin-top:2px;">${s.desc}</div>
-    </button>`).join("");
-
-  const curState = STATES.find(s => s.key === state.selectedState) || STATES[0];
-  if (!curState.dilemmas.some(d => d.code === state.selectedDilemma)) state.selectedDilemma = curState.dilemmas[0].code;
-  document.getElementById("dilemmaList").innerHTML = curState.dilemmas.map(d => `
-    <button class="dilemma-btn ${state.selectedDilemma === d.code ? 'active' : ''}" onclick="pickDilemma('${d.code}')">${d.label}</button>`).join("");
+  const groups = STATES.map(group => {
+    const btn = element("button", "state-btn");
+    btn.classList.toggle("active", group.key === state.selectedState);
+    btn.setAttribute("aria-pressed", String(group.key === state.selectedState));
+    btn.append(element("strong", "", group.label), element("div", "muted", group.desc));
+    btn.addEventListener("click", () => pickState(group.key));
+    return btn;
+  });
+  document.getElementById("stateGrid").replaceChildren(...groups);
+  const curState = STATES.find(s => s.key === state.selectedState);
+  const choices = curState.dilemmas.map(d => {
+    const btn = element("button", "dilemma-btn", d.label);
+    btn.classList.toggle("active", d.code === state.selectedDilemma);
+    btn.setAttribute("aria-pressed", String(d.code === state.selectedDilemma));
+    btn.addEventListener("click", () => pickDilemma(d.code));
+    return btn;
+  });
+  document.getElementById("dilemmaList").replaceChildren(...choices);
 
   const btn = document.getElementById("unlockDeepBtn");
   if (used >= limit) {
@@ -2480,17 +2819,29 @@ function renderP3() {
     btn.disabled = true; btn.style.opacity = "0.55";
   } else {
     btn.disabled = false; btn.style.opacity = "1";
-    btn.textContent = state.channel === "beta_v100" ? "公测限免 · 开启四段式深度解牌" : "观看激励视频 · 解锁四段式深度解牌";
+    btn.textContent = state.channel === "beta_v100" ? "开启四段式深度解牌" : "观看激励视频 · 解锁四段式深度解牌";
   }
   document.getElementById("channelHint").textContent = used === 0
-    ? "当日第 1 次深解默认承接今日一签，不额外换牌"
-    : "当日第 2–3 次深解将自动抽取独立「单次困惑指引牌」（不覆盖今日日签）";
-
+    ? "首次深解沿用今日主签，试抽不影响解读"
+    : limit > 1 ? "后续深解将另抽一张指引牌，今日主签保持不变" : "今日深解已收入本机手账";
   if (state.lastDeep) renderDeepResult(state.lastDeep);
+  else document.getElementById("deepResultBox").style.display = "none";
 }
 
-function pickState(k) { state.selectedState = k; saveState(); renderP3(); }
-function pickDilemma(c) { state.selectedDilemma = c; saveState(); renderP3(); }
+function pickState(key) {
+  const group = STATES.find(s => s.key === key);
+  if (state.selectedState !== key) state.selectedDilemma = group.dilemmas[0].code;
+  state.selectedState = key;
+  saveState();
+  renderP3();
+  document.querySelector(".state-btn.active").focus({ preventScroll: true });
+}
+function pickDilemma(code) {
+  state.selectedDilemma = code;
+  saveState();
+  renderP3();
+  document.querySelector(".dilemma-btn.active").focus({ preventScroll: true });
+}
 
 function startDeepUnlock() {
   if (!state.dailyByDate[todayStr]) { showToast("请先抽取今日感情一签"); goTab("p1"); return; }
@@ -2507,47 +2858,141 @@ function startDeepUnlock() {
 }
 function abortAd() { if (adTimer) { clearInterval(adTimer); adTimer = null; } closeModal("adModal"); showToast("已取消观看，未扣减今日次数"); }
 
+// 每个困惑都有两条可选路径。牌意决定此刻更适合尝试一个动作，还是先留些空间。
+// 每条路径依次给出关系视角、参考句、宜做、避坑。思念前任的参考句留给自己。
+const GUIDES = {
+  AMB_01: {
+    empathy: "忽近忽远的消息让人摸不准距离。想先开口，又怕总是自己在维持热度，这两种心情可以同时存在。",
+    step: ["主动一次能表达兴趣，接下来的来往要看两个人是否都愿意接话。", "今天路过上次聊到的那家小店，想起你说过的招牌菜。你后来去尝过吗？", "挑一个真实的共同话题，发一次就好。", "别用连续追问填满等待的空当。"],
+    space: ["若发消息只是为了赶快摆脱忐忑，先把今晚的时间还给自己。", "我可以想念这场对话，也可以等到有话想分享时再开口。", "把想发的话存半小时，分辨分享和求证的心情。", "不靠故意晚回消息测试对方的在意。"]
+  },
+  AMB_02: {
+    empathy: "一句体贴的问候让你心动，也让你担心自己会错意。礼貌与好感有时看起来很像。",
+    step: ["比起反复研究一句赞美，一次可以自由拒绝的邀约更能看清双方是否愿意相处。", "和你聊天很愉快。如果你也感兴趣，周末要不要一起喝杯茶？", "留意对方是否愿意一起敲定时间，或主动提出替代安排。", "别把接受一次邀请理解成对关系的承诺。"],
+    space: ["暂时辨不清好意的性质，可以观察关心是否持续，也看看你的拒绝能否被尊重。", "我愿意收下这份善意，至于它意味着什么，可以慢慢看。", "分别记下主动联系和礼貌回应的实际例子。", "不要请朋友扮演追求者去试探对方。"]
+  },
+  AMB_03: {
+    empathy: "聊得投缘却总停在屏幕两端，想再靠近一点，又舍不得打破原先的自在。",
+    step: ["把下一步缩小到一次有开始也有结束的见面，让双方都有选择。", "你提过的展览这周还在，周六下午想一起去看一小时吗？没空也没关系。", "选一个双方感兴趣的公开场合，事先说好时长。", "不把见面和当场确定关系绑在一起。"],
+    space: ["进展有许多尺度。先想清楚你期待的是多一点了解，还是想确认彼此的方向。", "我挺喜欢现在的相处，也想听听你觉得怎样的节奏最舒服。", "只谈彼此能接受的频率，留一段观察期。", "若对方明确想保持距离，避免换着理由继续邀约。"]
+  },
+  AMB_04: {
+    empathy: "连一个句号都忍不住琢磨时，你大概已经为这段尚未说定的关系花了很多心思。",
+    step: ["与其猜整段关系的走向，可以先澄清一件真正影响安排的事。", "我想确认一下，上次说的见面还按原计划吗？我好安排自己的周末。", "把猜测改成一个能明确回答的具体问题。", "别把担忧写成对对方动机的指责。"],
+    space: ["猜测停不下来时，先给未知留个位置。你可以只根据已经确认的部分安排今天。", "我还不知道对方怎么想，但我知道自己现在需要歇一歇。", "把最在意的猜想写下，旁边列出另一种可能。", "暂时移开在线状态和已读时间，别逐分钟推理。"]
+  },
+  DAT_01: {
+    empathy: "争执过后的安静有点扎人。你想修复亲近感，也想让自己的委屈有机会被听见。",
+    step: ["破冰可以从为自己的语气负责开始，分歧本身留给双方慢慢谈。", "刚才我说话有点急，对不起。你愿意晚些和我各说说最难受的地方吗？", "先听对方说完一轮，再讲自己的感受。", "避免在道歉后立刻翻出对方过去的错。"],
+    space: ["暂停争论时，约好回来谈的时间，能减少沉默带来的猜测。", "我还需要缓一缓，也想认真听你说。今晚八点我们再聊十分钟好吗？", "给暂停设个双方都方便的结束时间。", "不要用失联惩罚彼此，也别在受辱时勉强继续。"]
+  },
+  DAT_02: {
+    empathy: "曾经熟悉的问候慢慢变少，失落有它的来处。感觉到落差时，你可以先承认自己想念那份亲近。",
+    step: ["试着说出一件你怀念的日常，让伴侣知道怎样的靠近对你有意义。", "我有点想念我们饭后散步的时光。这周能挑一天一起走走吗？", "从一项双方愿意恢复的小习惯开始。", "别用“你已经不爱我了”替对方下结论。"],
+    space: ["把一时忙碌和长期忽略分开看看。留意关心有没有换一种方式出现。", "最近我们聊天少了些，我有点失落。你这阵子过得怎么样？", "回看一周里的陪伴、分工和联系，辨认具体变化。", "别用某一天的冷清抹去全部相处经历。"]
+  },
+  DAT_03: {
+    empathy: "隔着距离或错开的作息，很容易在等一个晚安时感到孤单。希望联系有些规律很自然。",
+    step: ["安全感可以从一份做得到的小约定开始，给临时变化也留条退路。", "我们挑两个都方便的晚上通话好吗？临时忙起来就留句话，另外约时间。", "对照彼此的作息，约一个短通话和备用时段。", "别用实时定位或随时秒回衡量亲密。"],
+    space: ["两个人都很忙时，可预期的短联系往往比勉强熬夜长谈更合适。", "这周先互留一条语音怎么样？等我们都有精神时再好好聊。", "试行几天异步留言，为自己保留完整的休息时间。", "避免为了等回音一次次推迟睡觉。"]
+  },
+  DAT_04: {
+    empathy: "有件事压在心里，怕说重了伤人，也怕搁久了生出隔阂。开口的时机和内容同样重要。",
+    step: ["如果双方都能听进去，就围绕这一件事谈清楚事实、感受和希望发生的改变。", "有件小事我一直有些介意，今天方便留十分钟听我说说吗？我也想听你的看法。", "事先写下一项可商量的改变，谈完确认双方理解。", "避免使用“你总是”或“你从来不”概括对方。"],
+    space: ["若还在气头上，说明暂停的原因，保留一次重新开口的机会。", "这件事对我很重要。我想先整理一下，明天散步时再谈可以吗？", "写好要点，等双方都愿意时再约谈。", "别让暂时冷静变成没有期限的搁置。"]
+  },
+  EX_01: {
+    empathy: "熟悉的时刻一到，手指就想点开旧对话。想念是真实的，是否联系仍由你选择。",
+    step: ["先分辨有没有确实需要处理的现实事务。若彼此约定不再联系，就让这份想念留在纸上。", "我可以把思念写完，不必把它交给对方回应。", "写一封不发送的信，把想说的话和期待的回应分开。", "不要借琐事绕过对方明确的拒绝。"],
+    space: ["在深夜最想得到的也许只是陪伴。等心绪安定，再衡量自己能否接受没有回复。", "今晚我先陪自己度过这阵想念，明天再决定。", "把手机放远，给信任的朋友留一句问候。", "不在冲动时重开旧对话或接连拨号。"]
+  },
+  EX_02: {
+    empathy: "想知道自己有没有被记得，也许因为你很珍惜曾经共同生活的那一段时光。",
+    step: ["你无法代替对方回答，但可以确认那段时光为自己留下了什么。", "我记得那段温暖，也愿意把学会的体贴带回今天。", "挑一件从旧关系里学到的好习惯，今天为自己做一次。", "别托共同好友打听私事来证明自己的分量。"],
+    space: ["有过的亲近无需靠今天的消息作证。别人的心事，可以先留在未知里。", "就算没有回音，我也可以珍惜曾经认真爱过的自己。", "写下最想被记得的一刻，读给自己听。", "不把一条歌单或动态解读成给你的暗示。"]
+  },
+  EX_03: {
+    empathy: "点开主页只要一秒，看完却可能牵挂很久。反复想看时，不用再多责怪自己一次。",
+    step: ["给熟悉的动作多加一道选择，让你来决定是否继续看。", "我想把这十分钟用来看看自己的生活。", "取消置顶或暂时静音，把入口换成最近在读的书。", "不要换个账号继续追踪，也别请别人转述。"],
+    space: ["留意想点开主页的时刻。也许真正难熬的是睡前那段突然安静下来的时间。", "我可以先等十分钟。好奇心来了，也可以让它慢慢过去。", "记下触发好奇的时刻，提前为那个时段准备一个小活动。", "偶尔点开一次，也不必认定前面的努力全白费。"]
+  },
+  EX_04: {
+    empathy: "想翻篇又舍不得，常常因为遗憾和珍惜都还在。你无需在一天里完成所有告别。",
+    step: ["把还需处理的事务和希望得到的解释分开。能自己收尾的部分，今天可以先完成一件。", "我把值得记住的留下，也允许往后的计划不再围着过去转。", "收好一件纪念物，重新安排一项搁置的个人计划。", "不要为了得到完美的句号反复要求见面。"],
+    space: ["暂时没有答案也可以向前生活。留意旧问题有无实际改变，以及你愿意守住什么边界。", "我还会想起过去，今天也有权为自己安排新的生活。", "列出怀念的片段和不愿重演的经历，两边都读一遍。", "别只凭一晚孤单就做复合或彻底告别的决定。"]
+  },
+  SGL_01: {
+    empathy: "期待一次让人眼睛发亮的相遇，也想知道怎样的相处才适合现在的自己。",
+    step: ["让新面孔出现在本来就喜欢的生活里，即使没有心动，也有一段值得享受的时光。", "我愿意去喜欢的地方看看，让相识从共同的兴趣开始。", "选一个能定期参加的读书会、运动或手作活动。", "不把一次出门变成必须遇见谁的任务。"],
+    space: ["为相遇留空间，也可以先认出自己喜欢怎样被对待。清楚偏好会让选择更从容。", "我期待相遇，也珍惜按自己节奏生活的今天。", "记下两种期待的相处感受，想想哪些场合让你自在。", "别拿身边人的恋爱进度衡量自己的生活。"]
+  },
+  SGL_02: {
+    empathy: "想被理解又怕受伤，这份谨慎有它的理由。你可以按自己觉得安全的速度认识一个人。",
+    step: ["信任可以一点点积累。先表达一个小偏好，观察对方怎样回应你的不同意见。", "我喜欢慢慢认识彼此，初次见面我更自在的方式是白天在咖啡馆坐一会儿。", "选一个熟悉的公共场合，保留独立离开的安排。", "别用过早交付隐私来证明诚意。"],
+    space: ["先为自己准备一条随时能退回来的路，允许好感与谨慎同时存在。", "我可以喜欢一个人，也可以在还没准备好时说慢一点。", "提前练习一句拒绝，记下会让你想暂停的行为。", "遇到催促或越界时，不必勉强自己再给机会。"]
+  },
+  SGL_03: {
+    empathy: "遇见想认识的人，既好奇又担心打扰。迈出第一步也可以是一件很轻的小事。",
+    step: ["借眼前的共同情境聊一句，说完看看对方是否也有继续交谈的兴致。", "刚才你提到的那本书听起来很有趣，方便告诉我书名吗？", "问一个简短而真实的问题，给对方自然结束的机会。", "对方反应冷淡或明确拒绝时，不再索要联系方式。"],
+    space: ["先看看今天有没有余力认识新人。轻松参与一次集体话题，也算向外打开一扇窗。", "我先去听听大家在聊什么，有兴趣时再加入。", "给自己定一个短暂的体验时间，累了就回家。", "不为了显得合群而接下不想去的邀约。"]
+  },
+  SGL_04: {
+    empathy: "一个人吃晚餐时忽然想有人聊两句，和享受独处并不矛盾。想要陪伴也值得温柔对待。",
+    step: ["把想要的陪伴说具体，一次短短的散步或通话也能给今天添些人声。", "我今天有点想找人说说话，晚饭后方便一起走一小段吗？", "邀请一位熟悉的朋友，也给自己备一个喜欢的晚间安排。", "别因害怕落单就接受让你不舒服的相处。"],
+    space: ["如果今天没有社交的力气，就先照顾一个能触摸到的需要，给自己一点熟悉的暖意。", "今晚我也值得一顿认真准备的饭，和一段不用赶路的时间。", "为自己摆好餐具，选一部想看很久的电影。", "不必强迫自己时刻开心，也别把孤单当成缺点。"]
+  }
+};
+
+// 在具体困惑之外，再按关系阶段补一条日常练习和一条边界提醒。
+const RELATION_NOTES = {
+  ambiguous: {
+    step: ["说完自己的想法，留意对方有没有主动接过话题。", "不把一次热络当作双方已经有了默契。"],
+    space: ["留一段不看手机的时间，照常赴自己的约。", "不为一句含糊的暗示打乱整天的计划。"]
+  },
+  dating: {
+    step: ["结束前各说一句自己听懂的部分。", "不替伴侣决定应该有什么感受。"],
+    space: ["写下自己最希望被理解的一点。", "不在疲倦时勉强把所有分歧一次谈完。"]
+  },
+  ex_missing: {
+    step: ["把今天能独立完成的小事排进日程。", "别把对方的回应当作重新生活的前提。"],
+    space: ["给想念留一首歌的时间，再回到手边的生活。", "不因仍有牵挂就责怪自己。"]
+  },
+  single: {
+    step: ["结束后问自己，今天哪个瞬间最自在？", "不拿受欢迎的程度给自己打分。"],
+    space: ["为明天留一个无需配合别人就能实现的小期待。", "别用旁人的标准催促自己进入关系。"]
+  }
+};
+
+function makeReading(group, choice, card, bizDate, daily, id) {
+  const guide = GUIDES[choice.code];
+  const [angle, phrase, action, avoid] = guide[card.pace];
+  const [practice, boundary] = RELATION_NOTES[group.key][card.pace];
+  const image = card.climate.slice(0, card.climate.indexOf("。") + 1);
+  return {
+    id, bizDate, slot: card.slot, stateKey: group.key, dilemmaCode: choice.code,
+    stateLabel: group.label, dilemmaLabel: choice.label, isHighDistress: choice.high,
+    cardName: card.name, orient: card.orient, artKey: card.artKey,
+    source: daily ? "承接今日一签" : "单次困惑指引牌",
+    empathy: guide.empathy,
+    mirror: `「${card.keywords[0]} · ${card.keywords[1]}」\n${image}${angle}`,
+    phrase, doList: [action, practice], dontList: [avoid, boundary]
+  };
+}
+
 function commitDeepReading() {
   const used = getTodayDeepUsed();
-  const dailyCard = state.dailyByDate[todayStr].card;
-  const source = used === 0 ? "承接今日一签" : "单次困惑指引牌";
-  const card = used === 0 ? dailyCard : CARDS.filter(c => c.slot !== dailyCard.slot)[used % (CARDS.length - 1)];
-  const stObj = STATES.find(s => s.key === state.selectedState);
-  const dilObj = stObj.dilemmas.find(d => d.code === state.selectedDilemma);
-  const isEx = stObj.key === "ex_missing";
-  const isSingle = stObj.key === "single";
-  const rec = {
-    id: "dr_" + Date.now(),
-    bizDate: todayStr,
-    stateLabel: stObj.label,
-    dilemmaLabel: dilObj.label,
-    isHighDistress: dilObj.high,
-    cardName: card.name,
-    orient: card.orient,
-    artKey: card.artKey,
-    source,
-    empathy: `置身「${dilObj.label}」时泛起的微澜非常真实。${card.name}（${card.orient}）透出「${card.keywords[0]}」的气息——先抱抱认真感受的自己，${card.tip}`,
-    mirror: `${card.name}·${card.orient}落在「${card.keywords[1]}」视角：${card.climate} 回到眼前的困惑，建议先把重心放在稳定自我节奏，用清醒与松弛把主动权握回掌心。`,
-    phrase: isEx
-      ? `写给此刻自己的稳心句：把想念先折进夜色里，记住「${card.keywords[0]}」，今晚先把精力还给自己。`
-      : isSingle
-      ? `今日悦己宣言：带着${card.name}的「${card.keywords[0]}」自在发光，不急着凑数，只等同频并肩的人。`
-      : `这会儿我先把自己的节奏理顺啦，顺着「${card.keywords[0]}」的轻松感，等你忙完有空再慢慢聊呀。`,
-    doList: isEx
-      ? ["把手机放远半小时去泡杯热茶或拉伸", "写三行只给自己看的晚安复盘夸夸自己"]
-      : isSingle
-      ? ["安排一件提升幸福感的独处小仪式", "在兴趣圈子里大方分享一次真实想法"]
-      : ["用轻松自然的日常话题保持舒服间距", "把今晚两小时留给运动或热爱充电"],
-    dontList: isEx
-      ? ["切忌深夜点开旧主页或借琐碎借口发消息", "别把回忆加上完美滤镜来苛责此刻的自己"]
-      : ["避免逐字放大对方回复速度或标点", "切忌为了维持热络而委屈自己的底线"]
-  };
+  const daily = state.dailyByDate[todayStr]?.card;
+  if (!daily || used >= getQuotaLimit()) return;
+  const candidates = CARDS.filter(c => c.slot !== daily.slot);
+  const card = used === 0 ? daily : candidates[Math.floor(Math.random() * candidates.length)];
+  const group = STATES.find(s => s.key === state.selectedState);
+  const choice = group.dilemmas.find(d => d.code === state.selectedDilemma);
+  const rec = makeReading(group, choice, card, todayStr, used === 0, "dr_" + Date.now());
   state.deepList.unshift(rec);
-  state.lastDeep = rec;
-  saveState();
+  if (saveState()) showToast("四段式深度解牌已开启");
   playChime();
   renderP3();
-  showToast("四段式深度解牌已开启");
+  document.getElementById("deepResultBox").scrollIntoView({ block: "nearest" });
 }
 
 function renderDeepResult(r) {
@@ -2555,12 +3000,14 @@ function renderDeepResult(r) {
   document.getElementById("drThumb").src = ART[r.artKey || "MOON"];
   document.getElementById("drTitle").textContent = `${r.cardName}（${r.orient}）`;
   document.getElementById("drMeta").textContent = `${r.stateLabel} · ${r.dilemmaLabel}`;
-  document.getElementById("drSource").textContent = r.source;
+  document.getElementById("drSource").textContent = r.bizDate === todayStr ? r.source : r.bizDate + " · 上次深解";
+  document.getElementById("drThumb").style.transform = r.orient === "逆位" ? "rotate(180deg)" : "";
   document.getElementById("drEmpathy").textContent = r.empathy;
   document.getElementById("drMirror").textContent = r.mirror;
   document.getElementById("drPhrase").textContent = r.phrase;
-  document.getElementById("drDo").innerHTML = `<div style="font-weight:600;margin-bottom:4px;">✓ 宜做</div>` + r.doList.map(x => `• ${x}`).join("<br/>");
-  document.getElementById("drDont").innerHTML = `<div style="font-weight:600;margin-bottom:4px;">✕ 避坑</div>` + r.dontList.map(x => `• ${x}`).join("<br/>");
+  for (const [id, heading, lines] of [["drDo", "✓ 宜做", r.doList], ["drDont", "✕ 避坑", r.dontList]]) {
+    document.getElementById(id).replaceChildren(element("strong", "", heading), ...lines.map(x => element("div", "", "· " + x)));
+  }
   document.getElementById("drHotline").style.display = r.isHighDistress ? "flex" : "none";
 }
 
@@ -2571,125 +3018,469 @@ function copyReadyPhrase() {
 }
 
 /* P4 Journal */
+function journalEntry(record, daily) {
+  const item = element("article", "journal-item");
+  if (daily) {
+    const img = element("img");
+    img.alt = "";
+    img.loading = "lazy";
+    img.src = ART[record.card.artKey];
+    if (record.card.reversed) img.style.transform = "rotate(180deg)";
+    item.append(img);
+  }
+  const copy = element("div", "journal-copy");
+  const header = element("header");
+  const title = daily
+    ? `[日签] ${record.card.name} · ${record.card.orient}`
+    : `[深解] ${record.cardName} · ${record.stateLabel}`;
+  header.append(element("strong", "serif", title), element("time", "muted", record.bizDate));
+  copy.append(header, element("div", "starlight", daily ? record.card.quote : record.dilemmaLabel));
+  item.append(copy);
+  return item;
+}
+
 function renderP4() {
   const litDates = new Set([...Object.keys(state.dailyByDate), ...state.deepList.map(r => r.bizDate)]);
   document.getElementById("litCountLabel").textContent = `已点亮 ${litDates.size} 天`;
-  const now = new Date();
-  let html = "";
-  for (let i = 20; i >= 0; i--) {
-    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-    const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-    const lit = litDates.has(key);
-    html += `<div class="cal-cell ${lit ? 'lit' : ''}"><span>${d.getDate()}</span>${lit ? '<span style="font-size:8px;line-height:1;">✦</span>' : ''}</div>`;
-  }
-  document.getElementById("calGrid").innerHTML = html;
+  const days = journalDays();
+  const cells = days.map((day, i) => {
+    const lit = litDates.has(day);
+    const date = Number(day.slice(-2));
+    const label = i === 0 || date === 1 ? Number(day.slice(5, 7)) + "/" + date : date;
+    const cell = element("time", "cal-cell", label);
+    cell.dateTime = day;
+    cell.title = day + (lit ? " 已点亮" : " 未点亮");
+    cell.setAttribute("aria-label", cell.title);
+    cell.classList.toggle("lit", lit);
+    cell.classList.toggle("today", day === todayStr);
+    if (day === todayStr) cell.setAttribute("aria-current", "date");
+    return cell;
+  });
+  document.getElementById("calGrid").replaceChildren(...cells);
 
-  const list = document.getElementById("journalList");
-  const dailies = Object.values(state.dailyByDate).sort((a,b) => b.bizDate.localeCompare(a.bizDate));
-  if (dailies.length === 0 && state.deepList.length === 0) {
-    list.innerHTML = `<div class="velvet-card muted" style="text-align:center;font-size:13px;">手账空空如也，去抽一张今日月光鎏金牌吧</div>`;
-    return;
-  }
-  list.innerHTML =
-    dailies.map(d => `<div class="journal-item" style="display:flex;gap:10px;align-items:center;"><img src="${ART[d.card.artKey]}" style="width:38px;height:56px;border-radius:6px;object-fit:cover;border:1px solid rgba(226,196,141,0.5);"/><div style="flex:1;"><div style="display:flex;justify-content:space-between;"><strong class="serif" style="color:#E8CFA0;">[日签] ${d.card.name} · ${d.card.orient}</strong><span class="muted" style="font-size:12px;">${d.bizDate}</span></div><div class="starlight" style="font-size:12px;margin-top:5px;">${d.card.quote}</div></div></div>`).join("") +
-    state.deepList.map(r => `<div class="journal-item"><div style="display:flex;justify-content:space-between;"><strong class="serif" style="color:#F7F1E4;">[深解] ${r.cardName} · ${r.stateLabel}</strong><span class="muted" style="font-size:12px;">${r.bizDate}</span></div><div class="starlight" style="font-size:12px;margin-top:5px;">${r.dilemmaLabel}</div></div>`).join("");
-}
-
-function clearJournal() { state.dailyByDate = {}; state.deepList = []; state.lastDeep = null; saveState(); renderP4(); showToast("手账记录已物理清空"); }
-function resetAllAccount() { localStorage.removeItem(STORE_KEY); state = loadState(); renderP4(); showScreen("p0"); showToast("已重置全部体验数据"); }
-
-/* M1 Real-Artwork Canvas 2D Poster (750x1334 Single JPEG) */
-function openPosterModal() {
-  const rec = state.dailyByDate[todayStr];
-  const c = currentPreviewCard || (rec && rec.card);
-  if (!c) return;
-  openModal("posterModal");
-  const cv = document.getElementById("posterCanvas");
-  const ctx = cv.getContext("2d");
-  const img = new Image();
-  img.onload = () => {
-    const grad = ctx.createLinearGradient(0, 0, 750, 1334);
-    grad.addColorStop(0, "#141022");
-    grad.addColorStop(0.55, "#08070F");
-    grad.addColorStop(1, "#191326");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 750, 1334);
-
-    ctx.strokeStyle = "rgba(226,196,141,0.58)";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(34, 34, 682, 1266);
-    ctx.strokeStyle = "rgba(226,196,141,0.26)";
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(50, 50, 650, 1234);
-
-    ctx.fillStyle = "#E8CFA0";
-    ctx.textAlign = "center";
-    ctx.font = "700 34px Georgia, serif";
-    ctx.fillText("月 光 牌 匣", 375, 118);
-    ctx.fillStyle = "#B8B0C8";
-    ctx.font = "23px sans-serif";
-    ctx.fillText(`✦  ${todayStr} · 今日感情灵感签  ✦`, 375, 162);
-
-    // Draw real museum-grade card front artwork (440x660)
-    ctx.save();
-    ctx.translate(375, 535);
-    if (c.reversed) ctx.rotate(Math.PI);
-    ctx.drawImage(img, -220, -330, 440, 660);
-    ctx.restore();
-
-    ctx.strokeStyle = "#E8CFA0";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(155, 205, 440, 660);
-
-    ctx.fillStyle = "#F7F1E4";
-    ctx.font = "700 42px Georgia, serif";
-    ctx.fillText(`${c.name} · ${c.orient}`, 375, 945);
-
-    ctx.fillStyle = "#E8CFA0";
-    ctx.font = "30px Georgia, serif";
-    ctx.fillText(`「${c.quote}」`, 375, 1018);
-
-    ctx.fillStyle = "#B8B0C8";
-    ctx.font = "25px sans-serif";
-    ctx.fillText(c.keywords.join("  ·  "), 375, 1086);
-
-    const bk = getBackSlotConfig();
-    if (bk.showRibbon && bk.ribbon) {
-      ctx.fillStyle = "#E7B8C2";
-      ctx.font = "22px sans-serif";
-      ctx.fillText(`❖ ${bk.ribbon} ❖`, 375, 1168);
+  const entries = document.createDocumentFragment();
+  for (const day of days.reverse()) {
+    const daily = state.dailyByDate[day];
+    if (daily) entries.append(journalEntry(daily, true));
+    for (const reading of state.deepList) {
+      if (reading.bizDate === day) entries.append(journalEntry(reading, false));
     }
-
-    ctx.fillStyle = "#B2ABC0";
-    ctx.font = "24px sans-serif";
-    ctx.fillText("AI 辅助创作 · 仅供娱乐与情绪陪伴参考", 375, 1242);
-  };
-  img.src = ART[c.artKey];
+  }
+  if (!entries.childElementCount) entries.append(element("div", "velvet-card muted", "手账还是空的，去翻一张今日灵感签吧。"));
+  document.getElementById("journalList").replaceChildren(entries);
 }
 
-function downloadPoster() {
+function confirmRemoval(title, message, action, onConfirm) {
+  const dialog = document.getElementById("confirmDialog");
+  document.getElementById("confirmTitle").textContent = title;
+  document.getElementById("confirmText").textContent = message;
+  document.getElementById("confirmAction").textContent = action;
+  dialog.returnValue = "cancel";
+  dialog.addEventListener("close", () => {
+    if (dialog.returnValue === "confirm") onConfirm();
+  }, { once: true });
+  dialog.showModal();
+}
+
+function clearJournal() {
+  confirmRemoval("清空近 30 天手账？", "今日主签、历史日签与深解记录都将删除，无法恢复。牌背和圆徽会保留。", "确认清空", () => {
+    state.dailyByDate = {};
+    state.deepList = [];
+    state.lastDeep = null;
+    trialCard = null;
+    if (saveState()) showToast("已清空手账，保留牌背设置");
+    renderP2();
+    renderP3();
+    renderP4();
+  });
+}
+
+function resetAllAccount() {
+  confirmRemoval("重置月光牌匣？", "将删除本机全部日签、深解、手账、牌背设置和自定义 Logo，无法恢复。", "确认重置", () => {
+    try {
+      localStorage.removeItem(STORE_KEY);
+    } catch {
+      showToast("无法访问本机存储，重置未完成。");
+      return;
+    }
+    ++logoRequest;
+    state = freshState();
+    soundOn = false;
+    document.getElementById("soundBtn").textContent = "🔇";
+    document.getElementById("soundBtn").setAttribute("aria-pressed", "false");
+    document.getElementById("soundBtn").classList.remove("active");
+    activeFanIdx = 10;
+    lastShuffleAt = 0;
+    buildShuffledSpread();
+    syncSpreadFronts();
+    toggleCustomizer(false);
+    applySettings();
+    goTab("p0");
+    renderP2();
+    renderP4();
+    showToast("已重置全部体验数据");
+  });
+}
+
+const SITE_URL = "https://0709-pixel.github.io/moonlit-card-box/";
+
+// QR Code Model 2, Version 3-L。一个区块含 55 个数据码字和 15 个 RS 纠错码字。
+function qrCodewords(text) {
+  const bytes = new TextEncoder().encode(text);
+  if (bytes.length > 53) throw new RangeError("Version 3-L byte capacity");
+  // Byte 模式 0100 + 8 位字节数 + 数据 + 4 位终止符，恰好对齐字节。
+  const data = [0x40 | (bytes.length >> 4)];
+  let pending = bytes.length << 4;
+  for (const b of bytes) {
+    data.push((pending & 0xf0) | (b >> 4));
+    pending = b << 4;
+  }
+  data.push(pending & 0xf0);
+  for (let i = 0; data.length < 55; i++) data.push(i % 2 ? 0x11 : 0xec);
+
+  function multiply(a, b) {
+    let result = 0;
+    while (b) {
+      if (b & 1) result ^= a;
+      b >>= 1;
+      a = (a << 1) ^ (a & 0x80 ? 0x11d : 0);
+    }
+    return result;
+  }
+  // GF(256) 上依次乘 (x + α^i)，再做多项式长除法求余数。
+  let generator = [1];
+  let root = 1;
+  for (let i = 0; i < 15; i++) {
+    generator.push(0);
+    for (let j = generator.length - 1; j > 0; j--) generator[j] ^= multiply(generator[j - 1], root);
+    root = multiply(root, 2);
+  }
+  const work = data.concat(Array(15).fill(0));
+  for (let i = 0; i < data.length; i++) {
+    const factor = work[i];
+    for (let j = 0; j < generator.length; j++) work[i + j] ^= multiply(generator[j], factor);
+  }
+  return data.concat(work.slice(data.length));
+}
+
+function qrPenalty(matrix) {
+  const n = matrix.length;
+  let penalty = 0;
+  let dark = 0;
+  for (let i = 0; i < n; i++) {
+    for (const line of [matrix[i], matrix.map(row => row[i])]) {
+      let run = 1;
+      for (let j = 1; j < n; j++) {
+        run = line[j] === line[j-1] ? run + 1 : 1;
+        if (run >= 5) penalty += run === 5 ? 3 : 1;
+      }
+      const bits = "0000" + line.join("") + "0000";
+      for (let j = 0; j <= bits.length - 11; j++) {
+        if (bits.startsWith("10111010000", j) || bits.startsWith("00001011101", j)) penalty += 40;
+      }
+    }
+    for (let j = 0; j < n; j++) {
+      const v = matrix[i][j];
+      dark += v;
+      if (i && j && v === matrix[i-1][j] && v === matrix[i][j-1] && v === matrix[i-1][j-1]) penalty += 3;
+    }
+  }
+  return penalty + 10 * Math.floor(Math.abs(20 * dark / (n*n) - 10));
+}
+
+function qrMatrix(text) {
+  const words = qrCodewords(text);
+  const n = 29;
+  // null 是数据区，功能图形与两份格式信息不参与掩码。
+  const base = Array.from({ length: n }, () => Array(n).fill(null));
+  for (let i = 8; i < n-8; i++) base[6][i] = base[i][6] = 1 - i % 2;
+  for (const [cx, cy] of [[3,3], [25,3], [3,25], [22,22]]) {
+    const alignment = cx === 22;
+    const radius = alignment ? 2 : 4;
+    for (let y = -radius; y <= radius; y++) {
+      for (let x = -radius; x <= radius; x++) {
+        if (cx+x < 0 || cy+y < 0 || cx+x >= n || cy+y >= n) continue;
+        const d = Math.max(Math.abs(x), Math.abs(y));
+        base[cy+y][cx+x] = Number(alignment ? d !== 1 : d !== 2 && d !== 4);
+      }
+    }
+  }
+
+  function format(m, mask) {
+    const value = 8 | mask; // L = 01
+    let remainder = value << 10;
+    for (let i = 14; i >= 10; i--) if (remainder & (1 << i)) remainder ^= 0x537 << (i-10);
+    const bits = ((value << 10) | remainder) ^ 0x5412;
+    const bit = i => (bits >> i) & 1;
+    for (let i = 0; i <= 5; i++) m[i][8] = bit(i);
+    m[7][8] = bit(6);
+    m[8][8] = bit(7);
+    m[8][7] = bit(8);
+    for (let i = 9; i < 15; i++) m[8][14-i] = bit(i);
+    for (let i = 0; i < 8; i++) m[8][n-1-i] = bit(i);
+    for (let i = 8; i < 15; i++) m[n-15+i][8] = bit(i);
+    m[n-8][8] = 1;
+  }
+  format(base, 0);
+  const masks = [
+    (x,y) => (x+y) % 2, (x,y) => y % 2, x => x % 3, (x,y) => (x+y) % 3,
+    (x,y) => (Math.floor(y/2) + Math.floor(x/3)) % 2,
+    (x,y) => x*y % 2 + x*y % 3,
+    (x,y) => (x*y % 2 + x*y % 3) % 2,
+    (x,y) => ((x+y) % 2 + x*y % 3) % 2
+  ];
+  let best, lowest = Infinity;
+  masks.forEach((mask, id) => {
+    const m = base.map(row => row.slice());
+    format(m, id);
+    let k = 0, up = true;
+    for (let right = n-1; right > 0; right -= 2) {
+      if (right === 6) right--; // 跳过纵向时序图形
+      for (let row = 0; row < n; row++) {
+        const y = up ? n-1-row : row;
+        for (let x = right; x >= right-1; x--) {
+          if (m[y][x] !== null) continue;
+          const bit = ((words[k >> 3] ?? 0) >> (7 - k % 8)) & 1; // 末尾 7 个余位补零
+          m[y][x] = bit ^ Number(mask(x,y) === 0);
+          k++;
+        }
+      }
+      up = !up;
+    }
+    const score = qrPenalty(m);
+    if (score < lowest) { best = m; lowest = score; }
+  });
+  return best;
+}
+
+function drawSiteQR(ctx) {
+  const matrix = qrMatrix(SITE_URL);
+  const unit = 5, quiet = 4, left = 495, top = 1080;
+  const side = (matrix.length + 2 * quiet) * unit;
+  ctx.fillStyle = "#FFF9EA";
+  ctx.fillRect(left, top, side, side);
+  ctx.fillStyle = "#0D0A16";
+  matrix.forEach((row, y) => row.forEach((dark, x) => {
+    if (dark) ctx.fillRect(left + (x + quiet)*unit, top + (y + quiet)*unit, unit, unit);
+  }));
+}
+
+function drawPoster(ctx, img, card, title) {
+  const serif = 'Georgia, "Songti SC", "Noto Serif CJK SC", serif';
+  const sans = '"PingFang SC", "Noto Sans CJK SC", sans-serif';
+  function star(x, y, r) {
+    ctx.beginPath();
+    ctx.moveTo(x, y-r);
+    ctx.quadraticCurveTo(x, y, x+r, y);
+    ctx.quadraticCurveTo(x, y, x, y+r);
+    ctx.quadraticCurveTo(x, y, x-r, y);
+    ctx.quadraticCurveTo(x, y, x, y-r);
+    ctx.fill();
+  }
+  const grad = ctx.createLinearGradient(0, 0, 750, 1334);
+  grad.addColorStop(0, "#191326");
+  grad.addColorStop(0.52, "#08070F");
+  grad.addColorStop(1, "#21152A");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 750, 1334);
+  ctx.strokeStyle = "rgba(226,196,141,0.68)";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(34, 34, 682, 1266);
+  ctx.strokeStyle = "rgba(226,196,141,0.34)";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(50, 50, 650, 1234);
+  ctx.fillStyle = "#E8CFA0";
+  ctx.textAlign = "center";
+  ctx.font = `700 34px ${serif}`;
+  ctx.fillText("月 光 牌 匣", 375, 105);
+  ctx.fillStyle = "#D1BED1";
+  ctx.font = `24px ${sans}`;
+  ctx.fillText(`${todayStr}  ·  ${title}`, 375, 150, 384);
+  star(162, 141, 11);
+  star(588, 141, 11);
+
+  ctx.save();
+  ctx.translate(375, 510);
+  if (card.reversed) ctx.rotate(Math.PI);
+  ctx.drawImage(img, -220, -330, 440, 660);
+  ctx.restore();
+  ctx.strokeStyle = "#E8CFA0";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(155, 180, 440, 660);
+  ctx.fillStyle = "#F7F1E4";
+  ctx.font = `700 42px ${serif}`;
+  ctx.fillText(`${card.name} · ${card.orient}`, 375, 900);
+  ctx.fillStyle = "#E8CFA0";
+  ctx.font = `30px ${serif}`;
+  ctx.fillText(`「${card.quote}」`, 375, 955, 606);
+  ctx.fillStyle = "#C8BFD5";
+  ctx.font = `24px ${sans}`;
+  ctx.fillText(card.keywords.join("  ·  "), 375, 1004, 600);
+  const bk = getBackSlotConfig();
+  if (bk.showRibbon && bk.ribbon) {
+    ctx.fillStyle = "#E7B8C2";
+    ctx.font = `21px ${sans}`;
+    ctx.fillText(bk.ribbon, 375, 1043, 590);
+  }
+
+  ctx.fillStyle = "rgba(9, 7, 17, 0.55)";
+  ctx.fillRect(51, 1061, 648, 222);
+  ctx.fillStyle = "#A88958";
+  ctx.fillRect(50, 1060, 650, 2);
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#E8CFA0";
+  ctx.font = `700 25px ${serif}`;
+  ctx.fillText("月光牌匣  ·  Moonlit Card Box", 77, 1120, 400);
+  ctx.fillStyle = "#F6E9CD";
+  ctx.font = `21px ${sans}`;
+  ctx.fillText(SITE_URL.slice(8, -1), 77, 1165, 400);
+  ctx.fillStyle = "#C2B9D2";
+  ctx.font = `20px ${sans}`;
+  ctx.fillText("仅供娱乐与情绪陪伴参考", 77, 1214);
+  star(86, 1240, 9);
+  ctx.fillText("AI 辅助创作", 105, 1248);
+  drawSiteQR(ctx);
+}
+
+// 预览时生成 JPEG，分享按钮点击时仍在用户激活期内，可直接唤起系统分享面板。
+let poster = null;
+async function openPosterModal() {
+  const card = resultCard();
+  if (!card) return;
+  const title = trialCard ? "试抽灵感赏析" : "今日感情灵感签";
+  const job = { title, filename: `moonlit-card-box-${trialCard ? "trial-" : ""}${todayStr}.jpg` };
+  poster = job;
   const cv = document.getElementById("posterCanvas");
-  const a = document.createElement("a");
-  a.href = cv.toDataURL("image/jpeg", 0.9);
-  a.download = `moonlit-card-box-${todayStr}.jpg`;
-  a.click();
-  showToast("已生成并下载 750×1334 实图鎏金海报 JPG");
+  const save = document.getElementById("posterSave");
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  document.getElementById("posterHeading").textContent = title + " · 鎏金海报";
+  save.disabled = true;
+  save.textContent = "正在绘制…";
+  openModal("posterModal");
+  try {
+    const img = new Image();
+    img.src = ART[card.artKey];
+    await img.decode();
+    if (job !== poster) return;
+    drawPoster(ctx, img, card, title);
+    job.blob = await new Promise(resolve => cv.toBlob(resolve, "image/jpeg", 0.9));
+    if (job !== poster) return;
+    if (!job.blob) throw new Error("JPEG");
+    save.disabled = false;
+    save.textContent = "保存或分享";
+  } catch {
+    if (job !== poster) return;
+    closeModal("posterModal");
+    showToast("海报生成失败，请重新打开再试。");
+  }
 }
 
-function openModal(id) { document.getElementById(id).classList.add("open"); }
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+async function downloadPoster() {
+  const job = poster;
+  const save = document.getElementById("posterSave");
+  if (!job?.blob || save.disabled) return;
+  save.disabled = true;
+  try {
+    if (navigator.canShare && navigator.share && typeof File === "function") {
+      try {
+        const file = new File([job.blob], job.filename, { type: "image/jpeg" });
+        const files = [file];
+        if (navigator.canShare({ files })) {
+          await navigator.share({ files, title: job.title, text: `月光牌匣 · ${job.title}` });
+          return;
+        }
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        // 部分 WebView 提供分享接口但禁止文件分享，继续本地下载。
+      }
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(job.blob);
+    a.download = job.filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    showToast("已开始下载 750 × 1334 鎏金海报");
+  } catch {
+    showToast("暂时无法下载，请稍后重试。");
+  } finally {
+    if (job === poster) save.disabled = false;
+  }
+}
+
+let modalTrigger = null;
+function setBackgroundInert(inert) {
+  for (const selector of [".preview-toolbar", ".topbar", ".viewport", ".tabbar"]) {
+    document.querySelector(selector).inert = inert;
+  }
+}
+function openModal(id) {
+  const modal = document.getElementById(id);
+  modalTrigger = document.activeElement;
+  setBackgroundInert(true);
+  modal.classList.add("open");
+  modal.querySelector("button").focus();
+}
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (!modal.classList.contains("open")) return;
+  modal.classList.remove("open");
+  setBackgroundInert(false);
+  modalTrigger?.focus({ preventScroll: true });
+  modalTrigger = null;
+  if (id === "posterModal") poster = null;
+}
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  const modal = document.querySelector(".modal-backdrop.open");
+  if (!modal) return;
+  if (modal.id === "adModal") abortAd();
+  else closeModal(modal.id);
+});
+
+function applySettings() {
+  document.getElementById("inpBrandTitle").value = state.customBrandTitle;
+  document.getElementById("inpBrandSub").value = state.customBrandSub;
+  document.getElementById("inpRibbon").value = state.customRibbon;
+  setChannel(state.channel, { silent: true });
+  setBackTheme(state.backTheme);
+}
+
+function refreshDay() {
+  if (todayStr === localDate()) return false;
+  todayStr = localDate();
+  document.getElementById("dateLabel").textContent = todayStr;
+  if (adTimer) abortAd();
+  closeModal("posterModal");
+  saveState();
+  renderP0();
+  buildShuffledSpread();
+  syncSpreadFronts();
+  goTab(state.dailyByDate[todayStr] ? "p2" : "p0");
+  return true;
+}
+
+function scheduleNextDay() {
+  const now = new Date();
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  setTimeout(() => {
+    refreshDay();
+    scheduleNextDay();
+  }, midnight - now + 100);
+}
 
 /* Init */
+let state = loadState();
 document.getElementById("dateLabel").textContent = todayStr;
-document.getElementById("inpBrandTitle").value = state.customBrandTitle || "LA NUIT";
-document.getElementById("inpBrandSub").value = state.customBrandSub || "暗夜玫瑰";
-document.getElementById("inpRibbon").value = state.customRibbon || "品牌联名赞助 · 点击了解";
 renderP0();
 buildFanDom();
 renderFan();
-setChannel(state.channel);
-setBackTheme(state.backTheme || "default");
-if (state.dailyByDate[todayStr]) goTab("p2");
+applySettings();
+goTab(state.dailyByDate[todayStr] ? "p2" : "p0");
+scheduleNextDay();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshDay(); });
 </script>
 </body>
 </html>
