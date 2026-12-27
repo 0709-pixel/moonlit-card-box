@@ -6,9 +6,13 @@
 
 1. 进入页面先收下一句今日元气启程语，轻点开启 22 张巴洛克鎏金玫瑰扇面牌阵（44 组正逆位全量牌库）。
 2. 指尖左右滑动实时突出选牌，点击 3D 真双面翻牌，查看全彩玫瑰鎏金牌面、今日气候与行动小贴士，并支持一键保存 750×1334 鎏金日签海报。
-3. 切换到「解牌」可按 4 类关系状态 × 16 组日常轻纠结获取专属四段式指引；抽牌页还可展开「牌背样式与自定义圆徽」面板切换牌背或上传本地 Logo（自动压缩并持久化于本机浏览器）；导出海报内置在线访问地址与可扫描二维码，并支持移动端原生分享。
+3. 点底部「深解」，在「感情」与「事业」之间切换。感情有 4 种关系状态、16 个问题。事业有在职突破、求职跳槽、副业探索 3 种状态，每种 4 个问题。选好困惑，就能读到情绪共鸣、牌面映照、可复制的参考句和宜做与避坑建议。
+4. 两个主题共用每日深解次数。当天首次深解沿用今日主签，试抽不影响结果。如有后续次数，每次另抽指引牌。浏览器会记住上次的主题和各自的选择，手账按主题标记深解记录。
+5. 抽牌页可展开「牌背样式与自定义圆徽」面板切换牌背或上传本地 Logo（自动压缩并保存在本机浏览器）。导出的海报内置在线访问地址与可扫描二维码，并支持移动端原生分享。
 
-**默认保护隐私。** 所有抽牌记录、30 天情绪手账与上传的自定义牌背 Logo 均只保存在你的本机浏览器（`localStorage`），不会上传至任何服务器，可随时在「手账」页一键清空。所有牌意与解牌内容仅供娱乐与情绪陪伴参考。
+**Love and career readings.** After drawing your daily love card, open **深解** and choose **感情** (Love, 16 questions) or **事业** (Career, 12 questions about your current job, a job search, or a side project). Each reading includes a reflection, a card interpretation, a phrase you can copy, and practical tips. Both topics share the daily limit. The first reading uses your daily card. Any additional readings draw a separate guide card.
+
+**默认保护隐私。** 抽牌记录、近 30 天手账与自定义牌背 Logo 均只保存在你的本机浏览器（`localStorage`），不会上传至任何服务器。在「手账」页确认清空记录会保留牌背和 Logo，重置则会删除全部本机设置。所有牌意与解牌内容仅供娱乐与情绪陪伴参考。
 
 ## 在 Codex / Antigravity 安装月光牌匣 Skill
 

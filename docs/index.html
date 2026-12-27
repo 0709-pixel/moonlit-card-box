@@ -5,14 +5,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>月光牌匣 · Moonlit Card Box — 今日感情灵感签</title>
-<meta name="description" content="在月光牌匣翻开一张感情灵感签，读一段温柔提醒。22 张大阿卡纳、44 组正逆位牌意与 30 天本地手账，支持离线使用。" />
+<meta name="description" content="在月光牌匣翻开今日感情灵感签，选择感情或事业困惑，读一份四段式深解。22 张大阿卡纳、44 组正逆位牌意与 30 天本地手账，支持离线使用。" />
 <meta property="og:title" content="月光牌匣 · Moonlit Card Box — 今日感情灵感签" />
-<meta property="og:description" content="从一段元气启程语开始，翻开鎏金玫瑰牌阵，读懂自己的感受，收藏今日灵感海报。" />
+<meta property="og:description" content="翻开鎏金玫瑰牌阵，收藏今日感情灵感海报。在「深解」里，听听感情与事业困惑背后的心声，找一句合适的开场白。" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://0709-pixel.github.io/moonlit-card-box/" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="月光牌匣 · Moonlit Card Box — 今日感情灵感签" />
-<meta name="twitter:description" content="翻开今日一签，读一段温柔的关系指引。支持离线使用，近 30 天手账仅保存在本机。" />
+<meta name="twitter:description" content="翻开今日感情灵感签，探索感情与事业双主题深解。支持离线使用，近 30 天手账仅保存在本机。" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23100d1c'/%3E%3Cpath fill='%23e8c580' d='M37 9A23 23 0 1 0 55 41A21 21 0 0 1 37 9Z'/%3E%3Cpath fill='%23fff0c6' d='M44 13L47 22L56 25L47 28L44 37L41 28L32 25L41 22Z'/%3E%3C/svg%3E" />
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -617,6 +617,28 @@
   }
 
   /* P3 Deep Reading */
+  .deep-topics {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .deep-topics .pill-btn {
+    flex: 1;
+    min-height: 38px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+  .deep-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #deepHeading { font-size: 16px; color: #E8CFA0; }
+  #quotaBadge { padding-inline: 7px; white-space: nowrap; }
+  #copyPhraseBtn { flex-shrink: 0; }
   .state-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -635,6 +657,15 @@
     transition: all 0.2s;
   }
   .state-btn .muted { font-size: 11px; margin-top: 2px; }
+  .state-grid.career { grid-template-columns: 1fr; }
+  .career .state-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 42px;
+  }
+  .career .state-btn .muted { font-size: 12px; margin: 0; }
   .state-btn.active {
     border-color: #E8CFA0;
     background: linear-gradient(145deg, rgba(226, 196, 141, 0.2), rgba(226, 196, 141, 0.06));
@@ -1091,17 +1122,24 @@
         </div>
       </section>
 
-      <!-- P3: 4 States × 16 Dilemmas Deep Reading -->
+      <!-- P3: Deep Reading -->
       <section id="scr-p3" class="screen">
         <div class="velvet-card" style="margin-bottom:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="serif" style="font-size:16px;color:#E8CFA0;">选择当下关系与困惑</span>
+          <div class="deep-topics" role="group" aria-label="深解主题">
+            <button class="pill-btn active" data-topic="love" aria-pressed="true">感情</button>
+            <button class="pill-btn" data-topic="career" aria-pressed="false">事业</button>
+          </div>
+          <div class="deep-heading">
+            <span class="serif" id="deepHeading">选择当下关系与困惑</span>
             <span id="quotaBadge" class="kw-tag"></span>
           </div>
           <div class="state-grid" id="stateGrid"></div>
           <div id="dilemmaList"></div>
           <button class="gold-btn" id="unlockDeepBtn" onclick="startDeepUnlock()" style="margin-top:6px;"></button>
-          <div class="muted" style="font-size:12px;margin-top:8px;text-align:center;" id="channelHint"></div>
+          <div class="muted" style="font-size:12px;line-height:1.65;margin-top:8px;text-align:center;">
+            感情与事业共用今日次数
+            <div id="channelHint"></div>
+          </div>
         </div>
 
         <div id="deepResultBox" class="velvet-card" style="display:none;">
@@ -1126,8 +1164,8 @@
 
           <div class="phrase-box">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <span class="stage-title" style="margin:0;">三 · 此刻稳心 / 参考句</span>
-              <button class="pill-btn active" onclick="copyReadyPhrase()">一键复制</button>
+              <span class="stage-title" id="drPhraseTitle" style="margin:0;">三 · 此刻稳心 / 参考句</span>
+              <button class="pill-btn active" id="copyPhraseBtn" onclick="copyReadyPhrase()">一键复制</button>
             </div>
             <div id="drPhrase" style="font-size:13px;line-height:1.68;color:#F7F1E4;"></div>
           </div>
@@ -2148,6 +2186,38 @@ const STATES = [
   ]}
 ];
 
+const CAREER_STATES = [
+  { key: "career_employed", label: "在职突破", desc: "本职推进 / 晋升瓶颈", dilemmas: [
+    { code: "RAISE", label: "想升职加薪，什么时候开口合适？" },
+    { code: "BLOCK", label: "项目卡住了，从哪里打开局面？" },
+    { code: "SUPPORT", label: "人手或预算不够，怎么向上争取资源？" },
+    { code: "TEAM", label: "同事总来找我帮忙，怎么守住分工边界？" }
+  ]},
+  { key: "career_jobhunt", label: "求职跳槽", desc: "面试机会 / Offer 取舍", dilemmas: [
+    { code: "MOVE", label: "眼下该跳槽，还是留在原岗位？" },
+    { code: "OFFERS", label: "手上有几个 Offer，该怎么选？" },
+    { code: "SWITCH", label: "想转行，怎么判断新赛道适不适合我？" },
+    { code: "PITCH", label: "关键汇报或谈判在即，该怎么准备？" }
+  ]},
+  { key: "career_side", label: "副业探索", desc: "副业起步 / 转型独立", dilemmas: [
+    { code: "INCOME", label: "想让副业有收入，第一步怎么走？" },
+    { code: "REST", label: "工作让我很倦怠，怎么慢慢找回精力？" },
+    { code: "CHANGE", label: "计划突生变动，眼下先稳住什么？" },
+    { code: "SKILL", label: "时间有限，哪项能力值得长期积累？" }
+  ]}
+];
+
+const DEEP_TOPICS = {
+  love: {
+    groups: STATES, heading: "选择当下关系与困惑",
+    stateField: "selectedState", choiceField: "selectedDilemma"
+  },
+  career: {
+    groups: CAREER_STATES, heading: "选择当下事业状态与困惑",
+    stateField: "selectedCareerState", choiceField: "selectedCareerDilemma"
+  }
+};
+
 const DEBUG = new URLSearchParams(location.search).get("debug") === "1";
 document.body.classList.toggle("debug", DEBUG);
 const STORE_KEY = "mcb_luxury_preview_v2";
@@ -2186,8 +2256,11 @@ function freshState() {
     customBrandSub: "暗夜玫瑰",
     customRibbon: DEBUG ? "品牌联名赞助 · 点击了解" : "",
     customLogoDataUrl: "",
+    deepTopic: "love",
     selectedState: "ambiguous",
     selectedDilemma: "AMB_01",
+    selectedCareerState: CAREER_STATES[0].key,
+    selectedCareerDilemma: CAREER_STATES[0].dilemmas[0].code,
     dailyByDate: {},
     deepList: [],
     lastDeep: null
@@ -2209,16 +2282,22 @@ function storedCard(slot) {
   return Number.isInteger(slot) && slot >= 0 && slot < CARDS.length ? CARDS[slot] : null;
 }
 
-// 旧版仅保留困惑标题。按原牌号和问题恢复内容，绝不把缓存中的牌面、文案或 HTML 当作模板。
+// 只有早期感情记录需要按旧标题匹配。新记录一律按主题、状态、问题和牌号重建。
 function restoreReading(r, index) {
-  const group = STATES.find(s => s.key === r.stateKey || s.label === r.stateLabel);
+  const legacy = r.topic === undefined;
+  const topic = legacy ? "love" : r.topic;
+  if (topic !== "love" && topic !== "career") return null;
+  const group = DEEP_TOPICS[topic].groups.find(s => s.key === r.stateKey)
+    || (legacy && STATES.find(s => s.label === r.stateLabel));
   if (!group) return null;
-  let label = typeof r.dilemmaLabel === "string" ? r.dilemmaLabel.slice(0, 80) : "";
-  label = label.replace("他", "对方").replace("猜对方心思", "猜对方的心思")
-    .replace("忍不住想对方", "忍不住想起对方");
-  const choice = group.dilemmas.find(d => d.code === r.dilemmaCode || d.label === label ||
-    (d.code === "SGL_01" && label === "近期感情磁场如何，会有新缘分吗？"));
-  const card = r.slot === undefined
+  let choice = group.dilemmas.find(d => d.code === r.dilemmaCode);
+  if (legacy && !choice && typeof r.dilemmaLabel === "string") {
+    const label = r.dilemmaLabel.slice(0, 80).replace("他", "对方").replace("猜对方心思", "猜对方的心思")
+      .replace("忍不住想对方", "忍不住想起对方");
+    choice = group.dilemmas.find(d => d.label === label ||
+      (d.code === "SGL_01" && label === "近期感情磁场如何，会有新缘分吗？"));
+  }
+  const card = legacy && r.slot === undefined
     ? CARDS.find(c => c.name === r.cardName && c.orient === r.orient)
     : storedCard(r.slot);
   if (!choice || !card) return null;
@@ -2254,9 +2333,12 @@ function loadState() {
   if (!DEBUG && data.customRibbon === "品牌联名赞助 · 点击了解") data.customRibbon = "";
   if (validLogo(raw.customLogoDataUrl)) data.customLogoDataUrl = raw.customLogoDataUrl;
 
-  const group = STATES.find(s => s.key === raw.selectedState) || STATES[0];
-  data.selectedState = group.key;
-  data.selectedDilemma = (group.dilemmas.find(d => d.code === raw.selectedDilemma) || group.dilemmas[0]).code;
+  if (raw.deepTopic === "career") data.deepTopic = "career";
+  for (const { groups, stateField, choiceField } of Object.values(DEEP_TOPICS)) {
+    const group = groups.find(s => s.key === raw[stateField]) || groups[0];
+    data[stateField] = group.key;
+    data[choiceField] = (group.dilemmas.find(d => d.code === raw[choiceField]) || group.dilemmas[0]).code;
+  }
 
   // 白名单同时排除未来、越界、非法日期以及非日期属性。
   const days = new Set(journalDays());
@@ -2790,24 +2872,57 @@ p2Face.addEventListener("pointerleave", () => {
 function getTodayDeepUsed() { return state.deepList.filter(r => r.bizDate === todayStr).length; }
 function getQuotaLimit() { return state.channel === "beta_v100" ? 1 : 3; }
 
+const topicButtons = document.querySelectorAll(".deep-topics button");
+topicButtons.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    if (state.deepTopic === button.dataset.topic) return;
+    state.deepTopic = button.dataset.topic;
+    saveState();
+    renderP3();
+  });
+  button.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const offset = event.key === "ArrowRight" ? 1 : -1;
+    const next = topicButtons[(index + offset + topicButtons.length) % topicButtons.length];
+    next.focus();
+    next.click();
+  });
+});
+
+function deepSelection() {
+  const topic = DEEP_TOPICS[state.deepTopic];
+  const group = topic.groups.find(s => s.key === state[topic.stateField]);
+  const choice = group.dilemmas.find(d => d.code === state[topic.choiceField]);
+  return { topic, group, choice };
+}
+
 function renderP3() {
   const used = getTodayDeepUsed();
   const limit = getQuotaLimit();
+  const { topic, group: curState, choice } = deepSelection();
+  topicButtons.forEach(button => {
+    const selected = button.dataset.topic === state.deepTopic;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  document.getElementById("deepHeading").textContent = topic.heading;
   document.getElementById("quotaBadge").textContent = `今日剩余 ${Math.max(0, limit - used)}/${limit} 次`;
-  const groups = STATES.map(group => {
+  const groups = topic.groups.map(group => {
     const btn = element("button", "state-btn");
-    btn.classList.toggle("active", group.key === state.selectedState);
-    btn.setAttribute("aria-pressed", String(group.key === state.selectedState));
+    btn.classList.toggle("active", group === curState);
+    btn.setAttribute("aria-pressed", String(group === curState));
     btn.append(element("strong", "", group.label), element("div", "muted", group.desc));
     btn.addEventListener("click", () => pickState(group.key));
     return btn;
   });
-  document.getElementById("stateGrid").replaceChildren(...groups);
-  const curState = STATES.find(s => s.key === state.selectedState);
+  const grid = document.getElementById("stateGrid");
+  grid.classList.toggle("career", state.deepTopic === "career");
+  grid.replaceChildren(...groups);
   const choices = curState.dilemmas.map(d => {
     const btn = element("button", "dilemma-btn", d.label);
-    btn.classList.toggle("active", d.code === state.selectedDilemma);
-    btn.setAttribute("aria-pressed", String(d.code === state.selectedDilemma));
+    btn.classList.toggle("active", d === choice);
+    btn.setAttribute("aria-pressed", String(d === choice));
     btn.addEventListener("click", () => pickDilemma(d.code));
     return btn;
   });
@@ -2829,15 +2944,19 @@ function renderP3() {
 }
 
 function pickState(key) {
-  const group = STATES.find(s => s.key === key);
-  if (state.selectedState !== key) state.selectedDilemma = group.dilemmas[0].code;
-  state.selectedState = key;
+  const { groups, stateField, choiceField } = DEEP_TOPICS[state.deepTopic];
+  const group = groups.find(s => s.key === key);
+  if (!group) return;
+  if (state[stateField] !== key) state[choiceField] = group.dilemmas[0].code;
+  state[stateField] = key;
   saveState();
   renderP3();
   document.querySelector(".state-btn.active").focus({ preventScroll: true });
 }
 function pickDilemma(code) {
-  state.selectedDilemma = code;
+  const { topic, group } = deepSelection();
+  if (!group.dilemmas.some(d => d.code === code)) return;
+  state[topic.choiceField] = code;
   saveState();
   renderP3();
   document.querySelector(".dilemma-btn.active").focus({ preventScroll: true });
@@ -2963,19 +3082,1055 @@ const RELATION_NOTES = {
   }
 };
 
-function makeReading(group, choice, card, bizDate, daily, id) {
+// step 主动推进，space 先留余地。各状态依次提供思考线索、两种节奏的参考句、做法和边界。
+const CAREER_GUIDES = {
+  RAISE: {
+    empathy: "接下的责任越来越多，开口谈回报却有点难。想让自己的付出得到公平衡量，是很自然的愿望。",
+    step: ["约一次专门谈职责和报酬的会面。", "别在临时例会散场时匆忙报数。"],
+    space: ["整理两项能说明职责变化的成果。", "不拿最忙的那个晚上衡量全部贡献。"],
+    career_employed: [
+      "团队下一轮晋升由谁评估，又会在什么时候确定人选？",
+      {
+        step: "这半年我多承担了项目统筹，想和您核对一下晋升标准和调薪时间。这周方便聊二十分钟吗？",
+        space: "我想先听听您对我目前职责的评价。距离下一级的要求，您觉得我最需要补上哪一项？"
+      },
+      "把新增职责逐项对照下一级的要求。", "别让一句「以后再说」代替复谈日期。"
+    ],
+    career_jobhunt: [
+      "换工作时，入职定级和入职后的调薪机会需要分开看。",
+      {
+        step: "请问这个职级对应的薪资范围是多少？入职后第一次参与调薪评估是什么时候？",
+        space: "我想先了解这个岗位的定级依据，再结合实际职责和您讨论薪资，可以吗？"
+      },
+      "请招聘方说明定级依据。", "不把口头提及的涨幅算进起薪。"
+    ],
+    career_side: [
+      "独立接单时，服务范围扩大或续约都是重谈报价的节点。",
+      {
+        step: "这次新增了两轮修改，我想按新范围重新报价。我们可以先确认交付清单吗？",
+        space: "上次合作后服务范围有些变化，我核对一下实际用时，明天把续约报价发给您。"
+      },
+      "核算最近三单的实际时薪。", "别在交付后才单方面加价。"
+    ]
+  },
+  BLOCK: {
+    empathy: "忙了一整天，进度却像停在原地，很容易怀疑自己的办法。能把卡住的地方说清楚，已经是在往前走了。",
+    step: ["找出最早出错的一步，单独试跑一次。", "别同时改动好几个环节。"],
+    space: ["按时间倒推到最后一次顺利交付的节点。", "别急着把整套方案推倒重做。"],
+    career_employed: [
+      "团队里，最先等不到上一步结果的是谁？那个人往往能说清还缺什么。",
+      {
+        step: "目前进度停在数据确认这一步。今天能一起定下由谁核对、几点给出结果吗？",
+        space: "我想先核对一下，大家上次一致认可的是哪一版？我会从那一版开始排查。"
+      },
+      "在进度表上标出前后两位交接人。", "别等到截止日才报告延期风险。"
+    ],
+    career_jobhunt: [
+      "如果停在面试作品上，值得先分辨题目明确要求的内容和自己加的难度。",
+      {
+        step: "为了把时间用在关键部分，我想确认一下，这次作业主要考察分析过程还是成品效果？",
+        space: "我先把面试题里明确要求的部分做完，再看有没有余力加一段演示。"
+      },
+      "按考察要求列出作品必备的三项内容。", "不靠展示前公司的内部资料补足案例。"
+    ],
+    career_side: [
+      "一个人做项目，最难看见的常是客户还没确认的那一步。",
+      {
+        step: "我想先发一页样稿，请您确认方向。收到意见后，我再排后续制作时间，可以吗？",
+        space: "这里有两处需求我还拿不准，能请您发一份接近期望效果的样例吗？"
+      },
+      "给客户列出需要确认的两处细节。", "别在方向未定时批量制作。"
+    ]
+  },
+  SUPPORT: {
+    empathy: "明知人手紧张，还是担心一开口就显得自己能力不足。把缺口摆出来，也是在照顾项目的进度。",
+    step: ["写清所需的人数、时长或金额。", "别只说忙不过来就结束沟通。"],
+    space: ["先算一遍按现有条件能做完多少。", "别默认缺的工时都由自己补齐。"],
+    career_employed: [
+      "主管需要知道，投入这份资源能保住哪个交付节点。你最想保住哪一个？",
+      {
+        step: "如果周五上线，需要再借一位同事测试两天。若暂时调不开人，能否先上线核心功能？",
+        space: "我想和您核对一下优先级。按现有人手只能保证其中两项，您希望先保哪两项？"
+      },
+      "带上两套不同投入的排期。", "不替其他部门承诺人手。"
+    ],
+    career_jobhunt: [
+      "面试时提到的团队规模，和你入职后能实际调动的人手可能有差距。",
+      {
+        step: "为了评估前三个月的目标，我想了解已有的团队配置，以及新增预算由谁审批。",
+        space: "刚才提到团队还会扩充。方便说说新同事到岗前，这个岗位能得到哪些支持吗？"
+      },
+      "请未来主管举一个资源申请的实例。", "不把待招聘的岗位当作已有支持。"
+    ],
+    career_side: [
+      "独立接单时，客户能提供哪些素材、场地和审核支持，也会影响成本。",
+      {
+        step: "如果沿用现有预算，能否由贵方提供原始素材？需要我另行采购的话，我会先列出费用。",
+        space: "我先看看您这边已有的材料，再列出确实需要添置的部分，咱们一起核一下预算。"
+      },
+      "列出委托方可以直接提供的材料。", "未确认费用前别自行垫付大额支出。"
+    ]
+  },
+  TEAM: {
+    empathy: "你愿意搭把手，也想准时做完自己的事。说清楚能帮到哪一步，两份心意都可以保留。",
+    step: ["把能帮的部分和结束时间一起说出来。", "别用一句「交给我」接下全部责任。"],
+    space: ["答复前先看自己的截止时间。", "不因一时难开口就默认长期代办。"],
+    career_employed: [
+      "同事需要的是一次示范、临时补位，还是有人接手整项工作？",
+      {
+        step: "今天我可以帮你核对第一版，后续修改和提交还请你负责。如果需要我接手，我们先和主管确认优先级吧。",
+        space: "我得先看一下手里的排期。你能把需要我帮忙的部分和截止时间发来吗？我下午给你答复。"
+      },
+      "把最终提交人的名字写进任务单。", "别让临时帮忙悄悄变成固定分工。"
+    ],
+    career_jobhunt: [
+      "面试中提到的「互相补位」，最好放进一次具体的交付过程里理解。",
+      {
+        step: "能举个最近跨团队合作的例子吗？我想了解这个岗位负责到哪一步，遇到分歧由谁决定。",
+        space: "我想再确认一下，岗位说明里的协助交付，具体是提供建议，还是也要负责最后的验收？"
+      },
+      "核对职位说明里的直接职责。", "别为争取机会承诺随时随地响应。"
+    ],
+    career_side: [
+      "小团队接单时，谁来收集和合并客户意见，往往决定了要返工多少次。",
+      {
+        step: "我负责本轮设计，请你统一收齐反馈后发给我。超出约定的修改，我们另排时间和费用。",
+        space: "这一项好像超出了原来的分工，我先核对一下清单，再和你确认能接哪一部分。"
+      },
+      "指定一位伙伴汇总客户反馈。", "不同时接受多人互相冲突的改稿要求。"
+    ]
+  },
+  MOVE: {
+    empathy: "熟悉的地方有牵挂，也有让你想走的原因。认真想过留下的可能，并不会耽误你去看新的路。",
+    step: ["核实最想改变的那件事在两边各有多少调整空间。", "别用离职威胁换取临时让步。"],
+    space: ["回看近四周，区分偶发的不快和反复的问题。", "别让一天的情绪替你决定去留。"],
+    career_employed: [
+      "如果能在内部换一个项目，你还会想离开这家公司吗？",
+      {
+        step: "我想多承担前期策划。下个项目有机会让我负责一小块，再一起看效果吗？",
+        space: "我想给现在的岗位留一个月，看这次调整能不能解决让我反复想走的那个问题。"
+      },
+      "给内部调整定一个回看日期。", "别只因工龄长就忽略持续的不适。"
+    ],
+    career_jobhunt: [
+      "新岗位的普通工作日，能改善你在原岗位最吃力的那段时间吗？",
+      {
+        step: "想请您描述一下团队平常的一周，尤其是临时任务和下班后的沟通通常怎么安排？",
+        space: "我先把想离开的理由写下来，再一项项确认新岗位能改变什么。"
+      },
+      "把现职和新岗位的典型一周并排写下。", "不把尚未确认的录用意向当成确定去处。"
+    ],
+    career_side: [
+      "若想从兼做转为独立，淡季能否维持日常开支也值得算进去。",
+      {
+        step: "我先看看连续几个月的实际回款，再决定要不要把全职工作换成独立接单。",
+        space: "如果一段时间没有新单，我还能安心生活多久？想清楚这一点，我再做全职接单的决定。"
+      },
+      "列出淡季能覆盖的固定开支。", "不拿收入最高的月份推算全年。"
+    ]
+  },
+  OFFERS: {
+    empathy: "有得选也会为难。待遇、成长和生活各有分量，舍不得其中一项，很正常。",
+    step: ["给每份邀请补问同一个关键问题。", "不因一家催得急就忽略另一家的条件。"],
+    space: ["先写下两项不能让步的条件，再看各份邀请。", "别只按公司名气排序。"],
+    career_employed: [
+      "考虑不同去处时，现在享有的年假、通勤便利和工作自主权也有分量。",
+      {
+        step: "我想把现在的工作也放进比较表，看看为了每个新机会，我愿意放下哪些便利。",
+        space: "即使薪资一样，我还会想换到哪支团队？我想先把原因写下来。"
+      },
+      "把现职也列为一项选择。", "别漏掉换岗后增加的通勤时间。"
+    ],
+    career_jobhunt: [
+      "比较几份 Offer 时，哪些待遇是固定的，哪些还要看考核结果？",
+      {
+        step: "谢谢您的邀请。能否发我一份包含固定薪资、奖金条件和回复期限的书面说明？我会按时答复。",
+        space: "谢谢您给我的机会。我想仔细核对工作安排和录用条件，可以在周五下班前正式回复您吗？"
+      },
+      "把各家的固定收入换算到同一周期。", "不把最高奖金当作每年都能拿到的收入。"
+    ],
+    career_side: [
+      "如果还想保留副业，哪份邀请给独立创作留出了时间和空间？",
+      {
+        step: "我有一项业余创作在持续进行，想请您说明公司对外部合作和作品归属的规定。",
+        space: "我想先算算每份工作之后还能留下几个完整的晚上，再决定怎么安排手里的委托。"
+      },
+      "逐份确认兼职限制和时间要求。", "别默认下班后的合作都被允许。"
+    ]
+  },
+  SWITCH: {
+    empathy: "新方向让人好奇，过去积累的经验又舍不得放下。给自己一次小规模的体验，比在脑海里反复排演更容易看清喜好。",
+    step: ["挑一件新岗位常做的任务，亲手试半天。", "别只体验最光鲜的环节。"],
+    space: ["标出旧经验里能在新行业复用的两项能力。", "不急着为陌生方向报名长期课程。"],
+    career_employed: [
+      "在原团队和目标岗位之间，有没有一件可以共同完成的任务？",
+      {
+        step: "我想了解用户研究的实际工作。下次访谈我能旁听，并帮忙整理一份纪要吗？",
+        space: "我先把现在做得熟的事列出来，看看换到新行业以后，哪些经验还能帮到我。"
+      },
+      "向相邻部门约一次工作观察。", "未协调好时间前别同时扛两份工作。"
+    ],
+    career_jobhunt: [
+      "目标岗位最常让新人独立完成的那件事，你愿意反复做吗？",
+      {
+        step: "我在考虑转入这个领域。能请您讲讲新人头三个月最常做、也最容易做错的工作吗？",
+        space: "我还在了解这个岗位。方便说说日常工作里，哪一部分和外界的想象差别最大吗？"
+      },
+      "对照三份招聘要求找出共同任务。", "不因少一条加分项就否定已有经验。"
+    ],
+    career_side: [
+      "副业能让你试到新行业的日常，尤其是接需求、改稿和交付这些幕后工作。",
+      {
+        step: "我想先完整做完一单，记下最享受和最消耗我的环节，再决定是否转型。",
+        space: "我可以先保留主业，给新方向留四个周末，试过再决定是否加大投入。"
+      },
+      "记录一次从接洽到售后的全部用时。", "别把偶尔的兴趣当作全职节奏。"
+    ]
+  },
+  PITCH: {
+    empathy: "越在意这次谈话，越容易把每个细节都塞进开场。你可以先留住最希望听众记住的那句话。",
+    step: ["用一分钟讲完结论、依据和请求。", "别用过长的背景介绍挤掉讨论时间。"],
+    space: ["写下最难回答的追问，给自己留一晚推敲。", "不为填满沉默而匆忙让步。"],
+    career_employed: [
+      "听完这次汇报，负责人需要当场做出哪一个决定？",
+      {
+        step: "今天想请您决定是否扩大试点。我先用两分钟说明效果和成本，再讨论您担心的风险。",
+        space: "我想先确认一下，这次汇报您更希望我重点说明成本、进度，还是试点结果？"
+      },
+      "把需要拍板的事项放在首页。", "别把预测数字标成实际业绩。"
+    ],
+    career_jobhunt: [
+      "面试或谈薪时，哪一个案例最能解释你希望承担的职责和相应待遇？",
+      {
+        step: "结合刚才谈到的带队职责和我过去的交付经验，我希望再讨论一下这个岗位的定级和薪资空间。",
+        space: "谢谢您说明待遇。我想把职责范围和薪酬构成一起考虑，明天下午再答复您可以吗？"
+      },
+      "备好一个能说明个人贡献的案例。", "不虚构其他录用条件来抬价。"
+    ],
+    career_side: [
+      "客户谈价格时，往往也在衡量交付时间、修改次数和后续服务。",
+      {
+        step: "我准备了基础版和含后续维护的版本。我们先看您更需要哪些服务，再定报价好吗？",
+        space: "我想先听听这次最不能耽误的交付节点，再和您讨论哪些内容可以在预算内完成。"
+      },
+      "列明两档报价各含哪些服务。", "别在降价后仍无条件保留全部服务。"
+    ]
+  },
+  INCOME: {
+    empathy: "把喜欢做的事第一次标上价格，心里发虚也很自然。第一笔收入可以从替一个人解决一件小事开始。",
+    step: ["向一位有真实需求的人展示样例和价格。", "别把点赞数当作付费意愿。"],
+    space: ["核算一份最小订单的工时和材料成本。", "别急着囤货或添置昂贵设备。"],
+    career_employed: [
+      "在本职之外，你能用自己的时间和工具独立完成哪一项服务？",
+      {
+        step: "我想试接一份周末能做完的小单，先确认工作规定和自己的可用时间。",
+        space: "我先从自己能独立提供的服务里挑一项，算清周末做一单要多久、收多少才合适。"
+      },
+      "用自有素材做一份独立样品。", "不挪用公司的客户名单或内部模板。"
+    ],
+    career_jobhunt: [
+      "求职期间，一份获准展示的短期委托作品，也能让面试官看见你的手艺。",
+      {
+        step: "这份小项目可以按次交付。完成后，我能在隐去客户信息并经您确认的前提下展示成果吗？",
+        space: "我想先核对面试安排，再给这份短单定一个能按时完成的交期。"
+      },
+      "为可能的面试留出可调整的时段。", "未经许可不公开委托作品。"
+    ],
+    career_side: [
+      "如果只能给第一位顾客看一份样品，你最想让它说明什么？",
+      {
+        step: "我可以先做一份付费小样，含一次修改。您看完交付说明和报价后，再决定是否继续，好吗？",
+        space: "我在准备一项按次收费的小服务。方便说说您上一次遇到这个麻烦时，是怎么解决的吗？"
+      },
+      "用一页纸写清成品、定价和交期。", "不把整套成品当成免费试稿。"
+    ]
+  },
+  REST: {
+    empathy: "打开任务清单就觉得累，连原先喜欢的事也提不起劲。此刻想歇一歇，值得被认真听见。",
+    step: ["今天为一项低优先级任务协商延期。", "别把腾出的空档马上塞满。"],
+    space: ["给今天定一个停止工作的时间。", "别把休息也变成一张打卡表。"],
+    career_employed: [
+      "一天里，最消耗你的是会议太密、频繁切换，还是迟迟没有结束的加班？",
+      {
+        step: "最近连续加班，我想和您重排这周的任务。哪两件必须先完成，其余的能否往后放？",
+        space: "我今天需要按时下班，会在走之前发出进度和交接说明。其余事项明早再继续。"
+      },
+      "把一场只需同步进度的会改成文字更新。", "别靠延长每个工作日来应付长期缺人。"
+    ],
+    career_jobhunt: [
+      "反复准备和等待消息也很费力。求职日程里可以有一段完全不用表现的时间。",
+      {
+        step: "我今天只准备下一场面试，到了约好的时间就关掉招聘软件，好好吃饭。",
+        space: "等待回复的这段时间，我也可以照常吃饭、散步，明天再看新的岗位。"
+      },
+      "每天留一个固定时段查看回复。", "不因一次拒绝连夜海投。"
+    ],
+    career_side: [
+      "本职结束后再开工，原本用来恢复精力的晚上还剩几个？",
+      {
+        step: "这周我的排期已满，最快下周再接新单。如果时间不合适，您也可以另作安排。",
+        space: "今晚我给自己放个小假，明早再统一回复询价。晚一点答复，也可以把事情做好。"
+      },
+      "留出一个完全不接单的晚上。", "别用压缩睡眠来消化加急单。"
+    ]
+  },
+  CHANGE: {
+    empathy: "原本排好的计划忽然变了，心里一紧很正常。先照看最容易受影响的一件事，其他的可以逐步理清。",
+    step: ["通知最先受影响的人，约好下次更新。", "别在信息不全时保证原定交期。"],
+    space: ["把已确认的变化和仍待核实的消息分开写。", "不急着按最坏的猜测取消所有安排。"],
+    career_employed: [
+      "团队调整后，眼下的交付由谁验收，哪一项决定仍然有效？",
+      {
+        step: "调整后我想先确认本周交付范围和审批人。我们今天能把仍按原计划执行的事项列出来吗？",
+        space: "我收到的两份排期有差异，能请您确认以哪一份为准吗？我先把不受影响的工作列出来。"
+      },
+      "更新任务表里的负责人和审批顺序。", "不转发未经证实的人事消息。"
+    ],
+    career_jobhunt: [
+      "岗位或面试安排有变，最需要重新确认的往往是下一次联系的时间。",
+      {
+        step: "谢谢您告知调整。请问岗位还在招聘吗？如果需要等待，哪天再联系您比较合适？",
+        space: "面试时间有变化，我先保留其他安排，等收到新的书面通知再调整日程。"
+      },
+      "为其他面试保留可用时段。", "别为尚无日期的机会推掉全部邀约。"
+    ],
+    career_side: [
+      "客户变更需求时，已经完成的工作仍有价值。哪些部分还可以沿用？",
+      {
+        step: "我会把已完成的部分和新增需求分开列出，等我们确认费用与新交期后再继续，可以吗？",
+        space: "我先核对一下这次变更会影响哪些已完成的内容，明天给您一份调整说明，您看可以吗？"
+      },
+      "保留变更前的版本和确认记录。", "别未经核价就承接全部返工。"
+    ]
+  },
+  SKILL: {
+    empathy: "想学的东西很多，手里的时间却很碎。能在不同任务里反复用上的本领，值得慢慢练熟。",
+    step: ["选一项本周就能用两次的技能。", "别同时开启好几门入门课。"],
+    space: ["回看最近三次费力的任务，圈出共同难点。", "别只追逐最近最热的工具。"],
+    career_employed: [
+      "团队里经常有人来请教你的那件事，还有哪一步可以做得更好？",
+      {
+        step: "我想把这次处理问题的方法写成简短指南。下次你照着试一遍，再告诉我哪里说得不清楚，好吗？",
+        space: "我想从最近最常返工的地方选一项来练，下个月再看同类任务能不能一次做好。"
+      },
+      "给重复任务留一份可复用的示例。", "别让日常救急占掉全部练习时间。"
+    ],
+    career_jobhunt: [
+      "几次面试里被反复追问的细节，可能正指向最值得补强的本领。",
+      {
+        step: "我打算选一个典型问题，做一份能展示思考过程的作品，再请同行提意见。",
+        space: "我会先整理最近几次面试的追问，找出一项最值得花时间补强的基本功。"
+      },
+      "把常见面试题对应到作品片段。", "别用证书数量代替实际演示。"
+    ],
+    career_side: [
+      "从接单到交付，练好哪一步能让下一单少一次返工？",
+      {
+        step: "我会用接下来三单练习同一项本领，每次交付后记下一个改进点。",
+        space: "我先回看最近几单的修改记录，选一项练熟后能省下最多时间的技能。"
+      },
+      "保留初稿和终稿，月底对照一次。", "别只统计接单量而略过返工成本。"
+    ]
+  }
+};
+
+// 以 CARDS 的 slot 为索引。每个牌位都有独立意象和十二条问题解读，不取用日签的感情文案。
+const CAREER_MIRRORS = [
+  { // 0 微风行者 · 正位
+    image: "行者把行囊留得很轻，第一步只为探路。",
+    RAISE: "谈晋升可以从请教开始，先听听上一级岗位最看重什么。",
+    BLOCK: "项目不妨先绕开最重的一环，用纸上草图试一遍流程。",
+    SUPPORT: "争取一次短期试用的机会，往往比一次申请整季预算更容易启程。",
+    TEAM: "第一次帮忙时说好只示范一遍，彼此都能轻装上路。",
+    MOVE: "出去了解一个岗位，并不等于递交辞呈。你还有探索的自由。",
+    OFFERS: "几份邀请里，哪一份允许新人带着问题试一试，再选专长？",
+    SWITCH: "初学者的好奇很珍贵，可以从体验新行业里最普通的一天开始。",
+    PITCH: "汇报的开头可以很轻，先带听众走进一个真实的小场景。",
+    INCOME: "一张样图就能用来探路，看看是否有人愿意为这样的成品付费。",
+    REST: "换条路去吃午饭，让一天有一小段不被工作安排的时间。",
+    CHANGE: "计划松动也腾出了一点空间，先试一条随时可以折返的路。",
+    SKILL: "跟着好奇选一项明天还想试的本领，兴趣会帮你度过生疏期。"
+  },
+  { // 1 微风行者 · 逆位
+    image: "行者停在碎石坡前，脚下的路比远景更值得看清。",
+    RAISE: "想立刻报出涨幅时，先确认这次谈话的人有没有调薪权限。",
+    BLOCK: "仓促换方案可能把旧问题一起带走，先查最初的假设还成不成立。",
+    SUPPORT: "申请加人前，先看瓶颈究竟是人手不足，还是缺少审批权限。",
+    TEAM: "脱口而出的「没问题」容易低估工作量，先看一眼完整需求。",
+    MOVE: "急于离开的那一刻，容易漏看新岗位里同样让你为难的条件。",
+    OFFERS: "醒目的年薪数字下，试用期折扣和奖金门槛也会影响实际收入。",
+    SWITCH: "新鲜感来得很快，转行前还要看能否接受从基础岗位重新起步。",
+    PITCH: "脱稿发挥也需要落脚点，关键数字的出处值得再核一遍。",
+    INCOME: "低价抢下第一单前，先想想遇到三次返工还能不能按时交付。",
+    REST: "疲惫时急着换一种忙法，可能只是把同一份消耗搬到了别处。",
+    CHANGE: "突发消息容易催人立刻表态，先确认变动从哪天生效。",
+    SKILL: "入门的新鲜感过去后，真正留得住的技能通常有稳定的练习场合。"
+  },
+  { // 2 星火匠人 · 正位
+    image: "匠人拨亮灯芯，手边已有的工具露出了轮廓。",
+    RAISE: "把一次巧妙的改进讲成前后对照，调薪的理由就有了实物佐证。",
+    BLOCK: "把现成的表格和样品凑成一个能演示的版本，卡点也会跟着显形。",
+    SUPPORT: "带着手头做出的雏形去争取支持，让人看见再添一份资源能走多远。",
+    TEAM: "把帮忙的技巧做成一张操作卡，同事下次就有机会独立完成。",
+    MOVE: "盘点你已会用的工具和方法，看看在哪个岗位能把它们组合起来。",
+    OFFERS: "值得留意的是，哪份工作能让你的两项长处在同一个项目里派上用场。",
+    SWITCH: "把旧行业熟悉的方法用在新题目上，一份小作品就能展示迁移能力。",
+    PITCH: "现场演示一次改进前后的差别，能让抽象的提案变得可触可感。",
+    INCOME: "你顺手做出的模板，也许恰好能替别人省下半天摸索的时间。",
+    REST: "让工具接手一件最磨人的重复工作，给精力留一点回旋余地。",
+    CHANGE: "原计划行不通时，把已有的素材重新组合，先保住最重要的交付。",
+    SKILL: "能把想法做成可试用的样品，是在许多岗位都带得走的本领。"
+  },
+  { // 3 星火匠人 · 逆位
+    image: "匠人的桌面摆得太满，图纸反倒遮住了火光。",
+    RAISE: "材料堆得越厚，越可能埋住最能说明你已胜任新职责的那个案例。",
+    BLOCK: "若时间都花在挑工具上，可以暂时合上选型表，亲手走一遍流程。",
+    SUPPORT: "申请清单过长会冲淡重点，先说缺了哪一样项目就走不动。",
+    TEAM: "事事代劳让分工变得模糊，留下一个方法示例就可以交还主导权。",
+    MOVE: "忙着修饰简历之前，先说清换工作究竟要解决什么。",
+    OFFERS: "比较表里指标越多，越容易看花眼。删去不会影响决定的几列试试。",
+    SWITCH: "学会行业术语和能独立交付还有距离，一次实操更能看出差距。",
+    PITCH: "精美的页面可能遮住了请求，关掉幻灯片后还能说清想争取什么吗？",
+    INCOME: "反复打磨店名和包装时，也给第一个愿意询价的人留个入口。",
+    REST: "频繁切换工具也会消耗注意力，今天可以只留一个收消息的窗口。",
+    CHANGE: "同时启动太多备选方案容易分神，先挑手中条件最齐的一条。",
+    SKILL: "收藏的教程还没有变成手艺，合上笔记独立做一次会更有收获。"
+  },
+  { // 4 静谧月女 · 正位
+    image: "月光静静停在水面，细微的波纹也看得见了。",
+    RAISE: "留意负责人近来反复肯定的贡献，那里可能藏着谈晋升的好切口。",
+    BLOCK: "回听一次使用者的原话，项目里被忽略的需求也许就藏在停顿处。",
+    SUPPORT: "先听上级在担心什么，再决定资源申请该讲节约时间还是降低风险。",
+    TEAM: "察觉自己在哪类求助面前最难拒绝，边界就有了起点。",
+    MOVE: "想象半年后仍在原岗位的一个清晨，身体最先给出的感受值得一听。",
+    OFFERS: "回想每次面谈里你提出疑问的时刻，哪支团队真的停下来听了？",
+    SWITCH: "留意你在闲暇时也会主动追问的行业问题，那份兴趣值得细看。",
+    PITCH: "听清问题背后的顾虑再作答，有时比多准备一页材料更有用。",
+    INCOME: "人们反复来问你的小问题，可能指向一项还没被满足的付费需求。",
+    REST: "安静片刻，分辨自己更需要独处、活动身体，还是一顿不受打扰的饭。",
+    CHANGE: "消息纷杂时，留意最接近现场的人提到的细节。",
+    SKILL: "听出需求里没说清的条件，再把它问明白，是值得常练的功夫。"
+  },
+  { // 5 静谧月女 · 逆位
+    image: "月影被水纹打散，猜得越久，轮廓越模糊。",
+    RAISE: "主管的沉默很难说明调薪态度，直接问评估安排更有依据。",
+    BLOCK: "团队各自猜测验收要求，做得越快越容易返工。请验收人给个例子吧。",
+    SUPPORT: "在心里预演十次被拒绝，也比不上问清这笔预算还缺哪份依据。",
+    TEAM: "同事的一句「帮我看看」有好几种意思，先问需要建议还是代为修改。",
+    MOVE: "别让关于新团队的传闻替你决定去留，找能说明实际工作的人聊聊。",
+    OFFERS: "面试时的客气话很难折算成待遇，模糊的条件需要逐条问清。",
+    SWITCH: "隔着行业故事想象工作容易失真，试着请从业者讲一次失败的交付。",
+    PITCH: "猜听众想听什么很费力，开场就可以确认今天最想解决的问题。",
+    INCOME: "一句「挺喜欢」离下单还有距离，报出具体价格才能听到真实顾虑。",
+    REST: "猜测别人怎么看你的休息也很累，先把自己的工作负荷说清楚。",
+    CHANGE: "与其在群聊里拼凑版本，不如请发布变更的人指出受影响的范围。",
+    SKILL: "对短板的猜测未必准确，请用过你作品的人指出最难理解的一处。"
+  },
+  { // 6 丰饶花园 · 正位
+    image: "园丁看着一架繁花，也记得花开之前漫长的照料。",
+    RAISE: "带新人、养客户这些慢功夫也有成果，可以用成长和续约记录说明。",
+    BLOCK: "先照料已经有进展的部分，看看它具备了哪些停滞环节缺少的条件。",
+    SUPPORT: "把申请写成一笔长期投入，讲清这次建设以后还能支持哪些项目。",
+    TEAM: "给同事留出练习和提问的余地，协作才有机会从代办走向互助。",
+    MOVE: "决定去留时，看看哪里有人愿意教、也有任务让你慢慢长出新本领。",
+    OFFERS: "培训之外，日常有没有人愿意细看你的作品，决定了成长的土壤。",
+    SWITCH: "新行业里愿意带你走完第一轮交付的人，和入门课程一样值得寻找。",
+    PITCH: "让听众看见一个项目从萌芽到产生回报的过程，长期价值会更清楚。",
+    INCOME: "先服务好一小群有相似需求的人，听听他们下次还愿意为什么付费。",
+    REST: "精力也需要日常照料，一段固定的午休比偶尔攒来的空闲更容易延续。",
+    CHANGE: "变动中值得保留的，还有已经熟悉流程、愿意继续协作的人。",
+    SKILL: "培养新人时把隐约的经验讲清楚，自己的方法也会随之长得更扎实。"
+  },
+  { // 7 丰饶花园 · 逆位
+    image: "藤蔓伸出了很远，根旁的泥土却在等水。",
+    RAISE: "不断增加的隐形工作值得列入职责讨论，别让额外付出一直没有名字。",
+    BLOCK: "每个新需求都得到照顾时，最初要解决的问题反而可能被搁下了。",
+    SUPPORT: "如果项目一直靠个人加班维持，真实的人手缺口就很难被看见。",
+    TEAM: "替别人收尾占掉了自己的交付时间，这正是重新分配任务的信号。",
+    MOVE: "留任需要哪些补给才撑得久？把休息和支持也放进条件里。",
+    OFFERS: "福利清单看起来丰厚，也要看实际工作节奏是否允许你用得上。",
+    SWITCH: "转行准备若耗尽了生活余量，缩小试学范围也能保留探索的心气。",
+    PITCH: "顾及每一方的要求之前，先算清自己还能承担多少额外工作。",
+    INCOME: "免费附赠的时间也有成本，服务范围收窄一点，第一单才做得长久。",
+    REST: "照顾完所有人的进度，你自己的休息可能一直排在最后。",
+    CHANGE: "应变时若总由同一个人补位，下一次变化会更难承受。",
+    SKILL: "为别人解决零碎问题之余，给自己的深度练习留一块固定时间。"
+  },
+  { // 8 秩序石座 · 正位
+    image: "石座前的台阶层层分明，每一步都有稳当的落点。",
+    RAISE: "晋升要求可以拆成能核对的标准，看看你已经独立承担了哪一级的决定。",
+    BLOCK: "给「完成」下一个大家都能检查的定义，项目才有一致的终点。",
+    SUPPORT: "把预算、负责人和预期产出放在同一页，审批人就能逐项判断。",
+    TEAM: "谁执行、谁验收、谁有权改动，三件事分清后，帮忙就有了边界。",
+    MOVE: "给留下和离开各写一条必要条件，让去留有个稳定的判断依据。",
+    OFFERS: "用同一把尺量每份邀请，尤其要把职责大小和实际权限放在一起看。",
+    SWITCH: "分清新行业必须具备的资质与入职后可学的技能，准备就有了次序。",
+    PITCH: "先交代决策范围，再摆出两种选择，谈判就有清楚的落点。",
+    INCOME: "第一份订单也值得写明交付标准、付款节点和修改上限。",
+    REST: "把休息时间当作排期的一部分，工作才有清楚的终点。",
+    CHANGE: "原有分工松动时，先确认临时由谁拍板，能省下许多来回请示。",
+    SKILL: "把复杂任务拆成步骤，再定出检查标准，这份组织能力能反复派上用场。"
+  },
+  { // 9 秩序石座 · 逆位
+    image: "石墙留下了一道窄门，守住原则也可以换条路走。",
+    RAISE: "若这轮职级暂时不能动，调薪、职责调整和下次评审仍能分开谈。",
+    BLOCK: "项目也许正卡在一道过时的手续上，可以请负责人重看它的用途。",
+    SUPPORT: "正式增员有难度时，短期借调或调整交期也能缓解资源压力。",
+    TEAM: "边界不必只有全接和全拒两种，约一次限时答疑也能帮上忙。",
+    MOVE: "去留之间或许还有转组、换职责或调整工时的余地。",
+    OFFERS: "过于精细的打分可能把偏好藏起来，给真正重视的条件留一点权重。",
+    SWITCH: "别让标准履历挡住视线，相邻岗位也可能通向你想去的领域。",
+    PITCH: "谈判时分开必须守住的结果和可以调整的路径，僵局才有松动的余地。",
+    INCOME: "初次报价不妨允许客户减少服务项目，单价和工作边界仍可保留。",
+    REST: "如果连休息都必须严格按计划完成，日程里也许该多留一些空白。",
+    CHANGE: "临时调整时，先辨清哪些规则关乎安全，哪些流程可以请示简化。",
+    SKILL: "熟练之后，试着用两种方法处理同一任务，练习何时灵活变通。"
+  },
+  { // 10 契约微光 · 正位
+    image: "两盏灯并在一处，照亮了纸上共同确认的那几行字。",
+    RAISE: "谈回报时可以从上次约定的目标谈起，一项项回看兑现的成果。",
+    BLOCK: "翻出项目开始时的约定，看看大家至今是否还在交付同一种成果。",
+    SUPPORT: "找到资源申请的正式渠道和先例，能让请求更容易被理解和处理。",
+    TEAM: "分工最好由参与者共同确认，尤其要说好临时支援何时结束。",
+    MOVE: "回看入职时谈好的发展路径，哪些承诺已经落在日常工作里？",
+    OFFERS: "书面条款里对试用、考核和转岗的约定，能帮你看清各家的做法。",
+    SWITCH: "新行业的职业规范值得先了解，它们会影响你每天如何做决定。",
+    PITCH: "以双方已经同意的目标开场，分歧就能落在具体条件上。",
+    INCOME: "把首次合作的约定写得让新客户也能读懂，本身就是建立信任的一步。",
+    REST: "团队已有的轮值或调休安排，或许能为你腾出一段完整的休息。",
+    CHANGE: "发生变动时，先看原约定里是否写过延期、替换或取消的处理方式。",
+    SKILL: "找到业内公认的好范例，照着标准练习，再请有经验的人点评。"
+  },
+  { // 11 契约微光 · 逆位
+    image: "旧框边长出了新枝，让人重新看看那些沿用多年的规矩。",
+    RAISE: "若惯例只看年限，可以问问承担更大职责的实际成果如何计入评估。",
+    BLOCK: "一直沿用的做法未必适合新项目，挑一道低风险的工序试试改法。",
+    SUPPORT: "如果追加预算行不通，别的团队也许已经有能共同使用的工具。",
+    TEAM: "「以前都由你做」未必还是合适的分工，可以提出轮换一次。",
+    MOVE: "别人眼里的稳定很可贵，你也有权为自己的职业选择另一种节奏。",
+    OFFERS: "暂时遮住公司名称，单看每天要做的事，邀请的排序还一样吗？",
+    SWITCH: "常规路径之外，项目合作或作品展示也能帮你了解新行业。",
+    PITCH: "惯用的汇报模板若装不下重点，可以从最需要讨论的分歧讲起。",
+    INCOME: "同行普遍按小时收费，你的服务也许更适合按明确的成品计价。",
+    REST: "下班后立刻回复的习惯值得重看，真正的紧急事项可以另约通知方式。",
+    CHANGE: "旧预案若依赖已不存在的条件，重新商量一次比勉强照做更稳妥。",
+    SKILL: "跳出统一课表，围绕自己经常遇见的难题设计练习，也能学得扎实。"
+  },
+  { // 12 双星恋人 · 正位
+    image: "两颗星各循轨道，在同一片天幕下交相辉映。",
+    RAISE: "把你想承担的职责和团队下一阶段的需要放在一起，找出晋升的交点。",
+    BLOCK: "让做出成品的人和实际使用的人一起走一遍，双方的目标会更清楚。",
+    SUPPORT: "资源更容易流向共同目标，说明这份支持也能为协作部门减轻什么负担。",
+    TEAM: "互相支持要靠双方都愿意的分工，你也可以提出自己需要的帮忙。",
+    MOVE: "一份适合久留的工作，既用得上你的长处，也容得下你的生活。",
+    OFFERS: "比较机会时，也看看未来主管愿意给的支持是否正是你想要的成长条件。",
+    SWITCH: "你愿意长期解决的问题，和新行业真实需要解决的问题，在哪里相遇？",
+    PITCH: "谈判可以先找到双方都想守住的结果，再商量各自愿意拿出什么。",
+    INCOME: "恰好有件事你做起来很顺手，客户却想花钱请人帮忙，这就值得试一单。",
+    REST: "和搭档商量轮流值守，让每个人都有一段可以放心离线的时间。",
+    CHANGE: "变化中先找出各方都愿意保留的目标，新的合作方式才有根基。",
+    SKILL: "把一项拿手本领和一项互补能力成对练习，例如分析数据后再讲清结论。"
+  },
+  { // 13 双星恋人 · 逆位
+    image: "两道星轨渐渐岔开，目光也需要选一个方向停留。",
+    RAISE: "更高的头衔和更好的收入未必同时到来，先辨明此刻更想争取哪一项。",
+    BLOCK: "项目若同时追求最快上线和最全功能，眼下可能需要一次明确的取舍。",
+    SUPPORT: "资源有限时，先说明哪项工作可以暂缓，才能看清真正的优先级。",
+    TEAM: "若支援总往一个方向流动，眼下需要重谈的是分担方式。",
+    MOVE: "一边舍不得熟悉，一边想要成长，可以问问自己更能接受哪一种代价。",
+    OFFERS: "每多问一个人就换一次排序时，先把自己的首要条件写下来。",
+    SWITCH: "想离开旧行业，和愿意投入新行业，是两件值得分别确认的事。",
+    PITCH: "会前若内部意见还没统一，要先说清哪些条件你有权答应。",
+    INCOME: "什么客人都想服务，报价反倒很难说明白。先选一类需求就好。",
+    REST: "同时回应几边期待很容易透支，允许一项次要任务暂时排在后面。",
+    CHANGE: "当两个新要求互相冲突，最好请相关负责人共同确认舍弃哪一项。",
+    SKILL: "两项技能难以兼顾时，先练那项能解开当前瓶颈的本领。"
+  },
+  { // 14 破晓战车 · 正位
+    image: "晨光照着车辙，方向确定之后，力气才使得到一处。",
+    RAISE: "给晋升准备设一个倒推日期，让关键成果赶在评审前被看见。",
+    BLOCK: "挑出牵动后续工作的一项决定，集中一个上午把它推进到能交接的程度。",
+    SUPPORT: "围绕最近的交付节点申请人手，何时到位、何时归还都更好安排。",
+    TEAM: "分清谁掌方向、谁负责哪一段路，紧急支援才不会变成多人抢着指挥。",
+    MOVE: "把下一份工作要练成的本领定下来，再看原岗位和新机会谁更接近。",
+    OFFERS: "按未来一年想完成的项目倒推，哪份邀请能让你最早开始实践？",
+    SWITCH: "为转行定一个可检验的小目标，比如一个月内完成第一件行业作品。",
+    PITCH: "把整场谈话收束到一项明确请求，结尾就能顺势约定下一步。",
+    INCOME: "先跑通从询价到收款的一单，再考虑扩大接单渠道。",
+    REST: "恢复精力也需要主动权，给最耗神的工作划出一段有终点的时间。",
+    CHANGE: "临时改道时先盯住最近的目的地，其他计划可以等方向稳定再排。",
+    SKILL: "围绕一个真实交付目标连续练习，进步会比零散浏览更容易辨认。"
+  },
+  { // 15 破晓战车 · 逆位
+    image: "车轮在碎石上颠簸，放慢一点才握得稳方向。",
+    RAISE: "焦急催问结果之前，先确认评审走到了哪一步，是否还需要补充说明。",
+    BLOCK: "赶工可能正在放大返工量，停下来检查最近一次偏离要求的地方。",
+    SUPPORT: "急着加人也会带来交接成本，先算新人上手后还剩多少有效时间。",
+    TEAM: "替同事抢进度时也容易越过职责线，不妨先问哪一段确实需要支援。",
+    MOVE: "逃离忙乱的冲动很真切，仍值得查清下一站会不会有同样的赶工节奏。",
+    OFFERS: "回复时限越紧，越要为核实关键条件留时间，必要时可以商量延后答复。",
+    SWITCH: "一次性放下所有积累可能让试错变重，先带着一项熟悉技能跨过去。",
+    PITCH: "急着把话讲完容易错过追问，刻意在每个关键结论后停几秒。",
+    INCOME: "第一批接单太多会挤掉修改时间，先试出一周能稳稳交付的数量。",
+    REST: "把空闲也塞进提速计划里，可能正是一直缓不过来的原因。",
+    CHANGE: "刚收到变动就全面改期容易造成二次混乱，先看哪些任务真的受影响。",
+    SKILL: "练得太快容易把错误也练熟，放慢一轮，逐步核对自己的做法。"
+  },
+  { // 16 柔韧之心 · 正位
+    image: "金色绸带随风弯曲，结扣依旧牢靠。",
+    RAISE: "谈薪不必摆出强硬姿态，平静地重申贡献和期望，也能让立场很清楚。",
+    BLOCK: "遇到棘手的分歧，先让最有顾虑的人说完，再找双方都能试的一步。",
+    SUPPORT: "承认总预算有限，同时说清最低投入，能让请求既体谅现实又有分量。",
+    TEAM: "语气可以柔和，能帮多久、哪部分不能接，仍可以说得很坚定。",
+    MOVE: "去留都需要勇气，尤其是承认自己有不愿再忍受的工作条件。",
+    OFFERS: "留意你提出不同意见时，哪支团队还能耐心和你商量细节。",
+    SWITCH: "转行早期慢一些很正常，肯把一个生疏环节反复练熟就是韧性。",
+    PITCH: "听到质疑时先复述顾虑，再用一个事实稳稳接住它。",
+    INCOME: "第一次被还价时，可以温和地解释成本，也可以守住最低报价。",
+    REST: "能觉察精力将尽，及时把负荷调轻，也是一种掌握节奏的能力。",
+    CHANGE: "突变时先稳住说话的速度，清楚传达目前能做到的范围。",
+    SKILL: "面对分歧仍能听清要求、表达底线，这项沟通能力值得反复练习。"
+  },
+  { // 17 柔韧之心 · 逆位
+    image: "琴弦绷得太久，松一点才能重新听清音色。",
+    RAISE: "若总用加班证明自己值得晋升，或许该谈谈怎样衡量同样工时里的贡献。",
+    BLOCK: "一个人硬扛太久容易看漏简单办法，把最难的一段交给同伴一起看。",
+    SUPPORT: "精力已经接近上限时，坦白说出承受范围也能说明支援有多迫切。",
+    TEAM: "每次都答应救急可能让疲惫变得隐形，今天可以如实说一次没空。",
+    MOVE: "极累的时候，先把需要休息和需要换工作分开考虑。",
+    OFFERS: "比较机会时也算算精力成本，长期值班或频繁出差会占用多少恢复时间？",
+    SWITCH: "转行的准备可以跟着体力调整，少排几次夜课也能持续探索。",
+    PITCH: "精神紧绷时很难临场记住所有细节，一页提纲可以替你分担。",
+    INCOME: "急着证明自己能接单，容易应下超出体力的交期。先留一天缓冲吧。",
+    REST: "撑不住时无需再找一项任务证明勤奋，手里的工作也可以申请分担。",
+    CHANGE: "紧急调整不能只靠透支一个人，替补和交接同样需要排进计划。",
+    SKILL: "练到疲惫时错误会变多，缩短每次练习，给消化经验留点时间。"
+  },
+  { // 18 提灯独行 · 正位
+    image: "手灯只照亮几步山路，也够看清自己的脚印。",
+    RAISE: "先独自回看这一年，哪项判断已经能由你独立做出并承担后果？",
+    BLOCK: "留出一段不被打断的时间，沿着一个失败案例慢慢追到源头。",
+    SUPPORT: "从最近一次缺人造成的延误往回看，最值得投入的环节会逐渐清楚。",
+    TEAM: "安静梳理一周的求助记录，找出只有你能做、也愿意负责的部分。",
+    MOVE: "暂时放下旁人的建议，写写如果没人知道你的职位，你还想做什么。",
+    OFFERS: "独自想象在每家公司工作一年后的自己，看看最愿意讲起哪段经历。",
+    SWITCH: "回想过去最投入的一次工作，吸引你的是行业本身，还是解决问题的方式？",
+    PITCH: "独自从头讲一遍，凡是自己也解释不清的地方，都值得回到原始材料。",
+    INCOME: "回看别人曾专程向你请教的难题，专长越具体，越容易设计第一项服务。",
+    REST: "从连续的交流里退开一会儿，听听没有通知声时自己最需要什么。",
+    CHANGE: "无法预见整段路时，把安排缩短到接下来二十四小时就好。",
+    SKILL: "有些本领要在安静里磨出来，留一段完整时间细读一份优秀作品。"
+  },
+  { // 19 提灯独行 · 逆位
+    image: "窗扉推开，独自守着的灯也能照见来往的人。",
+    RAISE: "独自估量晋升机会容易失准，可以请有评审经验的人看一次成果清单。",
+    BLOCK: "一个人反复推演的难题，向不了解项目的人讲一遍，反而可能露出缺口。",
+    SUPPORT: "把资源困难说给同样受影响的同事听，联合说明比各自苦撑更有依据。",
+    TEAM: "独自埋头补位会让人误以为分工顺畅，试着把负担带到小组会上。",
+    MOVE: "一个人想去留太久时，找走过相似路径的人聊聊实际代价。",
+    OFFERS: "比较资料之外，也可以问问未来同事，遇到突发任务时大家如何分担。",
+    SWITCH: "离开资料堆，去一次行业交流活动，听听新人最初几个月的故事。",
+    PITCH: "请一个没看过材料的人听你试讲，看看哪里最容易让人跟丢。",
+    INCOME: "作品一直留在抽屉里就听不到需求，先发给一位可能用得上的人看看。",
+    REST: "总是独自消化压力也很费力，找个愿意听的人说说这周最累的事。",
+    CHANGE: "独自掌握的进展要及时让协作者知道，免得大家按不同版本行动。",
+    SKILL: "独练久了容易看不见习惯性错误，找人互评一次作品吧。"
+  },
+  { // 20 流转星轮 · 正位
+    image: "星轮转过一格，船帆接住了刚刚变向的风。",
+    RAISE: "项目验收、预算编排和团队扩张，都是可以留心的薪酬讨论时机。",
+    BLOCK: "原来的入口暂时走不通，看看最近到位的人或工具能否打开另一条路。",
+    SUPPORT: "关注下轮排期和预算开放的时间，提前送达的需求更有机会被纳入讨论。",
+    TEAM: "忙闲会轮转，互相支援也可以约好轮值，给每个人留出专注的时段。",
+    MOVE: "把行业招聘节奏和现有项目周期放在一起看，选择更从容的交接时机。",
+    OFFERS: "团队正处于扩张还是调整期，会影响入职后最先交到你手里的任务。",
+    SWITCH: "留意新行业近来冒出的难题，你手里或许恰好有解决它的办法。",
+    PITCH: "听众的关注点可能临场变化，准备一段能随时切换的简短演示。",
+    INCOME: "顺着客户一年中最忙的时段去看，哪里最需要有人临时搭把手？",
+    REST: "工作有忙有闲，忙季过后的恢复时间也值得提前预留。",
+    CHANGE: "计划转向时，有些原本排在后面的准备工作可能正好可以提前。",
+    SKILL: "看懂忙闲周期、提前安排资源，是能在项目间反复用到的判断力。"
+  },
+  { // 21 流转星轮 · 逆位
+    image: "齿轮又在同一格打滑，重复本身给了你一条线索。",
+    RAISE: "如果调薪总被推到下一轮，值得问清每次搁置的具体原因有没有改变。",
+    BLOCK: "把几次返工并排看，最先重复出现的错误就是值得修补的环节。",
+    SUPPORT: "每到交付前都临时借人，或许该用几轮记录申请固定支援时段。",
+    TEAM: "反复替同一个环节救火时，把解决办法交还给原负责人也许更有用。",
+    MOVE: "几次想离开都出于同一个原因时，看看这件事在新岗位是否真的不同。",
+    OFFERS: "从上一份工作里挑出最不愿重演的情形，再逐家核实如何处理。",
+    SWITCH: "换行业未必会改变工作方式，先辨认让你反复受困的到底是哪道工序。",
+    PITCH: "过去总被追问却答不清的那一点，这次可以主动放进正文。",
+    INCOME: "几次询价都停在同一环节，先问清顾虑，再调整服务说明。",
+    REST: "若每次休息后很快又被耗空，值得改变那项反复挤占闲暇的安排。",
+    CHANGE: "同类突发状况一再出现时，可以把上次的补救方法提前变成备用流程。",
+    SKILL: "反复犯错的地方比新课程更能提示你，哪项基础功夫值得重练。"
+  },
+  { // 22 清澈天平 · 正位
+    image: "晨光落在秤盘上，两端的分量都能仔细掂量。",
+    RAISE: "让职责、成果和报酬有据可比，谈薪时就能把公平落到具体尺度上。",
+    BLOCK: "意见相持时，约定一项双方认可的测试，用结果决定方案。",
+    SUPPORT: "把新增投入和可能减少的延误放在一起，申请就有了可衡量的依据。",
+    TEAM: "协作的公平也要看实际工时，分到相同数量的任务未必一样重。",
+    MOVE: "把离开的成本和留下可能错过的机会都列出来，才看得到完整的取舍。",
+    OFFERS: "将薪资、工时和通勤换成可比较的数字，再给生活偏好留一栏。",
+    SWITCH: "用目标岗位的真实任务对照自己的作品，哪部分胜任、哪部分要补就清楚了。",
+    PITCH: "把已知事实、估算和个人建议分开陈述，听众才能判断依据的分量。",
+    INCOME: "报价要算进沟通、制作和修改的时间，也要说清客户能拿到什么成果。",
+    REST: "把一周实际工作的时长和休息时长放在一起，也许就能理解这份疲惫。",
+    CHANGE: "变动带来的新增成本如何分担，值得按实际影响重新商量。",
+    SKILL: "能选出公允的指标来比较两个方案，是经得起反复使用的判断能力。"
+  },
+  { // 23 清澈天平 · 逆位
+    image: "一侧秤盘压得太低，先看看有没有放错位置的砝码。",
+    RAISE: "一次没能调薪也可能受预算影响，别把全部差距都解释成能力不足。",
+    BLOCK: "进度落后有时源于互相冲突的要求，先别急着归咎于执行的人。",
+    SUPPORT: "如果任务量翻倍、投入却没变，原先的交付标准也值得一起重谈。",
+    TEAM: "看似平均的分工里，谁在承担没有写进清单的协调和善后？",
+    MOVE: "用现职最糟的一天去比较新岗位最好的承诺，容易让判断失衡。",
+    OFFERS: "有些邀请只写了收益上限，有些写的是保底，放在一起比较前需要校准。",
+    SWITCH: "拿自己入门的第一天和资深同行的成品相比，容易低估成长的可能。",
+    PITCH: "一次不理想的结果不必全由你承担，把可控决策和外部限制分开讲。",
+    INCOME: "担心手艺还不够好时，容易把自己的时间从成本里整个删掉。",
+    REST: "工作量超出负荷时，责怪自己效率低只会再添一层消耗。",
+    CHANGE: "先查清变更的来源和影响，别急着独自承担所有延误。",
+    SKILL: "一次评分偏低不代表整项能力都差，找出具体失分的那一步再练。"
+  },
+  { // 24 倒悬时光 · 正位
+    image: "银枝倒映在水里，换个角度便显出另一片天空。",
+    RAISE: "从评审者的角度读一遍申请，能看出哪件事需要你承担更高一级的职责吗？",
+    BLOCK: "从最终验收往前倒推，可能会发现一直在忙的步骤其实可以省去。",
+    SUPPORT: "站在分配资源的人那边看，这笔投入能解决几支团队共同的难处？",
+    TEAM: "如果把双方的位置调换一下，怎样的支援范围会让彼此都觉得合适？",
+    MOVE: "假如今天重新应聘现在的岗位，你还会因为什么选择它？",
+    OFFERS: "试着从一年后的离职理由倒推，哪份工作最可能让你遇到无法接受的事？",
+    SWITCH: "从服务对象的角度看新行业，你对哪一种具体困难最有耐心？",
+    PITCH: "坐到听众的位置读一遍提案，第一处想打断提问的地方值得多作准备。",
+    INCOME: "换到买家的位置想一想，有人也许愿意花钱请你从十种选择里挑出最合适的两种。",
+    REST: "如果同伴和你一样疲惫，你会建议怎样减轻负担？那份体谅也可以给自己。",
+    CHANGE: "站在接收成果的人那边看，哪项变动其实并不影响使用？",
+    SKILL: "把熟悉的流程讲给初学者听，能练出发现盲点和解释难题的能力。"
+  },
+  { // 25 倒悬时光 · 逆位
+    image: "沙漏重新翻转，等待也可以有一个尽头。",
+    RAISE: "等不到明确答复时，可以提出一个复谈时间，并约好到时看哪些成果。",
+    BLOCK: "把等待审批的工作单列出来，先推进那些无需额外许可的部分。",
+    SUPPORT: "申请迟迟没有结果，问清答复期限，才能决定何时启用备用安排。",
+    TEAM: "替人暂管的任务若没有归还日期，可以主动约一次交接。",
+    MOVE: "给留任观察期设个终点，到时只看真正发生了哪些变化。",
+    OFFERS: "还在等另一家回复时，可以坦诚说明已有期限，请招聘方给出预计时间。",
+    SWITCH: "准备很久却一直没有试过，给第一次行业体验约个具体日期吧。",
+    PITCH: "谈话容易停在「再考虑」，散会前不妨约定由谁跟进、何时答复。",
+    INCOME: "等所有样品齐备才开张也许太久，一件能说明服务的样品就可以试着报价。",
+    REST: "等忙完再休息可能总也等不到，给今天的工作安排一个结束动作。",
+    CHANGE: "若新安排迟迟未定，先商定一个临时方案和重新评估的日期。",
+    SKILL: "真正上手的时刻可以早一点，在下一件小任务里用一次学过的方法。"
+  },
+  { // 26 暮色蜕变 · 正位
+    image: "暮色收起白日的余辉，为新的天色让出位置。",
+    RAISE: "职责已经换了模样，岗位说明和回报也可以跟着重新讨论。",
+    BLOCK: "有些旧功能已经失去用途，和负责人确认能否删去，项目就能轻一点。",
+    SUPPORT: "结束一项收益很低的旧任务，也可能为眼下的重点腾出足够人手。",
+    TEAM: "旧分工可以正式结束，交回资料和权限后，新的负责人才能真正接手。",
+    MOVE: "承认一段工作已经教会你想学的东西，有助于看清下一段路需要什么。",
+    OFFERS: "新的邀请是延续旧角色还是开启新职责？这份区别值得单独衡量。",
+    SWITCH: "转行可以放下旧头衔，同时带走你处理复杂问题的经验。",
+    PITCH: "若要争取更换方案，先说清旧方法已不适用的证据，再提出过渡安排。",
+    INCOME: "从免费帮忙转为收费服务，需要让熟客也清楚新规则何时开始。",
+    REST: "有些消耗来自早已失去用途的例行工作，试着协商停掉其中一项。",
+    CHANGE: "明确宣布旧计划里哪些部分已经终止，能避免同伴继续白费力气。",
+    SKILL: "放下一种已经跟不上需求的做法，给更通用的基本功腾出练习时间。"
+  },
+  { // 27 暮色蜕变 · 逆位
+    image: "枝头最后一片叶子还在风里，过渡也有自己的速度。",
+    RAISE: "若旧职责迟迟交不出去，先商量过渡期的分工，才能看清新职位的实际负荷。",
+    BLOCK: "已经投入很多心血的方案最难舍弃，可以先停掉一小段看看影响。",
+    SUPPORT: "旧项目仍占着人手时，分阶段调配或许比一次全部撤走更可行。",
+    TEAM: "总忍不住替接手的人重做，可能会拖长交接期。留一次集中答疑就好。",
+    MOVE: "舍不得共事多年的同伴可以理解，也可以单独评估岗位还适不适合。",
+    OFFERS: "熟悉的工作内容容易带来安心，看看这份安心是否也值得放下新的可能。",
+    SWITCH: "不必一夜换掉职业身份，从保留旧专长的相邻岗位开始也可以。",
+    PITCH: "对旧方案仍有顾虑的人，可能需要先听见哪些成果会被保留下来。",
+    INCOME: "从人情帮忙走到明确计价会有点生疏，可以先给新增服务标价。",
+    REST: "长期紧绷后一下子闲下来也会不习惯，试着从短短一段空白开始。",
+    CHANGE: "旧流程暂时还不能撤下时，给新旧并行的阶段定一个结束条件。",
+    SKILL: "熟悉的办法一时改不掉，可以每次只替换一个步骤，观察实际效果。"
+  },
+  { // 28 调和星泉 · 正位
+    image: "两股清泉汇入石潭，缓缓调出了合适的水位。",
+    RAISE: "把近期调薪和下一阶段晋升分成两步谈，眼前的贡献与未来的责任都能兼顾。",
+    BLOCK: "把两个方案各自奏效的一段接起来，先试一次小范围的共同交付。",
+    SUPPORT: "固定人手配合短期支援，或许比整段时间都加人更合适。",
+    TEAM: "约好固定答疑时段，能让同事得到帮助，也保护你自己的专注时间。",
+    MOVE: "把发展机会和每天的生活节奏放在一起衡量，适合自己的比例才走得久。",
+    OFFERS: "薪资、学习和闲暇很难项项领先，看看哪种搭配最适合当下生活。",
+    SWITCH: "把旧经验和新领域的一项技能配在一起，做个横跨两边的案例。",
+    PITCH: "在提案里同时交代收益与代价，听众更容易判断愿意承担的范围。",
+    INCOME: "标准服务搭配按需加购的小项，可以兼顾交付效率和不同客户的需要。",
+    REST: "把费脑的任务和轻松的整理交替安排，给注意力换换气。",
+    CHANGE: "保留一部分熟悉的节奏，再逐项引入变化，协作者会更容易适应。",
+    SKILL: "每学一个概念就搭配一次实操，让理解和手感一起积累。"
+  },
+  { // 29 调和星泉 · 逆位
+    image: "水流一急，浅杯就满了。先看看哪里已经盛不下了。",
+    RAISE: "若肩上的责任和回报差距越来越大，可以先谈最明显的那一项变化。",
+    BLOCK: "前端做得快、后端来不及接，堆起来的半成品可能正是堵点。",
+    SUPPORT: "先看资源是不是分错了地方，忙闲不均时重新排班也许就够用。",
+    TEAM: "零散求助切碎了整天的时间，把同类问题集中处理会轻松些。",
+    MOVE: "工作已经挤压生活时，比较去留别漏掉实际下班时间和临时值班频率。",
+    OFFERS: "某一项待遇异常突出时，尤其值得看清它要用多少额外工时来换。",
+    SWITCH: "工作、上课、做作品同时铺开容易失衡，先保住能持续的一项练习。",
+    PITCH: "材料太多、讨论太少会让谈话失去重心，把细节挪到备查页试试。",
+    INCOME: "订单金额看起来可观，若沟通占掉大半工时，就需要重估服务范围。",
+    REST: "忽忙忽闲的节奏也会消耗精力，试着让明天比今天少一次临时切换。",
+    CHANGE: "多项调整同时落地，最薄弱的环节可能接不住，分批切换更便于观察。",
+    SKILL: "输入太多却很少动手时，下一段学习时间可以全部留给练习。"
+  },
+  { // 30 绯红羁绊 · 正位
+    image: "红丝在灯下格外醒目，也牵着视线离开了别处。",
+    RAISE: "诱人的头衔可能附带更长的待命时间，谈晋升也要谈相应的权限和回报。",
+    BLOCK: "舍不得已经投入的成本，可能让人反复修补一条不再合用的路线。",
+    SUPPORT: "争取额外资源时，也要看清随之而来的考核条件能否承担。",
+    TEAM: "被需要的感觉很珍贵，也容易让人答应超出职责的请求。",
+    MOVE: "留住你的究竟是工作本身，还是一笔即将发放的奖励？两者可以分开衡量。",
+    OFFERS: "签约奖励很抢眼，连带的服务期限和返还条件也值得同样仔细地看。",
+    SWITCH: "热门行业的高收入案例很吸引人，普通岗位的日常代价也需要了解。",
+    PITCH: "谈判桌上最想得到的那项条件，可能让你忽略为了它正在让出什么。",
+    INCOME: "大订单的吸引力很强，独家要求和漫长账期也会占用未来的机会。",
+    REST: "每次提示音都牵走注意力时，哪怕没有新任务也很难真正休息。",
+    CHANGE: "如果所有安排都系在同一个客户或渠道上，一处变化就会牵动全局。",
+    SKILL: "追逐排名容易把练习带偏，试着选一项即使无人打分也能改善成品的能力。"
+  },
+  { // 31 绯红羁绊 · 逆位
+    image: "丝结松开一圈，手指又能自由地选择落点。",
+    RAISE: "放下必须靠多接活才能谈薪的念头，回到已经创造的价值上。",
+    BLOCK: "解除一项不必要的前置条件，原来排队等候的任务就有机会先走。",
+    SUPPORT: "摆脱对单一工具的依赖，也能减轻每次都要申请额外费用的压力。",
+    TEAM: "你可以把反复代办改为一次教学，让双方都从随叫随到的习惯里松开。",
+    MOVE: "给自己准备一个可行的替代去处，留下才更像是出于主动选择。",
+    OFFERS: "把让你有压力的附加条件单独拿出来，看看哪些可以协商取消。",
+    SWITCH: "过去的专业不必限定下一份工作，经历里能带走的能力比头衔更宽广。",
+    PITCH: "想好谈不拢时还有哪些安排，谈条件就不必急着接下第一份提议。",
+    INCOME: "让客户按次购买，双方都能先试一次合作，再决定要不要长期投入。",
+    REST: "解除一项非必要的提醒，把休息时不断查看进度的习惯慢慢松开。",
+    CHANGE: "这次调整也许正好能促成第二种供给方式，让下次变动多一条退路。",
+    SKILL: "试着换个工具做一遍同样的任务，看看哪些方法到了新环境也用得上。"
+  },
+  { // 32 雷光高塔 · 正位
+    image: "闪电照亮塔身，平日藏在阴影里的裂纹也清晰起来。",
+    RAISE: "若晋升路径一直说不清，值得确认目标岗位是否真的有编制和评审安排。",
+    BLOCK: "项目突然停住，可能是一个基础假设失效了。回头验证最早的需求吧。",
+    SUPPORT: "假设关键成员明天无法到场，哪一步会停摆？那就是申请支援的有力依据。",
+    TEAM: "一人缺席就无法运转的分工，暴露了资料和权限过度集中的风险。",
+    MOVE: "如果支撑你留下的那项承诺落空，现在的工作还有哪些值得保留的部分？",
+    OFFERS: "试想项目被取消后各家公司会如何安置岗位，能看出机会背后的稳定程度。",
+    SWITCH: "旧行业的变化催人转向时，先确认这项风险在新领域是否同样存在。",
+    PITCH: "主动说出方案最脆弱的假设，并准备一份假设失效时的替代安排。",
+    INCOME: "第一笔交易最怕双方对成品理解不同，一份验收样例能及早照见分歧。",
+    REST: "若一休息工作就全面停摆，需要修补的也许是交接机制。",
+    CHANGE: "突变暴露了原计划最脆弱的一环，优先保护难以恢复的资料和已完成成果。",
+    SKILL: "能在计划开始前找出最容易失效的假设，是许多团队都需要的本领。"
+  },
+  { // 33 雷光高塔 · 逆位
+    image: "檐角滴下第一滴水，屋瓦还有从容修补的机会。",
+    RAISE: "评审前发现成果记录有空白，现在补齐日期和反馈，谈起来就更踏实。",
+    BLOCK: "反复出现的小警告值得单独查一遍，趁影响范围还小先修一处。",
+    SUPPORT: "用最近几次小延误说明未来的压力，申请预防性的支援更有根据。",
+    TEAM: "第一次觉得职责不清时就轻声问明，比积攒几次委屈后再争论容易。",
+    MOVE: "离职念头刚出现时，可以先看眼下的难处还有没有局部修补的空间。",
+    OFFERS: "两次面谈对同一职责说法不同，签字前就值得请负责人澄清。",
+    SWITCH: "趁转换成本还低，先用一次短期体验排查自己不能接受的工作条件。",
+    PITCH: "提前请人挑出方案里最容易误读的数字，能省掉现场不少解释。",
+    INCOME: "客户第一次提出额外修改时就说清计费方式，可以少留一处争议。",
+    REST: "注意力开始频繁飘走，就是可以暂停片刻的信号，不必等到彻底耗尽。",
+    CHANGE: "小变动也有连锁影响，顺着交接顺序提醒下一位接手的人。",
+    SKILL: "在交付前识别细小偏差的能力，可以靠一份不断更新的自查清单来练。"
+  },
+  { // 34 静夜星辰 · 正位
+    image: "星光很轻，却让远处的路标有了轮廓。",
+    RAISE: "一句具体的认可可以成为起点，顺着它问问怎样的持续表现能支持晋升。",
+    BLOCK: "哪怕只有一位试用者走通了流程，那次顺利的经验也值得仔细追踪。",
+    SUPPORT: "先找到愿意支持小试验的人，初步效果能为下一次正式申请提供依据。",
+    TEAM: "信任同事也能独立处理一部分难题，留一句需要时可以来问就好。",
+    MOVE: "除了想离开什么，也想想自己愿意朝哪一种工作日常走去。",
+    OFFERS: "留意哪份邀请给了你一条看得见的成长路径，哪怕起步的舞台并不大。",
+    SWITCH: "新领域里有让你真心敬佩的作品吗？从它背后的工序开始了解。",
+    PITCH: "让听众看见方案成功后一个具体的日常变化，愿景就有了落脚点。",
+    INCOME: "曾经认真感谢过你帮助的人，或许能告诉你哪项服务最值得保留。",
+    REST: "把曾经让你觉得工作有意思的小事找回来一点，也给自己留点盼头。",
+    CHANGE: "变化里仍有效的那份支持，可能就是重新安排下一步的起点。",
+    SKILL: "挑一件希望一年后能独立完成的作品，让它引导每周的练习。"
+  },
+  { // 35 静夜星辰 · 逆位
+    image: "薄云暂时遮住星光，走过的路仍然留在脚下。",
+    RAISE: "一次评审落空不会抹去已经承担的责任，回看能被核实的进步吧。",
+    BLOCK: "进度不及预期时，先看已经排除了哪些错误路线，这些也能缩小搜索范围。",
+    SUPPORT: "一次申请没通过，可以先弄清欠缺的是材料、时机还是资源本身。",
+    TEAM: "即使担心拒绝会让人失望，你仍能坦白说明手头还有哪些承诺。",
+    MOVE: "一时看不到发展空间时，可以请熟悉你工作的人指出还有哪些选择。",
+    OFFERS: "没拿到最期待的邀请，也不必让失落压低你对其余机会的合理要求。",
+    SWITCH: "第一次试做不理想，也许只是缺少反馈，还不足以判定行业是否合适。",
+    PITCH: "对表现没把握时，带上一份真实的成果记录，让事实替你稳住开场。",
+    INCOME: "第一份报价无人回应，可能是客户没看懂用途，先找人读一遍介绍。",
+    REST: "连喜欢的项目都不想碰时，可以暂时放下找回热情的任务，先歇一会儿。",
+    CHANGE: "突然失去原先的机会令人失落，准备过程中积累的资料仍有再用的价值。",
+    SKILL: "看不见进步时，翻出最早的练习和今天的成品，找一个已经变好的细节。"
+  },
+  { // 36 迷雾满月 · 正位
+    image: "雾里的月光拉长了影子，远近一时难辨。",
+    RAISE: "同事间流传的调薪幅度未必适用于你的岗位，先找能确认的评估依据。",
+    BLOCK: "模糊的「效果不好」让人无从改起，先请反馈者指出一个具体场景。",
+    SUPPORT: "需求量还不明朗时，给出高低两种估算比报一个精确数字更诚实。",
+    TEAM: "职责含糊时容易把别人的期待想得过重，问清需要你交付的具体成果。",
+    MOVE: "关于去留的担心里，哪些已经发生，哪些还只是夜里推演的可能？",
+    OFFERS: "「弹性工作」在各家含义不同，实际作息比招聘页上的形容词更有参考价值。",
+    SWITCH: "外界展示的行业片段可能经过筛选，在下结论前听听不同岗位的声音。",
+    PITCH: "谈到没有把握的预测时，说明估算范围和前提，比勉强给出定论更稳。",
+    INCOME: "客户描述还朦胧时，先看一份喜欢的样例，再判断能否按这个价格完成。",
+    REST: "疲倦的夜里，明天的任务可能显得格外庞大。把排序留到休息后吧。",
+    CHANGE: "几种版本同时传来时，先保留仍可撤回的选择，等正式消息再定大事。",
+    SKILL: "热门技能的前景难以看准，先看它在真实工作里具体解决什么问题。"
+  },
+  { // 37 迷雾满月 · 逆位
+    image: "雾气散去，岸线一点点回到原来的位置。",
+    RAISE: "把「表现好就有机会」问成具体指标和评审日期，晋升路径才逐渐清楚。",
+    BLOCK: "让参与者各自描述一次完成标准，藏在同一个词里的分歧就会露出来。",
+    SUPPORT: "把人手紧张换算成每周缺少的工时，沟通就能从感受走向安排。",
+    TEAM: "将口头分工简短写下来，请大家确认，能及早澄清谁负责收尾。",
+    MOVE: "当初想离开的原因里，有哪些已经解决？用现在的情况重新做一次判断。",
+    OFFERS: "把几家公司不同的职位名称换成实际工作内容，差异就容易看清。",
+    SWITCH: "做过一次真实任务后，回头核对原先的想象，你会更懂自己喜欢哪部分。",
+    PITCH: "用听众熟悉的例子替换术语，原本含糊的条件就能谈得更细。",
+    INCOME: "把「提供咨询」写成客户最终能带走的一份方案，服务就更容易被理解。",
+    REST: "记下精力下降前刚做完的事，有助于分清是任务太重还是打断太多。",
+    CHANGE: "新消息得到核实后，把已撤销的指令也标出来，大家就不必再猜。",
+    SKILL: "把模糊需求问成可检验的标准，是几乎每次合作都能练习的能力。"
+  },
+  { // 38 暖金晴日 · 正位
+    image: "日光落在工作台上，细小的成果也有了亮色。",
+    RAISE: "刚交付的成果还鲜明时，坦然说清你负责了什么、带来了怎样的改善。",
+    BLOCK: "把当前版本拿到光下展示，让使用者当场指出最费力的一步。",
+    SUPPORT: "公开展示已有投入产生的成效，能让下一笔资源的用途更直观。",
+    TEAM: "把每个人的贡献都写在交付说明里，互相帮忙也能各有署名。",
+    MOVE: "回想工作中最有成就感的时刻，哪条路能让这样的日子多一点？",
+    OFFERS: "留意愿意展示真实项目、坦率说明困难的团队，透明度也是一种工作条件。",
+    SWITCH: "在新领域做成一件小事后，观察自己最享受的是过程还是被肯定的时刻。",
+    PITCH: "从最有说服力的成果开场，用直白的话告诉听众这对他们意味着什么。",
+    INCOME: "让潜在客户一眼看见使用服务前后的变化，价值比一长串介绍更明亮。",
+    REST: "在日程里给白天的散步或午间闲聊留一个位置，工作之外也有好时光。",
+    CHANGE: "把仍能兑现的承诺清楚地列出来，大家就有了重新排期的依据。",
+    SKILL: "把复杂成果讲得清楚、直观，让外行也听得懂，是一项长久受用的本领。"
+  },
+  { // 39 暖金晴日 · 逆位
+    image: "阳光淡了些，石阶上依然留着午后的暖意。",
+    RAISE: "没有轰动的成绩也能谈价值，长期稳定地减少差错同样值得记录。",
+    BLOCK: "等不到完美方案时，先看看哪一版已经足够解决眼前最重要的问题。",
+    SUPPORT: "一次拿不到全部支持，也可以说明少量投入先能保住哪项成果。",
+    TEAM: "一场顺利的合作不要求你处处出彩，做好约定的部分已经有价值。",
+    MOVE: "原岗位最近少了新鲜感，先看看日常的自主和便利是否仍然重要。",
+    OFFERS: "耀眼的品牌背后也有普通的一天，平实但可预期的条件同样值得珍惜。",
+    SWITCH: "新方向未必每天都令人兴奋，能接受它平淡的部分也是适合的信号。",
+    PITCH: "没有漂亮的增长数字，也可以诚实讲清一次小幅改善和它的局限。",
+    INCOME: "第一单不必做成招牌作品，按时解决一个明确需求就值得认真定价。",
+    REST: "今天只完成必要的工作也可以，精力有起伏并不会抹去你的认真。",
+    CHANGE: "调整后的成果可能比原计划朴素，仍能满足核心需要的部分值得保留。",
+    SKILL: "没有明显突破的一周，也可以用速度更稳、差错更少来衡量进展。"
+  },
+  { // 40 回响晨钟 · 正位
+    image: "晨钟响起，几次相似的回声终于连成了清楚的节拍。",
+    RAISE: "把几轮反馈中反复出现的肯定汇在一起，看看它们指向怎样的新职责。",
+    BLOCK: "过去几次评审都提到却没解决的意见，可能正是现在需要拍板的事。",
+    SUPPORT: "把历次复盘里反复出现的资源缺口带到会上，争取一次明确回应。",
+    TEAM: "大家多次提起的交接问题，值得正式开一次短会重新划分职责。",
+    MOVE: "几次重要选择中始终想做的那类工作，或许已经给了你判断去留的方向。",
+    OFFERS: "回看过去换工作的原因，把一次次被证明重要的条件放到比较表前面。",
+    SWITCH: "旧经历里反复让你投入的任务，也许早已在提示转行的方向。",
+    PITCH: "把上轮讨论留下的疑问逐项回应，再请参与者对未决事项表态。",
+    INCOME: "不同的人反复请你做同一件事，值得认真考虑把它变成一项收费服务。",
+    REST: "若每到相同节点就很疲惫，是时候把恢复时间写进下一轮排期了。",
+    CHANGE: "上一次类似变动留下的教训，现在可以变成一个更早做出的决定。",
+    SKILL: "反复收到的具体好评里，可能就有一项值得长期打磨的优势。"
+  },
+  { // 41 回响晨钟 · 逆位
+    image: "旧钟声还在回荡，眼前的脚步却可以有新的节奏。",
+    RAISE: "上次被拒绝的经历不必替这次谈话定调，看看此后你多承担了什么。",
+    BLOCK: "一次失败的尝试已经提供了信息，复盘可以停在能指导下一次试验的地方。",
+    SUPPORT: "曾经估错用量也可以修正，说明这次怎么算、哪里还留有余量。",
+    TEAM: "曾经没帮上忙的歉意，不需要靠以后每一次都答应来弥补。",
+    MOVE: "当初选择这个岗位有当时的理由，如今改变主意也不必否定那次选择。",
+    OFFERS: "上一次选错的遗憾容易让人过度补偿，今天的需要值得重新排一遍。",
+    SWITCH: "过去半途停下的尝试仍可提供线索，当时缺的条件现在有变化吗？",
+    PITCH: "上次卡壳的片段不必在脑海里反复播放，把它改成一句准备好的过渡语。",
+    INCOME: "过去的低价不必成为以后的上限，这次可以按实际服务范围重新报价。",
+    REST: "下班后还在回放白天的失误时，记下一件明天能改的事就可以收工了。",
+    CHANGE: "回头追究自己为何没能预见一切，很容易耗掉现在处理变动的力气。",
+    SKILL: "一次不顺利的展示不足以给能力定性，把反馈变成一次具体的重练。"
+  },
+  { // 42 圆满星环 · 正位
+    image: "星环渐渐合拢，散落的光点连成了一段完整的路。",
+    RAISE: "项目收官时，从最初目标讲到最终影响，一段完整经历最能说明责任的分量。",
+    BLOCK: "把已完成的部分连起来试运行一次，看看整体还缺哪道连接。",
+    SUPPORT: "展示上一轮资源从投入到回报的全过程，下一次申请就有了可信的参照。",
+    TEAM: "让参与者各自确认负责的部分已经交清，这轮协作才有共同的句点。",
+    MOVE: "一个阶段圆满结束时，留下开启新职责和去别处成长都值得认真考虑。",
+    OFFERS: "从入职学习到独立负责再到成果归属，哪份邀请给出的路径最完整？",
+    SWITCH: "从发现难题讲到解决难题，换个行业的人也能看懂你过去的经验有何价值。",
+    PITCH: "用一个从发现问题到验证效果的完整案例，串起你想说的关键判断。",
+    INCOME: "一份从接洽、制作到售后都清楚的小服务，能让第一次购买更安心。",
+    REST: "认真承认这一阶段已经完成的事，给自己一个可以安心停下的收尾仪式。",
+    CHANGE: "从整个交付过程回看变动，能帮你保住前后环节之间最重要的连接。",
+    SKILL: "独立走完从理解需求到检验结果的全过程，零散技巧才会连成真正的本领。"
+  },
+  { // 43 圆满星环 · 逆位
+    image: "星环还留着一小段空白，最后一笔值得慢慢落稳。",
+    RAISE: "谈晋升前也许只差一份结果反馈，补上它能让贡献有始有终。",
+    BLOCK: "项目看似只剩一点，常卡在无人负责的收尾环节。看看验收单还空着哪栏。",
+    SUPPORT: "申请时容易漏算最后的测试和维护，把尾段工时也放进预算。",
+    TEAM: "协作走到最后，最该补清的往往是由谁改终稿、谁负责发出。",
+    MOVE: "如果决定离开，还需要交接什么？列清未完事项，去留就少一份牵绊。",
+    OFFERS: "回复邀请前再看一次附件，工作地点、到岗日或汇报对象是否还有空白？",
+    SWITCH: "转行准备也许只差一次完整交付，先把手头的练习收成可展示的作品。",
+    PITCH: "讲完方案别漏掉结尾那句请求，听众还需要知道怎样回应你。",
+    INCOME: "交出成品之后还有验收和收款，把最后两步也写进第一单的约定。",
+    REST: "几件未完的小事容易追到下班后，给它们各留一行明天的接续说明。",
+    CHANGE: "新安排敲定后，别漏掉取消旧预约、更新文件和通知最后一位协作者。",
+    SKILL: "把零散练习收成一件能交给他人使用的作品，最后的修订尤其锻炼耐心。"
+  }
+];
+
+function careerReadingText(group, choice, card) {
+  const guide = CAREER_GUIDES[choice.code];
+  const view = CAREER_MIRRORS[card.slot];
+  const [context, phrases, practice, boundary] = guide[group.key];
+  const [action, avoid] = guide[card.pace];
+  return {
+    empathy: guide.empathy,
+    mirror: `${view.image}${view[choice.code]}\n${context}`,
+    phrase: phrases[card.pace], doList: [action, practice], dontList: [avoid, boundary]
+  };
+}
+
+function loveReadingText(group, choice, card) {
   const guide = GUIDES[choice.code];
   const [angle, phrase, action, avoid] = guide[card.pace];
   const [practice, boundary] = RELATION_NOTES[group.key][card.pace];
   const image = card.climate.slice(0, card.climate.indexOf("。") + 1);
   return {
-    id, bizDate, slot: card.slot, stateKey: group.key, dilemmaCode: choice.code,
-    stateLabel: group.label, dilemmaLabel: choice.label, isHighDistress: choice.high,
-    cardName: card.name, orient: card.orient, artKey: card.artKey,
-    source: daily ? "承接今日一签" : "单次困惑指引牌",
     empathy: guide.empathy,
     mirror: `「${card.keywords[0]} · ${card.keywords[1]}」\n${image}${angle}`,
     phrase, doList: [action, practice], dontList: [avoid, boundary]
+  };
+}
+
+function makeReading(group, choice, card, bizDate, daily, id) {
+  const career = CAREER_STATES.some(s => s.key === group.key);
+  return {
+    id, bizDate, topic: career ? "career" : "love", slot: card.slot,
+    stateKey: group.key, dilemmaCode: choice.code,
+    stateLabel: group.label, dilemmaLabel: choice.label, isHighDistress: choice.high === true,
+    cardName: card.name, orient: card.orient, artKey: card.artKey,
+    source: daily ? "承接今日一签" : "单次困惑指引牌",
+    ...(career ? careerReadingText(group, choice, card) : loveReadingText(group, choice, card))
   };
 }
 
@@ -2985,8 +4140,7 @@ function commitDeepReading() {
   if (!daily || used >= getQuotaLimit()) return;
   const candidates = CARDS.filter(c => c.slot !== daily.slot);
   const card = used === 0 ? daily : candidates[Math.floor(Math.random() * candidates.length)];
-  const group = STATES.find(s => s.key === state.selectedState);
-  const choice = group.dilemmas.find(d => d.code === state.selectedDilemma);
+  const { group, choice } = deepSelection();
   const rec = makeReading(group, choice, card, todayStr, used === 0, "dr_" + Date.now());
   state.deepList.unshift(rec);
   if (saveState()) showToast("四段式深度解牌已开启");
@@ -2996,14 +4150,18 @@ function commitDeepReading() {
 }
 
 function renderDeepResult(r) {
+  // 选择器指向下一次提问，结果和复制操作始终跟随已保存的记录。
+  const career = r.topic === "career";
   document.getElementById("deepResultBox").style.display = "block";
   document.getElementById("drThumb").src = ART[r.artKey || "MOON"];
   document.getElementById("drTitle").textContent = `${r.cardName}（${r.orient}）`;
-  document.getElementById("drMeta").textContent = `${r.stateLabel} · ${r.dilemmaLabel}`;
+  document.getElementById("drMeta").textContent = `${career ? "事业 · " : ""}${r.stateLabel} · ${r.dilemmaLabel}`;
   document.getElementById("drSource").textContent = r.bizDate === todayStr ? r.source : r.bizDate + " · 上次深解";
   document.getElementById("drThumb").style.transform = r.orient === "逆位" ? "rotate(180deg)" : "";
   document.getElementById("drEmpathy").textContent = r.empathy;
   document.getElementById("drMirror").textContent = r.mirror;
+  document.getElementById("drPhraseTitle").textContent = career ? "三 · 行动 / 沟通参考句" : "三 · 此刻稳心 / 参考句";
+  document.getElementById("copyPhraseBtn").textContent = career ? "复制参考句" : "一键复制";
   document.getElementById("drPhrase").textContent = r.phrase;
   for (const [id, heading, lines] of [["drDo", "✓ 宜做", r.doList], ["drDont", "✕ 避坑", r.dontList]]) {
     document.getElementById(id).replaceChildren(element("strong", "", heading), ...lines.map(x => element("div", "", "· " + x)));
@@ -3011,10 +4169,15 @@ function renderDeepResult(r) {
   document.getElementById("drHotline").style.display = r.isHighDistress ? "flex" : "none";
 }
 
-function copyReadyPhrase() {
-  if (!state.lastDeep) return;
-  if (navigator.clipboard) navigator.clipboard.writeText(state.lastDeep.phrase).catch(()=>{});
-  showToast("已复制稳心参考句");
+async function copyReadyPhrase() {
+  const reading = state.lastDeep;
+  if (!reading) return;
+  try {
+    await navigator.clipboard.writeText(reading.phrase);
+    showToast(reading.topic === "career" ? "已复制事业参考句" : "已复制稳心参考句");
+  } catch {
+    showToast("无法自动复制，请选中参考句手动复制");
+  }
 }
 
 /* P4 Journal */
@@ -3032,7 +4195,7 @@ function journalEntry(record, daily) {
   const header = element("header");
   const title = daily
     ? `[日签] ${record.card.name} · ${record.card.orient}`
-    : `[深解] ${record.cardName} · ${record.stateLabel}`;
+    : `[深解·${record.topic === "career" ? "事业" : "感情"}] ${record.cardName} · ${record.stateLabel}`;
   header.append(element("strong", "serif", title), element("time", "muted", record.bizDate));
   copy.append(header, element("div", "starlight", daily ? record.card.quote : record.dilemmaLabel));
   item.append(copy);
