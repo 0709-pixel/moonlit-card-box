@@ -657,15 +657,15 @@
     transition: all 0.2s;
   }
   .state-btn .muted { font-size: 11px; margin-top: 2px; }
-  .state-grid.career { grid-template-columns: 1fr; }
+  .state-grid.career { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .career .state-btn {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    min-height: 42px;
+    text-align: center;
+    word-break: keep-all;
   }
-  .career .state-btn .muted { font-size: 12px; margin: 0; }
+  .career .state-btn .muted {
+    max-width: 6em;
+    margin-inline: auto;
+  }
   .state-btn.active {
     border-color: #E8CFA0;
     background: linear-gradient(145deg, rgba(226, 196, 141, 0.2), rgba(226, 196, 141, 0.06));
@@ -895,6 +895,7 @@
   @media (max-width: 355px) {
     .viewport { padding-inline: 15px; }
     .velvet-card { padding-inline: 13px; }
+    .career .state-btn { padding-inline: 8px; }
     .fan-actions button, .privacy-actions button, .result-actions button { font-size: 12px; letter-spacing: 0; }
     .cal-grid { gap: 4px; }
     .brand-title { letter-spacing: 1px; }
